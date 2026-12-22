@@ -1,0 +1,227 @@
+{
+ "guide": {
+  "overview": "This unit explains how Salesforce stores customer information using accounts and contacts. Accounts are the companies you do business with, and contacts are the people who work there. A person account is a special account type for an individual customer, and it has no separate contacts. You follow a Cloud Kicks sales rep example: you create a Get Cloudy account, add contacts Alan Johnson and Leung Chan, and log a call on the Activity Timeline. The unit ends with best practices for keeping account and contact data useful. The challenge is to add a contact, Maria Clifton, to the Get Cloudy account.",
+  "key_learnings": [
+   {
+    "heading": "Accounts and contacts basics",
+    "points": [
+     "Accounts are companies you do business with. Contacts are the people who work for them.",
+     "Accounts and contacts are related to many other standard objects, so they are among the most important objects in Salesforce.",
+     "A business account record shows company information plus related records, such as people who work there, deals in progress, service requests (cases), past meetings or calls, and uploaded documents.",
+     "Most account information is also available in the Salesforce mobile app. Tap Accounts, search for the account, and tap it."
+    ]
+   },
+   {
+    "heading": "Person accounts",
+    "points": [
+     "A person account is a special account type for doing business with a single person, such as a solo contractor or an individual consumer.",
+     "Person accounts are similar to business accounts. Because they record one individual, they do not have their own contacts.",
+     "This unit assumes business accounts only, but most of what it covers also applies to person accounts."
+    ]
+   },
+   {
+    "heading": "Creating an account",
+    "points": [
+     "Open the Accounts tab. If you don't see it, choose Sales in the app picker. Then click New.",
+     "The example account is Get Cloudy: Phone 775-555-5309, Account Number 117, Account Site Single Location, Type Customer - Direct, Industry Consulting, Billing City Reno, Billing State/Province NV.",
+     "Click Save to create the record."
+    ]
+   },
+   {
+    "heading": "Creating contacts",
+    "points": [
+     "From the account record, scroll to the Contacts related list and click New. This associates the contact with that account.",
+     "The example contacts are Alan Johnson (Sales Manager) and Leung Chan (Marketing Manager), both at Get Cloudy.",
+     "Save & New saves the current record and opens a blank form for the next one. Save saves and finishes.",
+     "Find contacts through the Contacts tab (Recent Contacts list) or in the Contacts related list on their account.",
+     "Contact records have their own related lists, such as cases, meetings, and call logs."
+    ]
+   },
+   {
+    "heading": "Tracking interactions",
+    "points": [
+     "Keep a running record of interactions so you and your coworkers know when you last worked with a customer, what you discussed, and what is scheduled.",
+     "To log a call, open the contact record, find the Activity Timeline, click Log a Call, enter the details, and click Save."
+    ]
+   },
+   {
+    "heading": "Best practices",
+    "points": [
+     "Know your company's naming conventions for accounts. They help you find accounts, show relationships between them (for example, franchise hierarchies), and check whether a company already exists.",
+     "Always associate contacts with an account. Contacts without accounts are private contacts, visible only to you and system administrators, so they are easy to forget and useless to colleagues.",
+     "Watch for inactive accounts and contacts, for example with a report on records with no activity in the last 30, 60, or 90 days. They may be ripe for a new product, or you may exclude them from list views, reports, and campaigns.",
+     "Maintain active ownership. If an owner has moved roles or left the company, help find a new owner for the account and its contacts.",
+     "Keep records updated. Enter new information about accounts, contacts, or leads whenever you find it."
+    ]
+   },
+   {
+    "heading": "Challenge",
+    "points": [
+     "Add a contact to the Get Cloudy account with First Name Maria, Last Name Clifton, and Title Regional Sales Manager."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Account",
+    "definition": "A company you are doing business with, stored as a record in Salesforce."
+   },
+   {
+    "term": "Contact",
+    "definition": "A person who works for an account, with details such as employer, email address, and phone number."
+   },
+   {
+    "term": "Person account",
+    "definition": "A special account type for an individual customer. It does not have its own contacts."
+   },
+   {
+    "term": "Private contact",
+    "definition": "A contact not associated with an account. Only the owner and system administrators can see it."
+   },
+   {
+    "term": "Activity Timeline",
+    "definition": "The section of a record where you log calls and see interactions and scheduled activities."
+   },
+   {
+    "term": "Related list",
+    "definition": "A list of records connected to the record you are viewing, such as the contacts on an account."
+   },
+   {
+    "term": "Save & New",
+    "definition": "A button that saves the current record and opens a blank form to create another."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain what accounts and contacts are and how they relate.",
+   "I can describe a person account and say why it has no contacts.",
+   "I can create an account and add contacts from its Contacts related list.",
+   "I can log a call from the Activity Timeline.",
+   "I can name the five best practices, including why private contacts are a problem.",
+   "I know the challenge: add Maria Clifton, Regional Sales Manager, to Get Cloudy."
+  ],
+  "quiz": [
+   {
+    "question": "What is the relationship between accounts and contacts?",
+    "options": [
+     "Accounts are people and contacts are companies",
+     "Accounts are companies you do business with and contacts are the people who work for them",
+     "They are the same thing",
+     "Contacts are only used for internal employees"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Accounts represent companies, and contacts are the people who work at those companies. The other options reverse or confuse this."
+   },
+   {
+    "question": "What is a person account?",
+    "options": [
+     "An account for a large enterprise",
+     "A special account type for doing business with a single individual, with no separate contacts",
+     "A contact with no account",
+     "An account owned by a person rather than a queue"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Person accounts record an individual, such as a solo contractor or consumer, so they don't have their own contacts."
+   },
+   {
+    "question": "Why should you always associate a contact with an account?",
+    "options": [
+     "Because Salesforce won't save contacts otherwise",
+     "Because contacts without an account are private, visible only to you and admins",
+     "Because it makes contacts load faster",
+     "Because it deletes duplicates"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Private contacts are hidden from other users, so they are easy to forget and useless to colleagues. Salesforce can save them, so the first option is wrong."
+   },
+   {
+    "question": "Where do you click to log a call with a contact?",
+    "options": [
+     "Contacts related list",
+     "Activity Timeline on the contact record",
+     "Accounts tab list view",
+     "App Launcher"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "On the contact record, use Log a Call in the Activity Timeline, then Save."
+   },
+   {
+    "question": "If you don't see the Accounts tab, what should you do?",
+    "options": [
+     "Create a custom tab",
+     "Select Sales from the app picker",
+     "Use the Contacts tab instead",
+     "Contact Salesforce Support"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Sales app includes the Accounts tab, and you can switch to it with the app picker."
+   },
+   {
+    "question": "Which are recommended best practices for managing accounts and contacts? (Select all that apply.)",
+    "options": [
+     "Follow company naming conventions for accounts",
+     "Maintain active ownership of records",
+     "Keep records updated with new information",
+     "Leave inactive accounts in all list views and campaigns"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Naming conventions, active ownership, and up-to-date records are recommended. Inactive customers should be reviewed and possibly excluded from list views, reports, and campaigns."
+   },
+   {
+    "question": "How can you find inactive accounts and contacts?",
+    "options": [
+     "Create a report on records with no activities in the last 30, 60, or 90 days",
+     "Delete all accounts older than a year",
+     "Check only the mobile app",
+     "Wait for Salesforce to flag them"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit recommends a report on records without recent activity, so you can decide whether to market to them or exclude them."
+   },
+   {
+    "question": "What does Save & New do when creating a contact?",
+    "options": [
+     "Saves the record and opens a blank form for another record",
+     "Discards the record and starts over",
+     "Saves the record as a new account",
+     "Clones the record"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "It lets you create contacts one after another, as with Alan and then Leung."
+   },
+   {
+    "question": "An account owner has left the company. What should you do?",
+    "options": [
+     "Nothing, the owner stays the same",
+     "Help find a new owner for the account and its contacts",
+     "Delete the account",
+     "Convert it to a person account"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Accounts are hard to manage if the owner isn't using Salesforce, so active ownership means reassigning them."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

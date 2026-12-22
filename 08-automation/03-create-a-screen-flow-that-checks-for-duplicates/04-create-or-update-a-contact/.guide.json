@@ -1,0 +1,204 @@
+{
+ "guide": {
+  "overview": "This unit finishes the data elements of a simple duplicate-checking flow. On the Update Existing path, you use an Assignment element to put the matched contact's ID into the `contact` record variable. Then you use an Update Records element to update that contact with every value in the variable. On the Not Found path, you use a Create Records element to create a new contact from the same record variable. Keeping all the values in one record variable means you don't have to map each field one by one. The unit takes about 10 minutes and ends with a hands-on challenge worth 100 points. The next unit adds two screens that tell the user what happened.",
+  "key_learnings": [
+   {
+    "heading": "Set the Contact ID with an Assignment element (Update Existing path)",
+    "points": [
+     "The record variable needs to know which contact to update, so you first add the existing contact's ID to the `contact` record variable.",
+     "On the Update Existing path, click the + icon and select Assignment.",
+     "Label: `Set Contact ID`. The API Name is set automatically to `Set_Contact_ID`.",
+     "Variable: `contact > Contact ID`. Operator: `Equals`. Value: `Contact from Find a Match > Contact ID`.",
+     "The value comes from the Get Records element named Find a Match, which found the duplicate contact.",
+     "Save the flow."
+    ]
+   },
+   {
+    "heading": "Update the existing contact with an Update Records element",
+    "points": [
+     "After the Set Contact ID element, click + and select Update Records.",
+     "Label: `Update Contact`. API Name: `Update_Contact`.",
+     "For How to Find Records to Update and Set Their Values, make sure `Use the IDs and all field values from a record or record collection` is selected.",
+     "For Record or Record Collection, select the `contact` record variable.",
+     "The element updates the record identified by the ID in the variable with every value stored in the variable. This is faster than selecting each field's value individually.",
+     "This works only because the Assignment element already put the matching contact's ID into the variable.",
+     "Save the flow."
+    ]
+   },
+   {
+    "heading": "Create a new contact with a Create Records element (Not Found path)",
+    "points": [
+     "The flow runs the Not Found path when no duplicate contact is found, so this path only needs to create the contact.",
+     "On the Not Found path, click + and select Create Records.",
+     "Label: `Create Contact`. The API Name is set automatically to `Create_Contact`.",
+     "For How to set record field values, make sure `From a Record Variable` is selected.",
+     "For How Many Records to Create, make sure `One` is selected.",
+     "For Record, select the `contact` record variable.",
+     "Save the flow.",
+     "With these elements, all of the flow's data elements are done. The next unit adds two screens to keep users informed."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Assignment element",
+    "definition": "A flow element that sets or changes the values of variables. Here it sets `contact > Contact ID` to the matched contact's ID."
+   },
+   {
+    "term": "Update Records element",
+    "definition": "A flow element that updates existing records. It can use the IDs and all field values from a record variable."
+   },
+   {
+    "term": "Create Records element",
+    "definition": "A flow element that creates new records. It can take its field values from a record variable."
+   },
+   {
+    "term": "Record variable",
+    "definition": "A flow variable that holds all the field values of one record. Here it is `contact`."
+   },
+   {
+    "term": "Update Existing path",
+    "definition": "The flow path that runs when a duplicate contact is found."
+   },
+   {
+    "term": "Not Found path",
+    "definition": "The flow path that runs when no duplicate contact is found."
+   },
+   {
+    "term": "Find a Match",
+    "definition": "The Get Records element earlier in the flow that looks for an existing matching contact."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Update Existing path: Assignment `Set Contact ID`, with `contact > Contact ID` Equals `Contact from Find a Match > Contact ID`.",
+   "Then add Update Records `Update_Contact`, using the IDs and all field values from the `contact` record variable.",
+   "Not Found path: Create Records `Create_Contact`, set From a Record Variable, One record, using the `contact` variable.",
+   "Save the flow after each element.",
+   "Next unit: two screens that tell the user what happened."
+  ],
+  "quiz": [
+   {
+    "question": "Which element do you add first on the Update Existing path?",
+    "options": [
+     "Update Records",
+     "Assignment",
+     "Create Records",
+     "Screen"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The first element is an Assignment named `Set Contact ID`. It puts the existing contact's ID into the `contact` record variable. Update Records comes after it, and Create Records belongs on the Not Found path."
+   },
+   {
+    "question": "Why do you set the Contact ID in the `contact` record variable before updating?",
+    "options": [
+     "So the variable knows which existing contact record to update",
+     "So the flow can create a duplicate record",
+     "So the flow can skip saving",
+     "So the screen can display the ID"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Update Records uses the IDs and field values in the variable. Without the ID, the element wouldn't know which contact to update."
+   },
+   {
+    "question": "What are the correct settings for the Assignment element?",
+    "options": [
+     "Variable: `contact > Contact ID`; Operator: `Equals`; Value: `Contact from Find a Match > Contact ID`",
+     "Variable: `Contact from Find a Match > Contact ID`; Operator: `Add`; Value: `contact`",
+     "Variable: `contact > Email`; Operator: `Equals`; Value: `Create_Contact`",
+     "Variable: `contact`; Operator: `Equals`; Value: `Update_Contact`"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The `contact` variable's Contact ID field is set to equal the Contact ID from the record found by Find a Match."
+   },
+   {
+    "question": "In the Update Records element, which option for 'How to Find Records to Update and Set Their Values' should be selected?",
+    "options": [
+     "Specify conditions to identify records, and set fields individually",
+     "Use the IDs and all field values from a record or record collection",
+     "Delete records",
+     "Use a screen input"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "This option lets the element use the `contact` record variable's ID and all of its values at once. It is faster than setting fields one by one."
+   },
+   {
+    "question": "What does the Update Records element do when you select the `contact` record variable?",
+    "options": [
+     "It updates only the Email field",
+     "It creates a new contact",
+     "It updates the record specified in the variable with every value stored in the variable",
+     "It deletes the matched contact"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The element updates the record identified by the variable's ID with all the values stored in the variable."
+   },
+   {
+    "question": "When does the flow run the Not Found path?",
+    "options": [
+     "When a duplicate contact is found",
+     "When no duplicate contact is found",
+     "When the user cancels",
+     "When the flow has an error"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Not Found path runs when Find a Match finds no duplicate. In that case the flow only needs to create the contact."
+   },
+   {
+    "question": "Which settings are correct for the Create Records element on the Not Found path?",
+    "options": [
+     "How to set record field values: `From a Record Variable`; How Many Records to Create: `One`; Record: `contact`",
+     "How to set record field values: `Manually`; How Many Records: `Multiple`",
+     "Record: `Contact from Find a Match`",
+     "How Many Records: `One`, with no record selected"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Create Contact creates one record using the values from the `contact` record variable."
+   },
+   {
+    "question": "Which API names are set in this unit?",
+    "options": [
+     "`Set_Contact_ID`",
+     "`Update_Contact`",
+     "`Create_Contact`",
+     "`Find_a_Match`"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The three elements built here have the API names `Set_Contact_ID`, `Update_Contact` and `Create_Contact`. `Find_a_Match` is an element from an earlier unit, not one built here."
+   },
+   {
+    "question": "What comes in the next unit after all data elements are done?",
+    "options": [
+     "Deleting the flow",
+     "Creating two more screens to tell users what happened",
+     "Deploying to production",
+     "Adding a scheduled trigger"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The next unit creates two more screens so users are informed of the outcome."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

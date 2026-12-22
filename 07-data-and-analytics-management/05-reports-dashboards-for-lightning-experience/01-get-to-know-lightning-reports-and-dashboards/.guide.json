@@ -1,0 +1,246 @@
+{
+ "guide": {
+  "overview": "This unit introduces the core building blocks of Lightning Experience analytics: reports, report types, and dashboards. It shows how to turn a business question into a reporting requirement and then into report criteria, using the story of admin Maria Jimenez and CEO Sita Nagappan-Alvarez at Ursa Major Solar. You learn what each building block does and how folders control access. After this unit you should be able to phrase business needs as answerable reporting questions and explain the difference between a report, a report type, and a dashboard.",
+  "key_learnings": [
+   {
+    "heading": "Why reports and dashboards",
+    "points": [
+     "Business questions are answered by Salesforce data. Requests to build a report usually arrive as a question, such as 'Which products are my top sellers?' or 'How satisfied are my customers?'.",
+     "Before building, take the question, ask follow-up questions, write requirements, and then map the requirements to report criteria.",
+     "Your role as admin is to translate a person's question into the report or dashboard they need."
+    ]
+   },
+   {
+    "heading": "From question to criteria (Maria and Sita example)",
+    "points": [
+     "Original question: 'Which products are my top sellers?'",
+     "Follow-up questions: Is 'top seller' defined by revenue or quantity? Group by product family? What date range? Should discontinued products show?",
+     "Requirements: top sellers means quantity, not revenue. Group by product family. Show all Closed Won opportunities. Do not show inactive products.",
+     "Criteria: Report Type = Opportunities with Products. Report Format = Summary. Grouping = Product Family. Show = All Opportunities. Date Field = Close Date. Range = Current FY. Filter 1 = Product equals Active. Filter 2 = Opportunity Stage equals Closed Won. Filter Logic = 1 AND 2.",
+     "Other sample questions: Lincoln asks which prospects to contact first. Roberto asks for cases over the past year to analyze deflection rate month over month. Sita asks which cities have the most leads."
+    ]
+   },
+   {
+    "heading": "What is a report?",
+    "points": [
+     "A report is a list of records, such as opportunities or accounts, that meet criteria you define.",
+     "You can filter, group, and do math on records, and display them graphically in a chart.",
+     "Maria's report started from opportunities with products. She filtered to Closed Won opportunities for active products in the current financial year, grouped by product family, summed the quantity sold, and showed the result in a vertical bar chart.",
+     "Every report is stored in a folder. Folders determine how reports are accessed and who can view, edit, or manage them."
+    ]
+   },
+   {
+    "heading": "What is a report type?",
+    "points": [
+     "A report type is like a template. It determines which records and fields are available to a report.",
+     "Each report type has a primary object and can optionally include related objects.",
+     "Standard report types are based on a single object (Accounts, Leads, Products) or on related objects (Opportunities with Projects, Campaigns with Contacts).",
+     "Custom report types cover cases where standard types lack the objects or fields you need. Example: a Leads with Activities custom report type uses Leads as the primary object and Activities as the related object. It returns only leads that have activities, whereas the standard Leads report type returns all leads."
+    ]
+   },
+   {
+    "heading": "What is a dashboard?",
+    "points": [
+     "A dashboard is a visual display of key metrics and trends for records in your org.",
+     "Each dashboard widget is based on a single source report. The same report can feed several widgets, for example a bar chart and a pie chart.",
+     "Several widgets on one dashboard page give a visual display of data on a common theme, such as sales performance or customer support.",
+     "To view the individual widgets you need access to the dashboard folder and to the underlying reports."
+    ]
+   },
+   {
+    "heading": "Running user and dynamic dashboards",
+    "points": [
+     "Each dashboard has a running user, and that user's security settings determine which data the dashboard displays.",
+     "If the running user is a specific user, all viewers see data based on that user's access, regardless of their own access. Choose the running user carefully so you don't expose too much data.",
+     "Example: make the sales manager the running user of a team leaderboard. Her team sees their own team's data but not other teams'.",
+     "Dynamic dashboards always run as the logged-in user, so each person sees data according to their own access level. They suit cases where you worry about over-exposing data."
+    ]
+   },
+   {
+    "heading": "Organizing with folders",
+    "points": [
+     "Every report and dashboard lives in a report or dashboard folder.",
+     "Folders determine how content is organized and who can access it.",
+     "Folders can be public, hidden, or shared.",
+     "Access can be controlled by roles, permissions, public groups, territories, and license types.",
+     "A folder can be available to the whole org, or private so only the owner has access."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Report",
+    "definition": "A list of records that meet criteria you define. You can filter, group, summarize, and chart it."
+   },
+   {
+    "term": "Report type",
+    "definition": "A template that determines which records and fields are available when you build a report. It has a primary object and optional related objects."
+   },
+   {
+    "term": "Standard report type",
+    "definition": "A Salesforce-provided report type based on one object or on related objects, such as Accounts or Opportunities with Products."
+   },
+   {
+    "term": "Custom report type",
+    "definition": "An admin-defined report type used when standard types lack the needed objects or fields, such as Leads with Activities."
+   },
+   {
+    "term": "Dashboard",
+    "definition": "A visual display of key metrics and trends for records in your org, made of widgets."
+   },
+   {
+    "term": "Dashboard widget",
+    "definition": "A component on a dashboard. Each widget is based on a single source report."
+   },
+   {
+    "term": "Running user",
+    "definition": "The user whose security settings determine what data a dashboard displays to all viewers."
+   },
+   {
+    "term": "Dynamic dashboard",
+    "definition": "A dashboard whose running user is always the logged-in user, so each person sees data per their own access."
+   },
+   {
+    "term": "Folder",
+    "definition": "A container for reports or dashboards that controls organization and access. It can be public, hidden, or shared."
+   },
+   {
+    "term": "Primary object",
+    "definition": "The main object of a report type, which determines the core records returned."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can turn a business question into follow-up questions, requirements, and criteria.",
+   "I can define a report, a report type, and a dashboard and say how they differ.",
+   "I know a report type has a primary object and optional related objects.",
+   "I know when to use a custom report type rather than a standard one.",
+   "I know each dashboard widget uses one source report.",
+   "I can explain the running user and dynamic dashboards.",
+   "I know folders can be public, hidden, or shared, and which factors control access."
+  ],
+  "quiz": [
+   {
+    "question": "What is a dashboard?",
+    "options": [
+     "A list of records that meet the criteria you define.",
+     "A visual display of key metrics and trends for records in your org.",
+     "A list of key tasks to be completed in your org.",
+     "A view of your computer's memory usage."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A dashboard is a visual display of key metrics and trends. The first option describes a report. The other two are unrelated to Salesforce dashboards."
+   },
+   {
+    "question": "What does a report type determine?",
+    "options": [
+     "Which fields and records are available for use when creating a report.",
+     "Who can access the report.",
+     "The date range used for the report.",
+     "The colors available in a dashboard."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "A report type works like a template and selects the records and fields available. Access is controlled by folders. Date range is a report criterion. Colors are unrelated."
+   },
+   {
+    "question": "Which approach does the unit recommend before building a report from a business question?",
+    "options": [
+     "Pick a chart type first",
+     "Ask follow-up questions, write requirements, then map them to report criteria",
+     "Create a custom report type right away",
+     "Set the dashboard running user first"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit says to take the question, ask follow-up questions, write requirements, and then map those to criteria."
+   },
+   {
+    "question": "In the Ursa Major Solar example, what did 'top sellers' mean?",
+    "options": [
+     "Highest revenue",
+     "Highest quantity",
+     "Most leads",
+     "Most cases"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Follow-up questions clarified that top sellers meant quantity rather than revenue."
+   },
+   {
+    "question": "Erin wants only leads that have associated activities. What is the best solution?",
+    "options": [
+     "Use the standard Leads report type",
+     "Use a custom report type such as Leads with Activities",
+     "Use a dynamic dashboard",
+     "Put the report in a hidden folder"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The standard Leads type returns all leads. A custom report type with Leads as the primary object and Activities as the related object returns only leads with activities."
+   },
+   {
+    "question": "Which statements about dashboard widgets are true?",
+    "options": [
+     "Each widget is based on a single source report",
+     "The same source report can be used for several widgets",
+     "A widget can combine several source reports",
+     "Viewers need access to the underlying reports to see the widgets"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "Each widget uses one source report, and one report can feed multiple widgets. Viewing widgets requires access to the underlying reports. A single widget cannot combine multiple reports."
+   },
+   {
+    "question": "A dashboard's running user is a specific sales manager. What do viewers see?",
+    "options": [
+     "Data based on each viewer's own access",
+     "Data based on the sales manager's access",
+     "No data",
+     "Only data they own"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "With a specific running user, all viewers see data according to that user's security settings, regardless of their own."
+   },
+   {
+    "question": "Which dashboard type shows each viewer data according to their own access level?",
+    "options": [
+     "A dashboard with a specific running user",
+     "A dynamic dashboard",
+     "A hidden-folder dashboard",
+     "A dashboard with a pie chart"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "In a dynamic dashboard the running user is always the logged-in user."
+   },
+   {
+    "question": "What controls who can view, edit, or manage reports and dashboards?",
+    "options": [
+     "Folders",
+     "Chart types",
+     "Report formats",
+     "Filter logic"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Folders, which can be public, hidden, or shared, determine access. Access can be based on roles, permissions, public groups, territories, and license types."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

@@ -1,0 +1,258 @@
+{
+ "guide": {
+  "overview": "This unit follows Maria Jimenez, the admin at Ursa Major Solar, as she builds an Energy Audit custom object in Salesforce. Ursa Major Solar is a growing Southwest-based supplier of solar components and systems with about 200 employees. It is expanding into personalized energy assessments and needs somewhere to track the results. You learn the business value of custom objects and fields. You create a custom object, a custom tab and five custom fields. You then enter sample records and turn on feed tracking. The Energy Audit object is reused in later units of the badge, so the setup has to be right. The unit ends with a hands-on challenge worth 500 points. It takes about 30 minutes.",
+  "key_learnings": [
+   {
+    "heading": "Why custom objects and fields matter",
+    "points": [
+     "Salesforce provides standard objects and fields for common business records, such as accounts, leads and contacts.",
+     "Every organization is unique. Custom objects and fields let a company store and manage data in the way that best fits its needs.",
+     "Ursa Major Solar was tracking audits in a spreadsheet. A custom `Energy Audit` object gives them a proper place to track customers' energy usage and recommend a suitable solar panel installation.",
+     "Existing custom fields can be modified at any time. For example, you can change a text-entry field to a picklist to clean up data for reports."
+    ]
+   },
+   {
+    "heading": "Preparing: Trailhead Playground",
+    "points": [
+     "Create a new Trailhead Playground before you begin. Scroll to the bottom of the page, click the dropdown (three dots) next to Launch, and select Create a Trailhead Playground.",
+     "Creation typically takes 3–4 minutes.",
+     "No special app installation is required."
+    ]
+   },
+   {
+    "heading": "Creating the custom object",
+    "points": [
+     "Path: Setup (gear icon) > Object Manager tab > Create > Custom Object.",
+     "Label: `Energy Audit`. Plural label: `Energy Audits`. Select the box showing that the label starts with a vowel sound.",
+     "In the Search Status section, select Allow Search.",
+     "Select Launch New Custom Tab Wizard after saving this custom object.",
+     "Leave the other values as they are and click Save. The object name (API name) is `Energy_Audit`."
+    ]
+   },
+   {
+    "heading": "Creating the custom object tab",
+    "points": [
+     "A custom tab makes the object easy for users to reach. Without a custom tab, you can't add a custom object to an app.",
+     "In the wizard, the Energy Audit object is already selected. Click the Tab Style lookup and choose the Sun color scheme and icon.",
+     "Click Next twice. Then choose which custom apps get the tab. For now, deselect Include Tab and select only Sales (`standard__LightningSales`).",
+     "Click Save.",
+     "A custom app is a set of fields, objects, permissions and other functions assembled to support a business process. You build one in the next unit."
+    ]
+   },
+   {
+    "heading": "Creating custom fields",
+    "points": [
+     "First decide which field type you need. Then go to Fields & Relationships > New.",
+     "Type of Installation is a Picklist (API name `Type_of_Installation`). Choose Enter values, with each value separated by a new line. The values are Rooftop, Carport and Ground mounted. Select Use first value as default value. Leave field-level security as is and keep Energy Audit Layout selected.",
+     "Account is a Lookup Relationship related to Account. It is always required.",
+     "Average Annual Electric Cost is a Currency field (`Average_Annual_Electric_Cost`). Length is 16 and decimal places are 2. The help text is 'Annual cost per square foot.' It is always required.",
+     "Annual Energy Usage (kWh) is a Number field (`Annual_Energy_Usage_kWh`). The help text is 'Usage per square foot.' It is always required.",
+     "Audit Notes is a Text Area (Long) field (`Audit_Notes`) with 5 visible lines.",
+     "Unless the Parameters column says otherwise, leave each field setting as it is."
+    ]
+   },
+   {
+    "heading": "Creating Energy Audit records",
+    "points": [
+     "Open the App Launcher, find Energy Audits, click New, enter the values and use Save & New for the next record.",
+     "Sample records: Burlington evaluation (Rooftop, Burlington Textiles Corp of America, 1.86, 23), UA Spring assessment (Carport, University of Arizona, 2.19, 30), GenePoint 5-year review (Rooftop, GenePoint, 1.56, 21), and sForce Los Altos Hills campus (Ground mounted, sForce, 1.77, 25).",
+     "The cost and usage values are per square foot, so they add up for buildings with thousands of square feet."
+    ]
+   },
+   {
+    "heading": "Enabling feed tracking",
+    "points": [
+     "Feed Tracking enables Chatter feeds for an object. Consultants can then follow changes to audit records and see feed updates.",
+     "Path: Setup > Quick Find 'Feed Tracking' > Feed Tracking > click Energy Audit > select Enable Feed Tracking.",
+     "Select all of the fields except Owner and All Related Objects, then click Save.",
+     "The challenge requires tracking on Account, Audit Notes, Energy Audit Name, Type of Installation, Annual Energy Usage (kWh) and Average Annual Electric Cost."
+    ]
+   },
+   {
+    "heading": "Challenge checklist",
+    "points": [
+     "Create the object: label `Energy Audit`, plural `Energy Audits`, object name `Energy_Audit`, Allow Search, plus the custom tab.",
+     "Create the five custom fields described above.",
+     "Enable feed tracking on the six fields listed above.",
+     "The challenge is worth 500 points."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Standard object",
+    "definition": "An object Salesforce provides for common business records, such as Account, Lead and Contact."
+   },
+   {
+    "term": "Custom object",
+    "definition": "An object an admin creates to store data specific to the organization, such as Energy Audit."
+   },
+   {
+    "term": "Custom field",
+    "definition": "A field an admin adds to an object to capture information the organization needs."
+   },
+   {
+    "term": "Custom tab",
+    "definition": "A tab that gives users access to a custom object. It is required before the object can be added to an app."
+   },
+   {
+    "term": "Custom app",
+    "definition": "A set of fields, objects, permissions and other functions assembled to support a business process."
+   },
+   {
+    "term": "Picklist",
+    "definition": "A field type that lets users choose from a predefined list of values."
+   },
+   {
+    "term": "Lookup Relationship",
+    "definition": "A field type that links a record to a record of another object, such as Account."
+   },
+   {
+    "term": "Feed Tracking",
+    "definition": "A setting that enables Chatter feeds for an object so that changes to tracked fields appear in feed updates."
+   },
+   {
+    "term": "Object Manager",
+    "definition": "The Setup area where you create and manage standard and custom objects."
+   },
+   {
+    "term": "Trailhead Playground",
+    "definition": "A hands-on org for completing Trailhead challenges."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain the business value of custom objects and fields.",
+   "I can create the Energy Audit custom object with the right labels and Allow Search.",
+   "I know a custom tab is needed before an object can be added to an app.",
+   "I can create the five custom fields with the right types and settings.",
+   "I can enter Energy Audit records from the App Launcher.",
+   "I can enable feed tracking on the Energy Audit object and choose its fields."
+  ],
+  "quiz": [
+   {
+    "question": "Why does Ursa Major Solar need a custom object?",
+    "options": [
+     "Standard objects can't be used in Salesforce",
+     "It needs a place to track energy audit results that standard objects don't fit",
+     "Custom objects are the only objects that support search",
+     "Custom objects replace the need for accounts"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Standard objects cover common record types. Custom objects let a company store data that fits its own needs, such as energy audits. Standard objects can still be used, and accounts are still needed because the audit is related to them."
+   },
+   {
+    "question": "What happens if you don't create a custom tab for a custom object?",
+    "options": [
+     "You can't add the custom object to an app",
+     "You can't create fields on the object",
+     "The object can't be created",
+     "Records are deleted automatically"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit states that without a custom tab you can't add a custom object to an app."
+   },
+   {
+    "question": "Which field type is used for Type of Installation?",
+    "options": [
+     "Text",
+     "Picklist",
+     "Lookup Relationship",
+     "Number"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A picklist lets consultants choose from Rooftop, Carport and Ground mounted."
+   },
+   {
+    "question": "Which field type connects an Energy Audit to an Account?",
+    "options": [
+     "Lookup Relationship",
+     "Picklist",
+     "Currency",
+     "Text Area (Long)"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The Account field is a Lookup Relationship related to Account."
+   },
+   {
+    "question": "Which settings apply to Average Annual Electric Cost? Select all that apply.",
+    "options": [
+     "Currency field type",
+     "Length 16",
+     "Decimal places 2",
+     "Visible lines 5"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "It is a Currency field with length 16 and 2 decimal places. Visible lines apply to the Text Area (Long) Audit Notes field."
+   },
+   {
+    "question": "In the custom tab wizard, which app is the tab made visible in?",
+    "options": [
+     "Service only",
+     "Sales (standard__LightningSales) only",
+     "All apps",
+     "No apps"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "You deselect Include Tab and select only Sales (`standard__LightningSales`)."
+   },
+   {
+    "question": "What does enabling Feed Tracking on Energy Audit do?",
+    "options": [
+     "Enables Chatter feeds so users can follow changes to audit records",
+     "Deletes old records",
+     "Adds the object to every app",
+     "Makes all fields required"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Feed Tracking enables Chatter feeds for the object so consultants can see feed updates when records change."
+   },
+   {
+    "question": "Which are required parts of the challenge? Select all that apply.",
+    "options": [
+     "Object name Energy_Audit",
+     "Allow Search",
+     "Five custom fields",
+     "Feed tracking on Owner and All Related Objects"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The object needs name `Energy_Audit`, Allow Search and five fields. You select all fields except Owner and All Related Objects for feed tracking, so option 3 is wrong."
+   },
+   {
+    "question": "Where do you start creating a custom object?",
+    "options": [
+     "Setup > Object Manager > Create > Custom Object",
+     "App Launcher > Energy Audits",
+     "Setup > Feed Tracking",
+     "Developer Console"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "In Setup, open the Object Manager tab, then click Create | Custom Object."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

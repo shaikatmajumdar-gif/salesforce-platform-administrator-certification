@@ -1,0 +1,204 @@
+{
+ "guide": {
+  "overview": "This unit is the last step of the AW Computing discount approval process project. You deactivate the Discount Approval Process, add final approval actions (a field update, an email alert and a record lock change), add final rejection actions (two field updates and an email alert), and then activate the process. Final approval actions run when all required approvals are obtained. Final rejection actions run when an approver rejects the request and it reaches the final rejection state. The unit ends with a hands-on challenge worth 100 points in your own org.",
+  "key_learnings": [
+   {
+    "heading": "Final approval vs final rejection actions",
+    "points": [
+     "Final approval actions occur when all required approvals are obtained.",
+     "Final rejection actions occur when an approver rejects the request and it moves to the final rejection state.",
+     "Depending on the discount percentage requested, either VP Allison Wheeler or a Manager may have actions to complete at this point.",
+     "These are the last steps of the discount approval process."
+    ]
+   },
+   {
+    "heading": "Setting up final approval actions",
+    "points": [
+     "From Setup, go to Approval Processes and click Discount Approval Process, if you have navigated away from it.",
+     "Click Deactivate at the top of the process page before you edit the actions.",
+     "In the Final Approval Actions list, click Add New, then Field Update. Set Field to Update to Approval Status, choose Picklist Options: A specific value, and select Approved. Then click Save. The Name and Unique Name fields auto-complete.",
+     "In the Final Approval Actions list, click Add New, then Email Alert. Choose the email template. Set Recipient Type to Owner and Selected Recipient to Opportunity Owner. The Description and Unique Name auto-populate. Click Save.",
+     "In the Final Approval Actions section, click Edit next to Record Lock. Select Unlock the record for editing, then click Save."
+    ]
+   },
+   {
+    "heading": "Setting up final rejection actions",
+    "points": [
+     "In the Final Rejection Actions list, click Add New, then Field Update. Set Field to Update to Approval Status, choose A specific value, and select Not Approved. Then click Save & New.",
+     "The second rejection field update uses Object Opportunity and Field to Update Discount Percentage. Under Number Options, choose A blank value (null). Then click Save. This clears the requested discount when the request is rejected.",
+     "In the Final Rejection Actions section, click Add New, then Email Alert. Use the Discount Rejected email template. Set Recipient Type to Owner and Selected Recipient to Opportunity Owner. Then click Save.",
+     "The rejection email notifies the opportunity owner of the rejection."
+    ]
+   },
+   {
+    "heading": "Activating the process",
+    "points": [
+     "After all actions are added, click Activate, then click OK to confirm the activation.",
+     "The completed project gives you an automated approval process with specific criteria tied to specific approvers. It also sends auto-generated emails for approval and rejection actions.",
+     "You complete the project in your own hands-on org and earn a badge. The unit includes a Challenge worth 100 points."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Final Approval Actions",
+    "definition": "Actions that run when all required approvals have been obtained."
+   },
+   {
+    "term": "Final Rejection Actions",
+    "definition": "Actions that run when an approver rejects the request and it moves to the final rejection state."
+   },
+   {
+    "term": "Field Update",
+    "definition": "An approval action that sets a field to a specific value, such as Approval Status to Approved, or to a blank value (null)."
+   },
+   {
+    "term": "Email Alert",
+    "definition": "An approval action that sends an email using an email template to selected recipients, such as the Opportunity Owner."
+   },
+   {
+    "term": "Record Lock",
+    "definition": "A final approval setting that controls whether the record stays locked. Here it is set to Unlock the record for editing."
+   },
+   {
+    "term": "Activate",
+    "definition": "The button that turns the approval process on. The process must be deactivated before you can add actions."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Explain when final approval actions and final rejection actions run.",
+   "Deactivate the Discount Approval Process before adding actions.",
+   "Add the final approval field update: Approval Status set to Approved.",
+   "Add the final approval email alert to the Opportunity Owner.",
+   "Set Record Lock to Unlock the record for editing.",
+   "Add the rejection field update: Approval Status set to Not Approved.",
+   "Add the rejection field update: Opportunity Discount Percentage set to null.",
+   "Add the rejection email alert using the Discount Rejected template.",
+   "Click Activate and confirm with OK."
+  ],
+  "quiz": [
+   {
+    "question": "What must you do to the Discount Approval Process before adding final approval actions?",
+    "options": [
+     "Delete it",
+     "Deactivate it",
+     "Clone it",
+     "Nothing, you can add actions while it is active"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The project tells you to click Deactivate at the top of the process page before adding actions. You click Activate again at the end."
+   },
+   {
+    "question": "What does the final approval field update do?",
+    "options": [
+     "Sets Approval Status to Approved",
+     "Sets Approval Status to Not Approved",
+     "Sets Discount Percentage to null",
+     "Locks the record"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The final approval field update sets Approval Status to the specific value Approved. Not Approved belongs to the rejection actions."
+   },
+   {
+    "question": "Which Record Lock option do you select in the final approval actions?",
+    "options": [
+     "Lock the record from being edited",
+     "Unlock the record for editing",
+     "Delete the record",
+     "Leave the default and change nothing"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "You click Edit next to Record Lock and select Unlock the record for editing, then click Save."
+   },
+   {
+    "question": "Which are final rejection actions in this project? Select all that apply.",
+    "options": [
+     "Field update setting Approval Status to Not Approved",
+     "Field update setting Discount Percentage on Opportunity to a blank value (null)",
+     "Email alert using the Discount Rejected template to the Opportunity Owner",
+     "Field update setting Approval Status to Approved"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Rejection actions are two field updates (Not Approved, and Discount Percentage set to null) plus a Discount Rejected email alert. Setting Approved is a final approval action."
+   },
+   {
+    "question": "When do final rejection actions occur?",
+    "options": [
+     "When the request is first submitted",
+     "When an approver rejects the request and it moves to the final rejection state",
+     "When all required approvals are obtained",
+     "When the process is deactivated"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Final rejection actions run when an approver rejects the request and it moves to the final rejection state. Option C describes final approval actions."
+   },
+   {
+    "question": "Who is the recipient of the approval and rejection email alerts?",
+    "options": [
+     "The VP, Allison Wheeler",
+     "The Opportunity Owner",
+     "All Managers",
+     "The Account Owner"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Both email alerts use Recipient Type Owner and Selected Recipient Opportunity Owner."
+   },
+   {
+    "question": "Which Number Options choice clears the Discount Percentage on rejection?",
+    "options": [
+     "A specific value of 0",
+     "A formula value",
+     "A blank value (null)",
+     "Use the previous value"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The second rejection field update sets Discount Percentage on Opportunity to A blank value (null)."
+   },
+   {
+    "question": "Which button do you click in the first rejection field update to go straight to creating the second rejection action?",
+    "options": [
+     "Save & New",
+     "Cancel",
+     "Activate",
+     "Quick Save"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The first rejection field update is saved with Save & New, which opens a new rejection action form for the Discount Percentage update."
+   },
+   {
+    "question": "What is the last step in the project?",
+    "options": [
+     "Click Activate, then click OK to confirm",
+     "Deactivate the process",
+     "Edit Record Lock",
+     "Create the email template"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "After adding all the rejection actions, you click Activate and then OK to confirm the activation."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

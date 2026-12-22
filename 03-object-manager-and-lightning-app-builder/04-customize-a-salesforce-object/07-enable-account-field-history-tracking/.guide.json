@@ -1,0 +1,200 @@
+{
+ "guide": {
+  "overview": "This unit is a short hands-on project (about 10 minutes, +100 points challenge). VP of Support Noah Larkin wants to know which accounts are marked as having support plans each week, and which accounts lack a support plan expiration date. You enable field history tracking on the Account object for two fields (`Has Support Plan` and `Support Plan Expiration Date`), then add the Account History related list to the Account page layout so the tracked changes show on records such as Edge Communications. It is followed by a last project step on validation rules.",
+  "key_learnings": [
+   {
+    "heading": "What field history tracking does",
+    "points": [
+     "Field history tracking lets you track changes on up to 20 standard or custom fields on an object.",
+     "For each tracked change it logs the date and time of the change, the user who made it, and the old and new values.",
+     "You can view the history on a record's History related list or through History reports.",
+     "In this project the business need is to see which accounts are marked as having support plans and which have no support plan expiration date."
+    ]
+   },
+   {
+    "heading": "Enable tracking on Account",
+    "points": [
+     "From Setup, click Object Manager and select Account.",
+     "Select Fields & Relationships, then click Set History Tracking.",
+     "Select Enable Account History.",
+     "Select the two fields to track: `Has Support Plan` and `Support Plan Expiration Date`.",
+     "Click Save."
+    ]
+   },
+   {
+    "heading": "Add the Account History related list to the page layout",
+    "points": [
+     "From the App Launcher, find and select Sales, click the Accounts tab, choose the All Accounts list view, and open Edge Communications.",
+     "From the Setup menu, select Edit Object. The Account object detail page opens in a new browser tab.",
+     "Click Page Layouts, then Account Layout.",
+     "In the palette, click Related Lists. Drag Account History onto the layout and drop it below the Contacts related list.",
+     "Click Save. When asked whether to overwrite users' related list customizations, click No.",
+     "Close the current tab, go back to the Edge Communications record, and refresh. The new Account History related list appears."
+    ]
+   },
+   {
+    "heading": "Next step and resources",
+    "points": [
+     "The last step of the project uses validation rules to help Noah make sure the team supplies the necessary information.",
+     "Resources: Salesforce Help articles 'Field History Tracking' and 'Track Field History for Standard Objects'.",
+     "The project is completed in your own hands-on org, and the challenge is worth +100 points."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Field history tracking",
+    "definition": "A feature that logs changes to up to 20 standard or custom fields on an object, recording date and time, user, and old and new values."
+   },
+   {
+    "term": "Account History related list",
+    "definition": "A related list on the account record page that shows the tracked field changes. You must add it to the page layout."
+   },
+   {
+    "term": "Set History Tracking",
+    "definition": "The button under Fields & Relationships in Object Manager where you enable history and choose the fields to track."
+   },
+   {
+    "term": "History report",
+    "definition": "A report that lets you view tracked field history data outside the record page."
+   },
+   {
+    "term": "Page layout",
+    "definition": "The configuration that controls which fields and related lists appear on a record page."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can state that history tracking covers up to 20 standard or custom fields per object.",
+   "I can list what each tracked change logs: date/time, user, old value and new value.",
+   "I can find Set History Tracking in Object Manager > Account > Fields & Relationships.",
+   "I know the two fields tracked: Has Support Plan and Support Plan Expiration Date.",
+   "I know to add Account History to the Account Layout below the Contacts related list.",
+   "I know to click No when asked about overwriting users' related list customizations.",
+   "I know that tracked history can be viewed on the related list or in History reports."
+  ],
+  "quiz": [
+   {
+    "question": "How many standard or custom fields can you track per object with field history tracking?",
+    "options": [
+     "5",
+     "10",
+     "20",
+     "Unlimited"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Field history tracking supports up to 20 standard or custom fields on an object."
+   },
+   {
+    "question": "Which information is logged for each tracked field change? (Select all that apply.)",
+    "options": [
+     "Date and time of the change",
+     "The user who made the change",
+     "Old and new values",
+     "The user's IP address"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Tracking logs the date and time, the user, and the old and new values. IP address is not part of it."
+   },
+   {
+    "question": "Where do you click to enable history tracking for Account fields?",
+    "options": [
+     "Setup > Object Manager > Account > Fields & Relationships > Set History Tracking",
+     "Setup > Process Automation > Flow",
+     "Setup > Object Manager > Account > Validation Rules",
+     "App Launcher > Sales > Accounts > New"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Set History Tracking is in Fields & Relationships for the object in Object Manager."
+   },
+   {
+    "question": "Which two Account fields are tracked in this project?",
+    "options": [
+     "Account Name and Industry",
+     "Has Support Plan and Support Plan Expiration Date",
+     "Annual Revenue and Rating",
+     "Phone and Website"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Noah needs to see support plan status and expiration date, so those two fields are tracked."
+   },
+   {
+    "question": "After enabling tracking, why do you still need to edit the page layout?",
+    "options": [
+     "Tracking does not work until the layout is saved",
+     "The Account History related list is not on the layout by default, so it must be added to be visible on records",
+     "To make the fields required",
+     "To increase the 20 field limit"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The history data is logged once enabled, but the Account History related list must be added to the layout to see it on the record."
+   },
+   {
+    "question": "Where should you drop the Account History related list on the Account Layout in this project?",
+    "options": [
+     "Above the Highlights panel",
+     "Below the Contacts related list",
+     "In the Fields section",
+     "Below the Opportunities field"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The instructions say to drag it onto the layout and drop it below the Contacts related list."
+   },
+   {
+    "question": "When prompted to overwrite users' related list customizations after saving the layout, what do you choose?",
+    "options": [
+     "Yes",
+     "No",
+     "Cancel the save",
+     "Delete the layout"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The project instructs you to click No so users' own related list customizations are kept."
+   },
+   {
+    "question": "Besides the History related list, how else can tracked changes be viewed?",
+    "options": [
+     "History reports",
+     "Debug logs",
+     "Flow Builder",
+     "Event Monitoring only"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit states history can be viewed on a record's History related list or through History reports."
+   },
+   {
+    "question": "What is the final step of the larger project after this unit?",
+    "options": [
+     "Creating a Flow",
+     "Working with validation rules so the team supplies necessary information",
+     "Creating a report type",
+     "Deploying with change sets"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit ends by pointing to the last step, which uses validation rules."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

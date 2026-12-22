@@ -1,0 +1,272 @@
+{
+ "guide": {
+  "overview": "This unit introduces Salesforce Identity, a set of features that lets you give the right people the right access to the right resources at the right time. It covers what \"identity\" means at Salesforce, the seven main features (single sign-on, external client apps, social sign-on, multi-factor authentication, My Domain, centralized user account management and the App Launcher), how they fit together, and how to enable Salesforce Identity through licensing. The goal is to improve security while making it easier for users to reach the apps they need.",
+  "key_learnings": [
+   {
+    "heading": "What Salesforce Identity does",
+    "points": [
+     "Salesforce Identity gives the right people the right access to the right resources at the right time.",
+     "You control who can access your orgs and who can use apps running on the Salesforce Platform, on-premises, in other clouds and on mobile devices.",
+     "It increases security and also makes it easier for users to reach the apps and services they need.",
+     "Benefits: users remember fewer usernames and passwords; admins spend less time on login problems; developers build web and mobile apps that fit existing business processes; CIOs strengthen security and trust while using their authentication investment; customers get help without hassle; partners can integrate their solutions with your org."
+    ]
+   },
+   {
+    "heading": "What identity means",
+    "points": [
+     "In general tech usage, identity means identity providers ensure people are who they say they are.",
+     "At Salesforce, identity is digital information about users: who the user is and what they can do in a particular context.",
+     "It can include attributes such as first and last name, contact information and job title."
+    ]
+   },
+   {
+    "heading": "Planning an implementation",
+    "points": [
+     "Identity management is a huge administrative area, so start by deciding which features suit your org and prioritizing them.",
+     "Introduce one or two features first, then add more over time.",
+     "Main features: single sign-on, external client apps, social sign-on, multi-factor authentication, My Domain, centralized user account management, App Launcher."
+    ]
+   },
+   {
+    "heading": "Single sign-on (SSO)",
+    "points": [
+     "SSO lets users access all authorized resources without logging in separately to each one and without separate credentials per app.",
+     "Users can be connected to apps in other Salesforce orgs and other clouds, for example Google Apps, Microsoft Office 365 or Box, if the apps are configured for SSO."
+    ]
+   },
+   {
+    "heading": "External client apps",
+    "points": [
+     "External client apps are the authorized resources that signed-on users access. They bring Salesforce orgs, third-party apps and services together.",
+     "If an external client app is created without SSO, it acts like a bookmark: users reach it from the App Launcher or dropdown app menu but may need to sign in again.",
+     "With SSO configured, admins can set security policies and have explicit control over who uses which apps.",
+     "External client apps can also manage authentication and policies for mobile applications."
+    ]
+   },
+   {
+    "heading": "Social sign-on",
+    "points": [
+     "Users log in to a Salesforce org with credentials from an external authentication provider such as Facebook, X, LinkedIn or Google. These are set up with a few clicks; others such as PayPal and Amazon need a little more work.",
+     "It is especially useful for letting customers log in to an Experience Cloud site without creating a new username and password.",
+     "Difference from SSO: SSO gives access to many authorized resources without logging in to each one; social sign-on lets users log in using an existing social account."
+    ]
+   },
+   {
+    "heading": "Multi-factor authentication (MFA)",
+    "points": [
+     "MFA is required for all users who log in directly to Salesforce (contractually required for the Salesforce UI) and is a default part of login for production orgs.",
+     "Users provide two or more factors. One is username and password; others come from a verification method the user possesses, such as an authenticator app or USB security key.",
+     "With the Salesforce Authenticator app, the second factor can be a response to a push notification on the user's mobile device.",
+     "MFA adds a few seconds to login, but even if an attacker gets a password they cannot log in."
+    ]
+   },
+   {
+    "heading": "My Domain",
+    "points": [
+     "My Domain lets you customize your Salesforce URL to include your company or brand name, for example https://jedeye-tech.my.salesforce.com. It creates a subdomain within the Salesforce domain.",
+     "You can customize the login page to reflect your brand design and messaging, and gain more control over login and simpler authentication.",
+     "Salesforce requires My Domain to: work in multiple Salesforce orgs in the same browser; set up SSO with external identity vendors; set up authentication providers such as Google and Facebook for social login.",
+     "All orgs get a My Domain by default. For production orgs, if none was specified at creation, the default is based on the internal Salesforce org ID. You can change it."
+    ]
+   },
+   {
+    "heading": "Centralized user account management",
+    "points": [
+     "Admins manage all user account tasks in one place: grant access to other apps and revoke or freeze access when needed.",
+     "Admins can apply login policies and security controls, for example preventing login attempts by anyone who does not know your domain name.",
+     "Gives greater security control, reduces access-related risk and eases life for users."
+    ]
+   },
+   {
+    "heading": "App Launcher",
+    "points": [
+     "The App Launcher is part of Salesforce Identity and shows tiles for standard apps, custom apps and external client apps.",
+     "Users reach all apps from one location without logging in again. Admins choose which third-party and external client apps are added and which users see which apps.",
+     "In Lightning Experience it is on the left side of the navigation bar; in Salesforce Classic it is in the dropdown app menu."
+    ]
+   },
+   {
+    "heading": "Integrated solution and enabling Identity",
+    "points": [
+     "Identity information is stored in the org's back office, so you configure identities in one place. Directory Integration in the diagram represents third-party technology.",
+     "Users move from desktop to mobile with the same credentials.",
+     "Salesforce Identity is included in standard user licenses. Special Identity Only licenses exist for users who want features like SSO but not other parts of Salesforce such as Sales Cloud or Service Cloud."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Salesforce Identity",
+    "definition": "A set of features giving the right people the right access to the right resources at the right time."
+   },
+   {
+    "term": "Single sign-on (SSO)",
+    "definition": "Lets users access all authorized resources without logging in separately to each one."
+   },
+   {
+    "term": "Social sign-on",
+    "definition": "Lets users log in to a Salesforce org using credentials from an external provider such as Google, Facebook, LinkedIn or X."
+   },
+   {
+    "term": "External client app",
+    "definition": "An authorized resource that brings Salesforce orgs, third-party apps and services together; acts like a bookmark unless configured for SSO."
+   },
+   {
+    "term": "Multi-factor authentication (MFA)",
+    "definition": "Login that requires two or more factors, such as password plus an authenticator app or USB security key."
+   },
+   {
+    "term": "My Domain",
+    "definition": "A feature that lets you customize your Salesforce URL and login page with your company or brand name."
+   },
+   {
+    "term": "Centralized user account management",
+    "definition": "Managing all user account tasks, access grants, revocation and login policies, in one place."
+   },
+   {
+    "term": "App Launcher",
+    "definition": "A page of tiles for standard, custom and external client apps, letting users reach all apps from one place."
+   },
+   {
+    "term": "Identity Only license",
+    "definition": "A license for users who need features like SSO but not other Salesforce products such as Sales Cloud or Service Cloud."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Explain how Salesforce Identity helps admins, users, developers, CIOs, customers and partners.",
+   "List the seven main Salesforce Identity features.",
+   "Distinguish SSO from social sign-on.",
+   "Explain why external client apps should be configured for SSO.",
+   "Describe MFA and examples of verification methods.",
+   "State what My Domain does and what requires it.",
+   "Describe centralized user account management and the App Launcher.",
+   "Explain how Identity is licensed."
+  ],
+  "quiz": [
+   {
+    "question": "How do admins and businesses benefit from Salesforce Identity?",
+    "options": [
+     "Convenient one-click access to all apps so users can be more productive.",
+     "Users create more passwords, which provides higher levels of security.",
+     "Decentralized user management.",
+     "Admins can log in as any user in their org."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Identity gives users easy access to all the apps they need, which boosts productivity. It reduces passwords, centralizes (not decentralizes) user management, and has nothing to do with admins logging in as any user."
+   },
+   {
+    "question": "What's the difference between single sign-on (SSO) and social sign-on?",
+    "options": [
+     "With SSO, users log in to each service they access. With social sign-on, users can log in using their social account credentials.",
+     "With SSO, users can access services without logging in to each one. With social sign-on, users can access a service using their social account credentials.",
+     "With SSO, users can access unauthorized resources.",
+     "Social sign-on is for Experience Cloud sites only."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "SSO removes separate logins to each authorized resource; social sign-on uses an external provider account such as Google or Facebook. SSO covers only authorized resources, and social sign-on is not limited to Experience Cloud sites, although it is especially useful there."
+   },
+   {
+    "question": "Which of the following are listed as main features of Salesforce Identity?",
+    "options": [
+     "Single sign-on",
+     "My Domain",
+     "App Launcher",
+     "Einstein Bots"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "SSO, My Domain and App Launcher are core Identity features. Einstein Bots is not in the list."
+   },
+   {
+    "question": "What happens when an external client app is created without SSO?",
+    "options": [
+     "It cannot be used at all.",
+     "It acts like a bookmark and users may need to sign in again.",
+     "It automatically uses MFA only.",
+     "It is hidden from the App Launcher permanently."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Without SSO the app is essentially a bookmark reachable from the App Launcher or app menu, but users sometimes must sign in again."
+   },
+   {
+    "question": "Which are required to have a My Domain in place?",
+    "options": [
+     "Working in multiple Salesforce orgs in the same browser",
+     "Setting up SSO with external identity vendors",
+     "Setting up authentication providers like Google and Facebook",
+     "Using the App Launcher in Classic"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Salesforce requires My Domain for the first three. The App Launcher does not require it according to the source."
+   },
+   {
+    "question": "Which is an example of a second factor in MFA?",
+    "options": [
+     "A second password typed into the same form",
+     "An authenticator app or USB security key",
+     "The user's job title",
+     "The My Domain URL"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Additional factors come from a verification method the user possesses, such as an authenticator app or security key. Password is the first factor."
+   },
+   {
+    "question": "Where do users find the App Launcher in Lightning Experience?",
+    "options": [
+     "In the dropdown app menu only",
+     "On the left side of the navigation bar",
+     "In Setup under Users",
+     "In the browser address bar"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "In Lightning Experience it is on the left side of the navigation bar; the dropdown app menu is how Salesforce Classic users reach it."
+   },
+   {
+    "question": "What does Salesforce Identity licensing look like?",
+    "options": [
+     "It requires a separate purchase for every org",
+     "It is included in standard user licenses, and Identity Only licenses exist for users who need features like SSO without other Salesforce clouds",
+     "It is only available with Identity Only licenses",
+     "It is only for Experience Cloud users"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Identity is included in standard user licenses, and Identity Only licenses cover users who do not need Sales Cloud or Service Cloud."
+   },
+   {
+    "question": "Which statement about My Domain is true?",
+    "options": [
+     "Only production orgs can have one",
+     "It creates a subdomain within the Salesforce domain and lets you brand the login page",
+     "It cannot be changed once set",
+     "It replaces MFA"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "My Domain creates a subdomain of Salesforce's domain and allows login page branding. All orgs get one by default and it can be changed. It does not replace MFA."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

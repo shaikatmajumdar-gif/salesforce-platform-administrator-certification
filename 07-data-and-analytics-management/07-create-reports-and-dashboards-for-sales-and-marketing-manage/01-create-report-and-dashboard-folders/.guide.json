@@ -1,0 +1,231 @@
+{
+ "guide": {
+  "overview": "This unit introduces the reports and dashboards project and walks you through the first hands-on task: organizing your work in folders. You learn why reports and dashboards matter (visibility into data, time savings, flexibility), see the reporting needs of three stakeholders (VP of Sales, VP of Marketing, CEO), and then create and share the report and dashboard folders you will use for the rest of the project. Folders are created in the Sales app from the Reports and Dashboards tabs, and sharing is done with the Sales team roles using View access.",
+  "key_learnings": [
+   {
+    "heading": "Benefits of Reports and Dashboards",
+    "points": [
+     "Visibility into data: reports and dashboards give easy access to key data insights, helping managers make better decisions.",
+     "Time savings: you do not have to dig manually through objects, records, and fields. Reports answer simple or complex questions quickly.",
+     "Flexibility: you can pull data from all standard and custom objects and fields, and tailor reports and dashboards to the needs of specific end users."
+    ]
+   },
+   {
+    "heading": "Stakeholder Reporting Needs",
+    "points": [
+     "VP of Sales: a simple report of her teams' closed won opportunities this year, by rep.",
+     "VP of Sales: a report of opportunities by rep, grouped by Close Date and shown in a table.",
+     "VP of Sales: a matrix report of opportunities by owner, stage, and size in the pipeline this fiscal quarter.",
+     "VP of Sales: a report showing the percentage of closed opportunities being won, and a visual comparison of rep win rates.",
+     "VP of Sales: a dashboard showing key information from her sales reports, also accessible to her team.",
+     "VP of Marketing: a list of customer accounts in Texas, North Carolina, Illinois, and New York that have a rating of Hot or Warm, or annual revenue over $2 million.",
+     "CEO: the ability to export a report and manipulate it in spreadsheet software."
+    ]
+   },
+   {
+    "heading": "Create the Report Folders",
+    "points": [
+     "If you are not in the Sales app, open the App Launcher and select Sales, then click the Reports tab.",
+     "Click New Folder. For Folder Label enter `Global Sales Reports`. Click in the Folder Unique Name box to auto-populate it (the unique name is not checked), then click Save.",
+     "If the New Folder button is missing, the guidance is to create a new Trailhead Playground.",
+     "Create three more folders as subfolders under Global Sales Reports: `Admin Lightning Experience Reports`, `Marketing Reports`, and `Adoption Reports`."
+    ]
+   },
+   {
+    "heading": "Create the Dashboard Folder",
+    "points": [
+     "Click the Dashboards tab, then New Folder.",
+     "For Folder Label enter `Global Sales Dashboards`, click the Folder Unique Name box to auto-populate it, and click Save."
+    ]
+   },
+   {
+    "heading": "Share the Folders with the Sales Team",
+    "points": [
+     "Under Folders, click Created by Me, click the arrow beside Global Sales Dashboards, and select Share.",
+     "In the Share With dropdown choose Role and Internal Subordinates.",
+     "In the Search Roles box select Channel Sales Team, Eastern Sales Team, and Western Sales Team.",
+     "Leave Access as View, click Share, then click Done.",
+     "On the Reports tab, click Created by Me and repeat the sharing steps for Global Sales Reports.",
+     "The three subfolders are automatically shared with the same teams as their parent folder, so you do not share them separately."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Report",
+    "definition": "A way to compare, evaluate, and categorize Salesforce data to answer business questions."
+   },
+   {
+    "term": "Dashboard",
+    "definition": "A visual display of key information drawn from reports."
+   },
+   {
+    "term": "Folder",
+    "definition": "A container used to organize reports or dashboards and to control who can access them."
+   },
+   {
+    "term": "Folder Unique Name",
+    "definition": "The API-style name auto-populated when you click its box. In this project it is not checked."
+   },
+   {
+    "term": "Role and Internal Subordinates",
+    "definition": "A sharing option that shares a folder with a chosen role and all roles below it in the hierarchy."
+   },
+   {
+    "term": "View access",
+    "definition": "Folder access level that lets users see the contents but not change them."
+   },
+   {
+    "term": "Subfolder",
+    "definition": "A folder created inside another folder. It inherits the parent folder's sharing."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can name the three benefits of reports and dashboards.",
+   "I can list each stakeholder's reporting needs.",
+   "I can create the Global Sales Reports folder and its three subfolders.",
+   "I can create the Global Sales Dashboards folder.",
+   "I can share a folder using Role and Internal Subordinates with the three sales team roles at View access.",
+   "I know subfolders inherit sharing from their parent folder."
+  ],
+  "quiz": [
+   {
+    "question": "Which are benefits of reports and dashboards named in this unit?",
+    "options": [
+     "Visibility into data",
+     "Time savings",
+     "Flexibility",
+     "Automatic data deletion"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The unit lists visibility, time savings, and flexibility. Reports do not delete data."
+   },
+   {
+    "question": "What is the Folder Label for the top-level report folder you create?",
+    "options": [
+     "Global Sales Reports",
+     "Sales Reports Global",
+     "Global Sales Dashboards",
+     "Reports"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The report folder is named Global Sales Reports. Global Sales Dashboards is the dashboard folder."
+   },
+   {
+    "question": "Which subfolders are created under Global Sales Reports?",
+    "options": [
+     "Admin Lightning Experience Reports",
+     "Marketing Reports",
+     "Adoption Reports",
+     "Executive Reports"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The three subfolders are Admin Lightning Experience Reports, Marketing Reports, and Adoption Reports. Executive Reports is not part of the project."
+   },
+   {
+    "question": "Where do you click to create the dashboard folder?",
+    "options": [
+     "The Dashboards tab, then New Folder",
+     "The Reports tab, then New Folder",
+     "Setup, then Folders",
+     "The App Launcher, then Dashboards Folder"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Dashboard folders are created from the Dashboards tab with New Folder."
+   },
+   {
+    "question": "Which Share With option do you select when sharing the folders?",
+    "options": [
+     "Public Groups",
+     "Users",
+     "Role and Internal Subordinates",
+     "Portal Roles"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The steps say to choose Role and Internal Subordinates and then search for the sales team roles."
+   },
+   {
+    "question": "Which roles do you share the folders with?",
+    "options": [
+     "Channel Sales Team, Eastern Sales Team, Western Sales Team",
+     "CEO, VP of Sales, VP of Marketing",
+     "Marketing Team only",
+     "System Administrator"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The folders are shared with the Channel, Eastern, and Western Sales Teams."
+   },
+   {
+    "question": "What access level do you leave when sharing the folders?",
+    "options": [
+     "Edit",
+     "Manage",
+     "View",
+     "No access"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The instructions say to leave Access as View."
+   },
+   {
+    "question": "Do you need to share each subfolder separately?",
+    "options": [
+     "Yes, every subfolder must be shared individually",
+     "No, subfolders are automatically shared with the same teams as the parent folder",
+     "Only the Marketing Reports subfolder needs sharing",
+     "No, subfolders can never be shared"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The subfolders are automatically shared with the same teams as their parent folder."
+   },
+   {
+    "question": "Which stakeholder needs to export a report and manipulate it in spreadsheet software?",
+    "options": [
+     "VP of Sales",
+     "VP of Marketing",
+     "CEO",
+     "Sales rep"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The CEO needs to export and manipulate a report in spreadsheet software."
+   },
+   {
+    "question": "What should you do if the New Folder button is not present?",
+    "options": [
+     "Create a new Trailhead Playground",
+     "Delete the Reports tab",
+     "Use the Marketing app",
+     "Ignore the step"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit recommends creating a new Trailhead Playground if New Folder is missing."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

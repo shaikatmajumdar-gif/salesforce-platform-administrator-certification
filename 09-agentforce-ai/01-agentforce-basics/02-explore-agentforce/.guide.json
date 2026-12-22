@@ -1,0 +1,253 @@
+{
+ "guide": {
+  "overview": "This unit explains what makes Agentforce work. Agentforce has four basic components: the agent, its subagents, its actions, and the reasoning engine. This unit covers the first three. Agents are goal-oriented and autonomous. Subagents define the jobs an agent can do, and actions are what the agent uses to do those jobs. Salesforce provides standard subagents and actions out of the box. You can also build custom ones for business-specific processes. The reasoning engine, which orchestrates everything behind the scenes, is introduced at the end as the final building block. The unit takes about 10 minutes. The scenario follows Linda at Cloud Kicks, who wants to understand Agentforce before she sets it up.",
+  "key_learnings": [
+   {
+    "heading": "How Agentforce works",
+    "points": [
+     "Agentforce has four basic components: the agent, its subagents, its actions, and the reasoning engine.",
+     "Learning objectives: define what subagents and actions are, and explain the difference between standard and custom subagents and actions."
+    ]
+   },
+   {
+    "heading": "The agent",
+    "points": [
+     "Agentforce helps you create, customize, and test AI agents that perform tasks and business interactions. You can currently build and launch agents for employees and customers.",
+     "Agents are goal-oriented and autonomous. They perform business tasks and make data-driven decisions.",
+     "Agentforce Employee Agent helps employees across workflows and tasks. It is built into the Salesforce interface.",
+     "Agentforce Sales Coach gives sales reps personalized coaching for challenging conversations.",
+     "Agentforce for Service resolves common customer inquiries autonomously and processes incoming cases.",
+     "Agentforce SDR handles new or updated leads, sends customized intro emails, responds to replies, and connects qualified leads with sales reps.",
+     "The Agent Types and Considerations documentation describes agent types and default templates for specific clouds and use cases."
+    ]
+   },
+   {
+    "heading": "Subagents and actions",
+    "points": [
+     "Agents are made up of subagents, which define the different jobs an agent can do.",
+     "Subagents include instructions that tell the agent how to make decisions and what it should and shouldn't do. They set boundaries and context that control the agent's behavior.",
+     "Subagents contain a set of actions that the agent uses to do its job. For example, an Order Management subagent might include Get Order by Order ID, Get Order by Email Address, Look Up Return Status, and Create Return Label.",
+     "When a user makes a request, the agent picks the right subagent and launches the appropriate actions within it. This focuses the agent on the most relevant tasks and data.",
+     "Actions also have instructions that tell the agent what the action does. An action's names, descriptions, inputs, and outputs determine when and how it is used. Better instructions make the action perform more predictably and make interactions more reliable."
+    ]
+   },
+   {
+    "heading": "Standard and custom subagents",
+    "points": [
+     "Standard subagents are predefined and come with commonly used actions for various business scenarios. They suit quick implementation.",
+     "Examples of standard subagents: General CRM (handles requests about CRM data, such as identifying, summarizing, or updating records, drafting or refining emails, aggregating data, and finding objects), Close Deals (gives sellers recommendations based on past deals won, conversation signals, and customer sentiment, and answers pricing questions), and Marketing Campaigns (drafts branded briefs and campaigns in Marketing Cloud).",
+     "Some subagents are designed for specific clouds or licenses and may need additional permissions or licenses.",
+     "Custom subagents tailor an agent to specific business needs. You define the subagent, its actions, and its instructions.",
+     "Example: Cloud Kicks' Shipping Management custom subagent guides the agent to check inventory, review shipping options, and confirm the delivery date. It could answer 'Do you have the blue sneakers in stock? And can I get them next week?'"
+    ]
+   },
+   {
+    "heading": "Standard and custom actions",
+    "points": [
+     "Standard actions handle general use cases, from simple queries to complex operations. Some are available to all users with Agentforce access. Others need additional licenses for specific clouds or products.",
+     "Some standard actions are system actions. They are critical and can't be removed.",
+     "Query Records finds and retrieves records based on conditions, such as field values.",
+     "Summarize Record summarizes a single CRM record.",
+     "Draft or Revise Email creates an email draft or revises the latest generated version.",
+     "Answer Questions with Knowledge answers questions from relevant knowledge articles. It requires a Knowledge license.",
+     "Custom actions are for business-specific processes and workflows. They are built on existing platform features: invocable and REST Apex classes, autolaunched flows, prompt templates, and external services.",
+     "Flows can connect to MuleSoft APIs. Apex and flows can connect to third-party APIs. Apex or flows can also access engagement, website, or third-party data through Data 360.",
+     "The Quick Start: Agent Actions badge gives hands-on practice with agent actions."
+    ]
+   },
+   {
+    "heading": "The final building block",
+    "points": [
+     "The reasoning engine is the component that orchestrates everything behind the scenes. It is the final building block of Agentforce and is covered in the next unit.",
+     "Resources: Salesforce Help articles on What Are Agents?, best practices for writing subagent instructions, best practices for agent action instructions, Agent Actions, and Create a Custom Subagent."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agent",
+    "definition": "A goal-oriented, autonomous AI assistant that performs business tasks and makes data-driven decisions."
+   },
+   {
+    "term": "Subagent",
+    "definition": "A definition of a job an agent can do. It has instructions that set boundaries and context, plus a set of actions."
+   },
+   {
+    "term": "Action",
+    "definition": "A task that the agent uses within a subagent to do its job. It has a name, description, inputs, outputs, and instructions."
+   },
+   {
+    "term": "Standard subagent",
+    "definition": "A predefined Salesforce subagent for common use cases, such as General CRM, Close Deals, or Marketing Campaigns."
+   },
+   {
+    "term": "Custom subagent",
+    "definition": "A subagent you define, with your own actions and instructions, for business-specific needs."
+   },
+   {
+    "term": "Standard action",
+    "definition": "A Salesforce-provided action for general use cases, such as Query Records or Summarize Record."
+   },
+   {
+    "term": "Custom action",
+    "definition": "An action you build on platform features such as Apex, flows, prompt templates, and external services."
+   },
+   {
+    "term": "System action",
+    "definition": "A critical standard action that can't be removed."
+   },
+   {
+    "term": "Reasoning engine",
+    "definition": "The component of Agentforce that orchestrates everything behind the scenes."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can name the four components of Agentforce.",
+   "I can define a subagent and an action.",
+   "I can explain how the agent picks a subagent and launches actions.",
+   "I can give examples of standard subagents and standard actions.",
+   "I know that some standard subagents and actions need additional licenses or permissions.",
+   "I can list the platform features that custom actions are built on.",
+   "I can explain why action instructions matter.",
+   "I know that the reasoning engine orchestrates everything behind the scenes."
+  ],
+  "quiz": [
+   {
+    "question": "What’s the primary difference between standard and custom actions in Agentforce?",
+    "options": [
+     "Standard actions are built by Salesforce, while custom actions are built by customers to meet specific business needs.",
+     "Standard actions can only be used with internal agents, while custom actions are for customer-facing agents.",
+     "Standard actions are more complex and require additional licenses, while custom actions are simpler, and do not.",
+     "Standard actions are used for data retrieval, while custom actions are used for data manipulation."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Standard actions come from Salesforce's library. Custom actions are built by customers for their own processes. The other options are wrong. Both kinds can be used with employee or customer agents. Only some standard actions need extra licenses. Both kinds can retrieve or change data."
+   },
+   {
+    "question": "Which of these best describes the role of subagents in Agentforce?",
+    "options": [
+     "Subagents are predefined scripts that the agent follows without deviation.",
+     "Subagents provide the agent with a set of actions and instructions to perform specific tasks.",
+     "Subagents are used to store user data and preferences.",
+     "Subagents are a new type of AI model."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A subagent defines a job. It includes instructions and a set of actions. It isn't a rigid script, a data store, or an AI model."
+   },
+   {
+    "question": "Which are the four basic components of Agentforce?",
+    "options": [
+     "The agent, subagents, actions, and the reasoning engine",
+     "The agent, flows, Apex classes, and prompt templates",
+     "Subagents, actions, Knowledge, and Data 360",
+     "The agent, the user, the topic, and the record"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit names the agent, its subagents and actions, and the reasoning engine as the four components."
+   },
+   {
+    "question": "What happens when a user makes a request to an agent?",
+    "options": [
+     "The agent runs every action it has, in order.",
+     "The agent picks the right subagent and launches the appropriate actions within it.",
+     "The request is sent to an administrator for approval.",
+     "The agent only responds with a knowledge article."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The agent chooses the relevant subagent and then its actions. This focuses it on the most relevant tasks and data."
+   },
+   {
+    "question": "Which elements of an action determine when and how it is used?",
+    "options": [
+     "Its names, descriptions, inputs, and outputs",
+     "Only its license",
+     "Only the user's profile",
+     "The color of the agent's icon"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Action names, descriptions, inputs, and outputs act as instructions. Better instructions make the action perform more predictably."
+   },
+   {
+    "question": "Which platform features can custom actions be built on?",
+    "options": [
+     "Invocable and REST Apex classes",
+     "Autolaunched flows",
+     "Prompt templates",
+     "External services"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "All four are listed as foundations for custom actions."
+   },
+   {
+    "question": "Which standard action requires a Knowledge license?",
+    "options": [
+     "Query Records",
+     "Summarize Record",
+     "Draft or Revise Email",
+     "Answer Questions with Knowledge"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Answer Questions with Knowledge answers questions from knowledge articles, so it requires a Knowledge license."
+   },
+   {
+    "question": "What is true of system actions?",
+    "options": [
+     "They are critical and can't be removed.",
+     "They must always be custom-built.",
+     "They only work with Agentforce SDR.",
+     "They are optional and can be deleted at any time."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Some standard actions are system actions. They are critical and can't be removed."
+   },
+   {
+    "question": "Cloud Kicks wants an agent to check inventory, review shipping options, and confirm delivery dates. What fits best?",
+    "options": [
+     "The standard Marketing Campaigns subagent",
+     "A custom Shipping Management subagent with assigned actions",
+     "Only the Summarize Record action",
+     "The reasoning engine alone"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "This is a business-specific need, so a custom subagent with its own actions and instructions fits. Marketing Campaigns drafts campaigns in Marketing Cloud."
+   },
+   {
+    "question": "Which standard subagent handles requests about Salesforce CRM data, such as summarizing or updating records and drafting emails?",
+    "options": [
+     "Close Deals",
+     "General CRM",
+     "Marketing Campaigns",
+     "Shipping Management"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "General CRM covers CRM data requests. Close Deals helps sellers close deals. Marketing Campaigns drafts Marketing Cloud campaigns. Shipping Management is the custom example."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

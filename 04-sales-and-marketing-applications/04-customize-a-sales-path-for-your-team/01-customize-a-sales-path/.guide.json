@@ -1,0 +1,208 @@
+{
+ "guide": {
+  "overview": "This unit introduces Sales Paths in Lightning Experience and walks you through the first two setup steps for a B2B team: creating a custom sales process and creating a matching opportunity record type. A sales path guides reps through the stages of a process so they stay focused on important tasks and close deals faster. The Path component is available on the opportunity, lead, campaign, contract, contact, order and custom object record detail pages in Lightning Experience. This project focuses on opportunities. The unit ends with a hands-on challenge in your own org (+100 points).",
+  "key_learnings": [
+   {
+    "heading": "Why sales paths matter",
+    "points": [
+     "A sales path helps reps adopt and follow the company's sales process without getting sidetracked.",
+     "Paths keep sales users focused on important sales tasks so they can close deals quickly.",
+     "The Path component is used on the opportunity, lead, campaign, contract, contact, order and custom object record detail pages in Lightning Experience.",
+     "This project focuses on the opportunity record detail page."
+    ]
+   },
+   {
+    "heading": "Create a sales process",
+    "points": [
+     "A sales process maps out the stages an opportunity follows through its sales cycle. It affects what is available to view in a sales path.",
+     "Within a sales process you can add and remove stages.",
+     "Navigation: click the setup gear, select Setup, enter Sales Processes in Quick Find, then select Sales Processes.",
+     "Create a new process with these values: Existing Sales Process: Master. Sales Process Name: B2B Sales Process. Description: Process for logging sales data for B2B opportunities. Then click Save.",
+     "The stages removed from the selected values are Value Proposition (Open, 50%, Pipeline), Id. Decision Makers (Open, 60%, Pipeline) and Perception Analysis (Open, 70%, Pipeline).",
+     "Select those stages and click Remove to move them to the Available Values menu, then click Save."
+    ]
+   },
+   {
+    "heading": "Create a record type",
+    "points": [
+     "Record types determine the business processes, picklist values and page layouts available when creating records.",
+     "You must create a record type that corresponds to the new sales process before you customize the path.",
+     "Navigation: Setup, then the Object Manager tab, then Opportunity, then Record Types, then New.",
+     "Values: Existing Record Type: Master. Record Type Label: B2B Opportunities. Record Type Name: auto-completes. Sales Process: B2B Sales Process. Description: Use to log B2B opportunities. Active: Yes.",
+     "Under Make Available, deselect the checkbox in the column header, then select only Standard User and System Administrator. Click Next.",
+     "In Step 2, make sure Apply one layout to all profiles is selected. Choose Opportunity Layout from the Select Page Layout list, then click Save.",
+     "After this, the next step is to customize the sales path itself."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Sales path",
+    "definition": "A Path component that guides reps through the stages of a sales process so they stay on track and close deals."
+   },
+   {
+    "term": "Sales process",
+    "definition": "A definition of the stages an opportunity follows through its sales cycle. It determines which stages are available in a sales path."
+   },
+   {
+    "term": "Record type",
+    "definition": "A setting that determines the business processes, picklist values and page layouts available when creating records."
+   },
+   {
+    "term": "Object Manager",
+    "definition": "The Setup area where you manage an object's settings, including its record types."
+   },
+   {
+    "term": "Available Values",
+    "definition": "The list that stages move to when you remove them from a sales process's selected values."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Explain what a sales path does and where Path can be used.",
+   "Describe what a sales process is.",
+   "Create the B2B Sales Process based on Master and remove the three stages.",
+   "Create the B2B Opportunities record type linked to the B2B Sales Process.",
+   "Make the record type available only to Standard User and System Administrator.",
+   "Apply Opportunity Layout to all profiles.",
+   "Complete the hands-on challenge in your org."
+  ],
+  "quiz": [
+   {
+    "question": "What is the main purpose of a sales path?",
+    "options": [
+     "To help reps adopt and follow the company's sales process without getting sidetracked",
+     "To store customer contracts",
+     "To replace page layouts",
+     "To create user profiles"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Paths guide sales users through the sales process and keep them focused on important tasks. The other options describe unrelated features."
+   },
+   {
+    "question": "Which record pages can use the Path component in Lightning Experience?",
+    "options": [
+     "Opportunity",
+     "Lead",
+     "Order",
+     "Custom objects"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "The Path component is used on opportunity, lead, campaign, contract, contact, order and custom object record detail pages."
+   },
+   {
+    "question": "What does a sales process define?",
+    "options": [
+     "The stages an opportunity follows through its sales cycle",
+     "The login hours of users",
+     "The fields on a contact",
+     "The email templates for leads"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "A sales process maps out the opportunity stages and affects what is available to view in a sales path."
+   },
+   {
+    "question": "Which Quick Find term takes you to the page for creating a sales process?",
+    "options": [
+     "Sales Processes",
+     "Path Settings",
+     "Record Types",
+     "Profiles"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "In Setup, enter Sales Processes in Quick Find and select Sales Processes."
+   },
+   {
+    "question": "Which stage was NOT among those removed from the B2B Sales Process in this project?",
+    "options": [
+     "Value Proposition",
+     "Id. Decision Makers",
+     "Perception Analysis",
+     "Closed Won"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Value Proposition, Id. Decision Makers and Perception Analysis are removed. Closed Won is not mentioned as removed."
+   },
+   {
+    "question": "What do record types determine?",
+    "options": [
+     "Business processes, picklist values and page layouts",
+     "Only the org's time zone",
+     "Only sharing rules",
+     "Only the login IP ranges"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Record types control which business processes, picklist values and page layouts are available when creating records."
+   },
+   {
+    "question": "Where do you create the B2B Opportunities record type?",
+    "options": [
+     "Setup > Object Manager > Opportunity > Record Types > New",
+     "Setup > Users > Profiles",
+     "Setup > Flows",
+     "App Launcher > Reports"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Opportunity record types are created from the Opportunity object in Object Manager under Record Types."
+   },
+   {
+    "question": "Which profiles are made available for the B2B Opportunities record type?",
+    "options": [
+     "Standard User and System Administrator",
+     "All profiles",
+     "Only System Administrator",
+     "Only Standard User"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "You deselect the header checkbox, then select only Standard User and System Administrator."
+   },
+   {
+    "question": "Which Sales Process value must be chosen when creating the B2B Opportunities record type?",
+    "options": [
+     "B2B Sales Process",
+     "Master",
+     "None",
+     "Default"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The record type is linked to the new B2B Sales Process so the path matches the process. Master is only the existing record type or process it is based on."
+   },
+   {
+    "question": "In Step 2 of record type creation, what should you do?",
+    "options": [
+     "Apply one layout to all profiles and select Opportunity Layout",
+     "Create a new layout per profile",
+     "Skip page layouts",
+     "Select Account Layout"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Ensure Apply one layout to all profiles is selected, choose Opportunity Layout, then click Save."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

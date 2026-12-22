@@ -1,0 +1,260 @@
+{
+ "guide": {
+  "overview": "This unit shows how to let approvers handle approval requests as Chatter posts. Approvals in Chatter depend on both Chatter and Approvals, so setup has several steps. First, enable approval posts in Chatter Settings. Second, create a post template that standardizes the record data shown in each post. Third, create and activate an approval process, here with the Jump Start Wizard. Fourth, enable feed tracking on each object that has an approval process. The unit's example uses the Account object, and the hands-on challenge asks you to build an Opportunity post template.",
+  "key_learnings": [
+   {
+    "heading": "Introduction to Approvals in Chatter",
+    "points": [
+     "An approval process maps the route a record takes through the people who must approve it. It can send the approval request as a Chatter post.",
+     "A post template makes sure the same type of data appears in every approval request post.",
+     "Approvals in Chatter rely on both Chatter and Approvals, so enabling the feature alone is not enough.",
+     "Recommended steps: (1) enable approval requests in Chatter, (2) create an approval post template, (3) create an approval process, (4) enable feed tracking for any object the approval process is based on, (5) repeat steps 2-4 for each object you want to send through approval.",
+     "Example: if creating an account should start an approval process, enable feed tracking on the Account object.",
+     "Users can opt out of receiving approval requests as posts through their personal Chatter settings. They still get email notifications. Users who don't opt out get both a Chatter post and an email."
+    ]
+   },
+   {
+    "heading": "Where approval request posts appear",
+    "points": [
+     "In the assigned approver's Chatter feed.",
+     "On the submitter's profile. They appear in the submitter's own feed only if the submitter follows the approval record.",
+     "In the Chatter feed of the approval record.",
+     "In the Chatter feed of anyone following the approval record."
+    ]
+   },
+   {
+    "heading": "Enable approval requests in Chatter",
+    "points": [
+     "From Setup, enter `Chatter Settings` in Quick Find and click Chatter Settings.",
+     "Click Edit. In the Approval Posts section, select Allow Approvals, then click Save.",
+     "Users who opt out don't see approval posts in their own feed. Anyone with access to the record can still see approval posts in the record feed.",
+     "If you don't see the Approval Posts section, your license may not support it. Talk with your Salesforce representative."
+    ]
+   },
+   {
+    "heading": "Create a post template",
+    "points": [
+     "Creating a Chatter post template requires the Customize Application permission.",
+     "From Setup, enter `Post Templates` in Quick Find, click Post Templates, then click New Template.",
+     "Choose the object (Account in the example) and click Next. Enter a name (`Account Approval Post Template`) and a description.",
+     "Select Default to make this the default template for all approval request posts for that object.",
+     "Under Post Template Fields, move the fields you want in the post to the Selected Fields column. The example uses Account Number, Account Owner, Description and Account Name.",
+     "Tip: put text-heavy fields such as Comments or Description at the bottom.",
+     "Click Save. You associate the template with the approval process when you define it."
+    ]
+   },
+   {
+    "heading": "Create an approval process with the Jump Start Wizard",
+    "points": [
+     "Scenario: someone must approve all new accounts and changes to existing accounts that they don't own.",
+     "From Setup, enter `Approval Processes` in Quick Find. For Manage Approval Processes For, select Account. Click Create New Approval Process and choose Use Jump Start Wizard.",
+     "Approval Process Information: Name is `Account Approval Process`. Click the Unique Name field to generate a unique API name. Leave Approval Assignment Email Template blank to use the default email template.",
+     "For Approval Post Template, use the search icon to select `Account Approval Post Template`.",
+     "Select the option to add the Submit for Approval button and Approval History related list to all Account page layouts. This lets users submit requests and track them.",
+     "Specify Entry Criteria: Field Account: Account Owner, Operator not equal to, Value Integration User.",
+     "Select Approver: choose Automatically assign to approver(s), then User, then Integration User.",
+     "When multiple approvers are selected, choose Approve or reject based on the FIRST response, or Require UNANIMOUS approval from all selected approvers.",
+     "Click Save and OK, then View Approval Process Detail Page. Click Activate and OK. The process does nothing until it is activated.",
+     "Result: when someone other than Integration User creates an account or changes its owner and submits it for approval, Integration User gets an approval request post in their feed and an email."
+    ]
+   },
+   {
+    "heading": "Challenge",
+    "points": [
+     "Create a post template with Name `Opportunity Approvals`, Unique Name `Opportunity_Approvals`, and Description `Post template for opportunity approvals`.",
+     "Select Default.",
+     "Post Template Fields: Opportunity Name, Opportunity Owner, Probability %."
+    ]
+   },
+   {
+    "heading": "Resources",
+    "points": [
+     "Salesforce Help articles: Set Up a Classic Approval Process, Classic Approval Processes, Sample Classic Approval Processes, and Classic Approval Process Terminology.",
+     "Trailhead: Lightning Flow."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Approval process",
+    "definition": "The route a record takes through the people aligned to approve it. It can send approval requests as Chatter posts."
+   },
+   {
+    "term": "Approval post template",
+    "definition": "A Chatter post template that defines which record fields appear in approval request posts, so every request has the same type of data."
+   },
+   {
+    "term": "Allow Approvals",
+    "definition": "The setting in the Approval Posts section of Chatter Settings that enables approval requests as Chatter posts."
+   },
+   {
+    "term": "Jump Start Wizard",
+    "definition": "The simplified wizard for creating an approval process quickly, as opposed to the standard setup wizard."
+   },
+   {
+    "term": "Feed tracking",
+    "definition": "A setting enabled per object so record changes appear in Chatter feeds. It's needed for any object an approval process is based on."
+   },
+   {
+    "term": "Entry criteria",
+    "definition": "The conditions a record must meet to enter an approval process, for example Account Owner not equal to Integration User."
+   },
+   {
+    "term": "Unique Name",
+    "definition": "The unique API name for an approval process or template. It's generated by clicking the Unique Name field."
+   },
+   {
+    "term": "Customize Application permission",
+    "definition": "The permission required to create a Chatter post template."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can list the five recommended steps for setting up Approvals in Chatter.",
+   "I can enable Allow Approvals in Chatter Settings.",
+   "I know that creating a post template requires the Customize Application permission.",
+   "I can create a post template: select the object, name it, select Default, choose fields, and put text-heavy fields at the bottom.",
+   "I can create an approval process with the Jump Start Wizard, including the entry criteria and approver assignment.",
+   "I know the difference between FIRST response and UNANIMOUS approval.",
+   "I remember to activate the approval process and enable feed tracking on the object.",
+   "I know where approval posts appear and what happens when a user opts out.",
+   "I know the settings for the Opportunity Approvals challenge."
+  ],
+  "quiz": [
+   {
+    "question": "Which Setup page contains the Allow Approvals setting for approval posts in Chatter?",
+    "options": [
+     "Chatter Settings",
+     "Post Templates",
+     "Approval Processes",
+     "Feed Tracking"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Allow Approvals is in the Approval Posts section of Chatter Settings. The other pages cover templates, approval processes and tracked objects."
+   },
+   {
+    "question": "Which permission is required to create a Chatter post template?",
+    "options": [
+     "Modify All Data",
+     "Customize Application",
+     "Manage Users",
+     "Approve Records"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit states that creating a Chatter post template requires the Customize Application permission."
+   },
+   {
+    "question": "A user opts out of receiving approval requests as Chatter posts. What happens?",
+    "options": [
+     "They get no notification at all",
+     "They still get an email notification",
+     "They get the post but no email",
+     "The approval process is deactivated"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Opting out only removes the post from their personal feed. Email notifications continue. Users who don't opt out get both a post and an email."
+   },
+   {
+    "question": "Where do approval request posts appear? Select all that apply.",
+    "options": [
+     "The assigned approver's Chatter feed",
+     "The Chatter feed of the approval record",
+     "The feed of anyone following the approval record",
+     "Every user's feed in the org"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Posts appear in the approver's feed, the record's feed, and the feed of followers of the record. They also appear on the submitter's profile. They don't go to every user."
+   },
+   {
+    "question": "You want account creation to start an approval process that posts to Chatter. Besides enabling approvals and creating the template and process, what else should you do?",
+    "options": [
+     "Enable feed tracking for the Account object",
+     "Enable feed tracking for the User object",
+     "Create a validation rule",
+     "Add a Flow"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Feed tracking should be enabled for any object the approval process is based on, here Account."
+   },
+   {
+    "question": "When you create an approval process with the Jump Start Wizard, how do you make the Chatter post use your template?",
+    "options": [
+     "Select it in the Approval Post Template field in Approval Process Information",
+     "Name the template the same as the process",
+     "Select it in Chatter Settings",
+     "Templates attach automatically"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "You associate the template with the process through the Approval Post Template lookup in the Approval Process Information section."
+   },
+   {
+    "question": "The approval process is saved but nothing happens when users submit accounts. What step was most likely missed?",
+    "options": [
+     "Clicking Activate on the approval process detail page",
+     "Selecting Default on the template",
+     "Enabling Allow Approvals twice",
+     "Leaving the email template blank"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "After saving, you must click Activate on the detail page. Leaving the email template blank just uses the default template, and Default on the template isn't what stops the process from running."
+   },
+   {
+    "question": "Which option should you choose to require every selected approver to approve?",
+    "options": [
+     "Approve or reject based on the FIRST response",
+     "Require UNANIMOUS approval from all selected approvers",
+     "Automatically assign to approver(s)",
+     "Add the Submit for Approval button"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unanimous option requires all selected approvers to approve. The FIRST response option lets one approver's decision decide."
+   },
+   {
+    "question": "Which fields does the unit's challenge ask for in the Opportunity Approvals post template?",
+    "options": [
+     "Opportunity Name, Opportunity Owner, Probability %",
+     "Account Number, Account Owner, Description",
+     "Opportunity Name, Amount, Close Date",
+     "Opportunity Owner, Stage, Description"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The challenge specifies Opportunity Name, Opportunity Owner and Probability %, with Default selected and unique name `Opportunity_Approvals`."
+   },
+   {
+    "question": "Where should text-heavy fields such as Description be placed in a post template?",
+    "options": [
+     "At the top",
+     "At the bottom",
+     "They can't be included",
+     "In a separate template"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The tip says to put text-heavy fields like Comments or Description at the bottom of the selected fields."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

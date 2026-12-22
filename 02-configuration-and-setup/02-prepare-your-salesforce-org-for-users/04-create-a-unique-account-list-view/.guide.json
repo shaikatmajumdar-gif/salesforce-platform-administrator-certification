@@ -1,0 +1,228 @@
+{
+ "guide": {
+  "overview": "This unit is a short hands-on project (about 10 minutes, with a +100 point challenge). Sales users need quick access to accounts in two industries: biotechnology and energy. You build a custom Accounts list view named `Energy and Biotech Accounts`. You make it visible to all users, set the owner filter to all accounts, add an `Industry` filter, and show the `Industry` column. The unit ends by pointing to the next project, Chatter groups, which lets sales reps collaborate.",
+  "key_learnings": [
+   {
+    "heading": "Goal and scenario",
+    "points": [
+     "Sales users need fast access to accounts in two specific industries: biotechnology and energy.",
+     "The solution is a customized list view on the Accounts tab, so users don't have to search or rebuild a filter each time.",
+     "The VP of Sales likes the result and then wants a way for reps to collaborate. That leads to Chatter groups in the next project."
+    ]
+   },
+   {
+    "heading": "Create the new list view",
+    "points": [
+     "Click the App Launcher and select Sales.",
+     "Click the Accounts tab.",
+     "Click the List View Controls icon next to the current list view name, then select New.",
+     "Set List Name to `Energy and Biotech Accounts`.",
+     "Set Who sees this list view to All users can see this list view.",
+     "Click Save."
+    ]
+   },
+   {
+    "heading": "Edit the list filters",
+    "points": [
+     "If the Filters panel isn't visible on the right, click Filters.",
+     "Under Filter by Owner, choose All accounts, then click Done.",
+     "Click Add Filter and set Field = `Industry`, Operator = equals, and Value = Energy and Biotechnology. This means choosing the Energy and Biotechnology industry values, so accounts in either industry appear.",
+     "Click Save to save the filter."
+    ]
+   },
+   {
+    "heading": "Choose fields to display",
+    "points": [
+     "Click the gear icon in the upper right (List View Controls) and select Select Fields to Display.",
+     "In Available Fields, choose `Industry` and click the Add arrow (>) to move it to Visible Fields.",
+     "Click Save.",
+     "Click Hide Filters (the funnel icon in the upper right) to close the filter panel and see the full list."
+    ]
+   },
+   {
+    "heading": "Result and next step",
+    "points": [
+     "The finished list view lets users quickly see all biotech and energy accounts, with the `Industry` column shown.",
+     "The project is completed in your own hands-on Trailhead org, and you click Launch to start.",
+     "Completing the challenge earns 100 points."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "List view",
+    "definition": "A saved, filtered display of records for an object, such as Accounts, with chosen columns."
+   },
+   {
+    "term": "List View Controls",
+    "definition": "The menu on a list view. It lets you create a new list view, edit filters, and choose the fields to display."
+   },
+   {
+    "term": "Filter by Owner",
+    "definition": "A list view filter that controls whose records appear. In this project it's set to All accounts."
+   },
+   {
+    "term": "Who sees this list view",
+    "definition": "A visibility setting. In this project it's set to All users can see this list view."
+   },
+   {
+    "term": "Select Fields to Display",
+    "definition": "A gear-icon option that chooses which columns appear in the list view. Here you add `Industry`."
+   },
+   {
+    "term": "Industry",
+    "definition": "A standard Account field. The list view filters on it for Energy and Biotechnology."
+   },
+   {
+    "term": "App Launcher",
+    "definition": "The menu used to switch apps. Here you use it to open the Sales app."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "App Launcher > Sales > Accounts tab > List View Controls > New.",
+   "List Name is `Energy and Biotech Accounts`, visible to all users.",
+   "Filter by Owner is All accounts, then click Done.",
+   "Add the filter `Industry` equals Energy and Biotechnology, then Save.",
+   "Gear icon > Select Fields to Display > add `Industry` > Save.",
+   "Click Hide Filters (the funnel icon) to close the filter panel.",
+   "Next project: Chatter groups for sales collaboration."
+  ],
+  "quiz": [
+   {
+    "question": "Which app do you open from the App Launcher to start this project?",
+    "options": [
+     "Service",
+     "Sales",
+     "Marketing",
+     "Setup"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The steps say to click the App Launcher and select Sales, then open the Accounts tab."
+   },
+   {
+    "question": "What is the required List Name for the new list view?",
+    "options": [
+     "Biotech Accounts",
+     "Energy Accounts",
+     "Energy and Biotech Accounts",
+     "Industry Accounts"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The list must be named `Energy and Biotech Accounts`."
+   },
+   {
+    "question": "Which Who sees this list view setting is used?",
+    "options": [
+     "Only I can see this list view",
+     "All users can see this list view",
+     "Share with specific groups",
+     "Visible to admins only"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The project makes the view available to all users, so every sales user can use it."
+   },
+   {
+    "question": "What should Filter by Owner be set to?",
+    "options": [
+     "My accounts",
+     "My team's accounts",
+     "All accounts",
+     "Queue accounts"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The view should show every energy and biotech account regardless of owner, so Owner is set to All accounts."
+   },
+   {
+    "question": "Which filter criteria are added with Add Filter?",
+    "options": [
+     "Field Type, equals, Energy and Biotechnology",
+     "Industry, equals, Energy and Biotechnology",
+     "Rating, equals, Hot",
+     "Industry, not equal to, Energy"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The filter uses the `Industry` field with the equals operator and the Energy and Biotechnology values."
+   },
+   {
+    "question": "Where do you find Select Fields to Display?",
+    "options": [
+     "The gear icon (List View Controls) in the upper right",
+     "Object Manager in Setup",
+     "The App Launcher",
+     "The Chatter tab"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The gear icon in the upper right of the list view opens List View Controls, which includes Select Fields to Display."
+   },
+   {
+    "question": "Which field do you add to the displayed columns?",
+    "options": [
+     "Industry",
+     "Account Owner",
+     "Annual Revenue",
+     "Billing City"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "You move `Industry` from Available Fields to Visible Fields with the Add arrow (>), so users see each account's industry."
+   },
+   {
+    "question": "The Filters panel isn't visible on the right. What should you do?",
+    "options": [
+     "Create a new list view",
+     "Click Filters",
+     "Refresh the org",
+     "Switch to Setup"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The steps say that if you don't see the Filters section, you click Filters."
+   },
+   {
+    "question": "What does the unit point to as the next project, after the VP of Sales wants reps to collaborate?",
+    "options": [
+     "Chatter groups",
+     "Validation rules",
+     "Flows",
+     "Reports"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit closes with 'Chatter groups to the rescue!' as the collaboration tool."
+   },
+   {
+    "question": "Which steps are part of finishing the filter and display setup? Select all that apply.",
+    "options": [
+     "Click Done after setting Filter by Owner",
+     "Click Save after adding the Industry filter",
+     "Click Save after adding Industry to Visible Fields",
+     "Delete the standard All Accounts list view"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The project uses Done for the owner filter and Save for the industry filter and the field selection. It never deletes any existing list view."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

@@ -1,0 +1,241 @@
+{
+ "guide": {
+  "overview": "This unit is a hands-on project in which you modify the data model of a Salesforce org to support a new support team led by manager Kenya Collins. You customize a field on Account (a custom Date field), create a dependent picklist on Opportunity, create two support processes, add Case Type picklist values, and create two Case record types (Billing and Product Support) that tie together processes, picklist values and page layouts. Finally, you create sample Product Support and Billing cases on the Edge Communications account to demonstrate the result. The project ends with a challenge worth 500 points and takes about 30 minutes.",
+  "key_learnings": [
+   {
+    "heading": "Customize Fields",
+    "points": [
+     "Custom fields capture unique business data. You can add them to the objects your org uses, and the number allowed per object depends on your org edition (see the Custom Fields Allowed Per Object help article).",
+     "A custom field name and label must be unique for the object to avoid merge and display issues. If a standard field called Email exists, adding a qualifier such as Email2 or Email Leads makes the custom field distinguishable.",
+     "Path to create a field: Setup > Object Manager > Account > Fields & Relationships > New. Choose the data type (here the Date radio button), click Next, then enter Field Label, Description and Help Text.",
+     "In Step 3 (field-level security) the project has you select the Read-Only checkbox in the column header, then deselect it for the Custom: Support Profile and System Administrator so only those profiles can edit the field. Then click Next and Save.",
+     "To show users how to update the field, edit the standard Description field and set Field Usage to Active. Then open the Service app from the App Launcher, go to Accounts > Edge Communications > Details, and hover over the help icon to see the help text.",
+     "Inline editing: click the edit pencil next to Support Plan Start Date, choose a date (one year ago in the project), and Save."
+    ]
+   },
+   {
+    "heading": "Create Dependent Picklists",
+    "points": [
+     "A dependent picklist is a custom or multi-select picklist whose valid values depend on the value of another field, the controlling field. It helps users enter accurate, consistent data.",
+     "A controlling field can be any picklist (with at least one and fewer than 300 values) or a checkbox field on the same record.",
+     "Path: Setup > Object Manager > Opportunity > Fields & Relationships > Field Dependencies > New. In the project the Controlling Field is Stage and the Dependent Field is Delivery/Installation Status.",
+     "After clicking Continue, use Next to reach the Closed Won and Closed Lost columns. Double-click In progress, Yet to begin and Completed in the Closed Won column to highlight them (include them for that controlling value).",
+     "Use Preview to test the dependency by choosing different stages, then Close, then Save. Click OK to accept the warning that not all dependent values have been included."
+    ]
+   },
+   {
+    "heading": "Create a Support Process",
+    "points": [
+     "A support process tracks the status of customer cases. Kenya's team needs two: one for product support and one for billing inquiries.",
+     "Path: Setup > Quick Find > Support Processes > New. Base each on the Existing Support Process Master, give it a name and description, and click Save.",
+     "After saving, ensure New is selected in the Default drop-down, then click Save again. Repeat for the second process.",
+     "The support processes are later selected on the Case record types (Product Support and Billing)."
+    ]
+   },
+   {
+    "heading": "Add Picklist Values",
+    "points": [
+     "Situation-specific picklist values reduce frustration and improve accuracy compared with a generic catch-all value. A product issue and a billing issue need different values.",
+     "Path: Setup > Object Manager > Case > Fields & Relationships > Type > New under Case Type Picklist Values. Enter each value on its own line.",
+     "Values added in the project: Refund, Credit Card, Subscription, Problem, Feature Request, Question. Click Save."
+    ]
+   },
+   {
+    "heading": "Create Record Types",
+    "points": [
+     "Record types determine the business processes, picklist values and page layouts available when creating records.",
+     "Path: Setup > Object Manager > Case > Record Types > New. Base on Existing Record Type Master, set the Record Type Label (the Record Type Name is auto-generated), choose the Support Process (Product Support or Billing), add a description and select Active.",
+     "Make Available: for Product Support, deselect the Make Available header checkbox, then select only Custom: Support Profile and System Administrator. Click Next.",
+     "Step 2: keep Apply one layout to all profiles selected and choose the Case (Support) Layout, then Save.",
+     "Product Support record type: in Picklists Available for Editing, edit Type and move Mechanical, Structural, Refund, Credit Card and Subscription from Selected Values to Available Values (removing them), with no default selected.",
+     "Billing record type: edit Type and remove Mechanical, Electrical, Structural and Feature Request, with no default selected. Save.",
+     "Test: from the Service app open Accounts > Edge Communications, scroll to the Cases related list, click New, choose the record type (Product Support or Billing), and click Next.",
+     "Product Support sample case: any Product, Type Electrical, Case Origin Phone, Case Reason Performance, plus Subject and Description.",
+     "Billing sample case: any Product, Type Electronic, Case Origin Email, Case Reason Other, plus Subject and Description. Click Save."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Custom field",
+    "definition": "A field you add to a standard or custom object to store business data unique to your organization."
+   },
+   {
+    "term": "Dependent picklist",
+    "definition": "A custom or multi-select picklist whose available values depend on the value of a controlling field."
+   },
+   {
+    "term": "Controlling field",
+    "definition": "A picklist (with at least one and fewer than 300 values) or checkbox on the same record that determines which values a dependent picklist shows."
+   },
+   {
+    "term": "Support process",
+    "definition": "A process that defines the Status picklist values available for cases, used to track the lifecycle of support cases."
+   },
+   {
+    "term": "Record type",
+    "definition": "A configuration that determines the business process, picklist values and page layouts available when creating a record."
+   },
+   {
+    "term": "Field Usage",
+    "definition": "A setting on standard fields such as Description that lets you mark the field as Active so it is used."
+   },
+   {
+    "term": "Object Manager",
+    "definition": "The Setup area where you manage fields, record types, page layouts and other configuration for an object."
+   },
+   {
+    "term": "Inline editing",
+    "definition": "Editing a field value directly on a record's detail page by clicking the pencil icon, without opening the full edit page."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Create a Date custom field on Account with help text, and set it editable for the right profiles",
+   "Explain why custom field labels must be unique",
+   "Define a dependent picklist and its controlling field options",
+   "Create the Stage to Delivery/Installation Status dependency on Opportunity",
+   "Create two support processes from Master and set the Default",
+   "Add the six new Case Type picklist values",
+   "Create Billing and Product Support Case record types and tailor Type values for each",
+   "Create sample Product Support and Billing cases on Edge Communications"
+  ],
+  "quiz": [
+   {
+    "question": "Which of the following can be a controlling field for a dependent picklist?",
+    "options": [
+     "Any picklist field with at least one and fewer than 300 values",
+     "A checkbox field on the same record",
+     "A text area field",
+     "A formula field returning a date"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "Controlling fields can be picklists (with at least one and fewer than 300 values) or checkboxes on the same record. Text areas and date formulas cannot control a picklist."
+   },
+   {
+    "question": "In the project, which field controls the Delivery/Installation Status field on Opportunity?",
+    "options": [
+     "Stage",
+     "Type",
+     "Lead Source",
+     "Close Date"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The field dependency uses Stage as the controlling field and Delivery/Installation Status as the dependent field."
+   },
+   {
+    "question": "Why should a custom field label be unique for an object?",
+    "options": [
+     "To avoid merge and display issues with existing fields such as a standard Email field",
+     "Because Salesforce limits objects to one custom field",
+     "So the field can be used in reports only",
+     "To allow it to be Read-Only"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "A duplicate name or label, like Email, may make the merge field unable to distinguish between the custom and standard field. Adding a qualifier, e.g. Email2, fixes this."
+   },
+   {
+    "question": "Which are determined by a record type?",
+    "options": [
+     "Business processes",
+     "Picklist values",
+     "Page layouts",
+     "The org's edition"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Record types control the business process, available picklist values and page layouts. The org edition is not controlled by record types."
+   },
+   {
+    "question": "When creating the two support processes, what is the Existing Support Process you base them on?",
+    "options": [
+     "Master",
+     "Billing",
+     "Product Support",
+     "Standard"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Both support processes are based on the Master support process. Billing and Product Support are the names of the new processes you create."
+   },
+   {
+    "question": "Which Case Type values are removed from the Billing record type?",
+    "options": [
+     "Mechanical, Electrical, Structural and Feature Request",
+     "Refund, Credit Card and Subscription",
+     "Problem and Question",
+     "None; all values stay"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Billing should keep billing-related values such as Refund, Credit Card and Subscription, so the product-related values Mechanical, Electrical, Structural and Feature Request are removed."
+   },
+   {
+    "question": "Where do you add new picklist values to the Case Type field?",
+    "options": [
+     "Setup > Object Manager > Case > Fields & Relationships > Type",
+     "Setup > Object Manager > Account > Fields & Relationships",
+     "Setup > Support Processes",
+     "Setup > Object Manager > Case > Record Types"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Case Type values are added in the Type field's Case Type Picklist Values section using New. Record types only select which existing values are available."
+   },
+   {
+    "question": "After saving a new support process, what must you ensure before saving again?",
+    "options": [
+     "New is selected in the Default drop-down",
+     "The process is deleted",
+     "Master is deactivated",
+     "The process is assigned to Account"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The project instructs you to ensure New is selected in the Default drop-down and save again."
+   },
+   {
+    "question": "Which profiles are given access to the Support Plan Start Date field edit and to the new record types in the project?",
+    "options": [
+     "Custom: Support Profile and System Administrator",
+     "Standard User and Read Only",
+     "Marketing User and Guest",
+     "Only System Administrator"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The project deselects/selects checkboxes so that Custom: Support Profile and System Administrator are the profiles used for field access and record type availability."
+   },
+   {
+    "question": "Which page layout is assigned to both the Billing and Product Support record types?",
+    "options": [
+     "Case (Support) Layout",
+     "Case Layout (Sales)",
+     "Account Layout",
+     "Opportunity Layout"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "With Apply one layout to all profiles selected, the project chooses Case (Support) Layout for both record types."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

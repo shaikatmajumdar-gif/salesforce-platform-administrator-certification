@@ -1,0 +1,287 @@
+{
+ "guide": {
+  "overview": "This unit explains what a Salesforce user is and how an admin adds and manages users. You learn what a user account contains (username, email, name, alias, nickname, license, profile, optional role), the key terms (username, user license, profile, role, alias), the guidelines for adding users, and how to add one user or up to 10 at a time. It also covers freezing a user to block login, deactivating a user to free the license, and using the User Access Summary to see what a user can access. The hands-on challenge has you create a user with the Salesforce license and the Minimum Access - Salesforce profile.",
+  "key_learnings": [
+   {
+    "heading": "What is a user?",
+    "points": [
+     "A user is anyone who logs in to Salesforce. Internal users are employees such as sales reps, managers and IT specialists. External users are customers, prospects and partners who access Experience Cloud sites.",
+     "Every user has a user account. The account identifies the user, and its settings determine which features and records the user can access.",
+     "A user account contains at least: Username, Email Address, First Name (optional), Last Name, Alias, Nickname, License, Profile and Role (optional).",
+     "You view and manage users from the Users page in Setup. From the list you can create one or more users, reset passwords for selected users, open a user's detail page (click the name, alias or username), edit user details, and log in as a user if the system permission is enabled or the user has granted you login access."
+    ]
+   },
+   {
+    "heading": "Key terms: username, license, profile, role, alias",
+    "points": [
+     "Username: formatted like an email address and unique across all of Salesforce. It can be the user's email address if that is unique. It does not have to be a real email address.",
+     "User license: determines which features a user can access. For example, the standard Salesforce license gives access to standard Salesforce features and Chatter. A Chatter Free license gives Chatter access without letting the user see Salesforce data. The license determines which profiles are available.",
+     "Profile: each user has exactly one profile that defines default settings. The recommended approach is to give users the Minimum Access - Salesforce profile and then grant permissions with permission sets and permission set groups.",
+     "Permission sets hold user, object and field permissions, custom permissions, connected app access, Apex class access, Visualforce page access and tab settings. Profiles hold default record types, default assigned apps, page layout assignments, login hours and login IP ranges.",
+     "Role: determines what a user can see based on their position in the role hierarchy. Users at the top see data owned by users below them. Lower users cannot see data owned by users above them or in other branches unless sharing rules grant access. Roles are optional, and each user can have only one. They are available only in Professional, Enterprise, Unlimited, Performance and Developer editions. You can assign roles at any time.",
+     "Alias: a short name that identifies the user on list pages, reports and other places where the full name does not fit. By default it is the first letter of the first name plus the first four letters of the last name."
+    ]
+   },
+   {
+    "heading": "Guidelines for adding users",
+    "points": [
+     "Each username must be unique across all of Salesforce, and must be in email-address format (for example jdoe@domain.com).",
+     "Users can have the same email address across organizations. Only the username must be globally unique.",
+     "Users must change their password the first time they log in.",
+     "The login link in the sign-in email can be used only once. If a user follows the link and does not set a password, the admin must reset the password before the user can log in.",
+     "The maximum number of users you can add depends on your Salesforce edition and the number of user licenses you purchased."
+    ]
+   },
+   {
+    "heading": "Adding users",
+    "points": [
+     "From Setup, enter Users in Quick Find and select Users.",
+     "Click New User to add one user, or Add Multiple Users to add up to 10 users at a time.",
+     "Enter each user's name, email address and a unique username in email format. By default the username equals the email address, but you can overwrite it.",
+     "Select the user license first, because it determines which profiles are available, then select a profile.",
+     "Select Generate password and notify user immediately to email a login name and temporary password to each new user, then click Save.",
+     "User management is ongoing, not a one-time task."
+    ]
+   },
+   {
+    "heading": "Freezing a user",
+    "points": [
+     "To freeze: Setup > Users > click the username > click Freeze. This prevents the user from logging in.",
+     "Use it when an account may be compromised, or when a user has left and you have cleanup to do before deactivating them.",
+     "Freezing does not free the user's license. The license stays in use in your org."
+    ]
+   },
+   {
+    "heading": "Deactivating a user",
+    "points": [
+     "To deactivate: Setup > Users > click Edit next to the user's name > deselect the Active checkbox > Save.",
+     "Deactivating prevents login and makes the user license available again, so deactivate users who leave the company.",
+     "You can deactivate users but cannot delete them. Deletion could leave orphaned records and lose critical business information, so deactivation preserves the user's records and data."
+    ]
+   },
+   {
+    "heading": "Seeing what a user can access",
+    "points": [
+     "On the user's detail page, click View Summary to open the User Access Summary.",
+     "Use its tabs to see assigned permissions and the public groups or queues the user belongs to.",
+     "To find which profile, permission set or permission set group grants a given permission, use the permission's row-level action and click Access Granted By."
+    ]
+   },
+   {
+    "heading": "Challenge steps",
+    "points": [
+     "Create a new Trailhead Playground for this module. Reusing an org can cause the challenge check to fail.",
+     "Check Setup > Company Settings > Company Information > User Licenses for one remaining Salesforce license. If both are used, deactivate a user.",
+     "Setup > Users > New User. Enter first and last name, Alias `testuser`, your email, and Username `<YourInitials>_testuser_<YYYYMMDD>@example.com`.",
+     "Set License to Salesforce, Profile to Minimum Access - Salesforce, Role to Western Sales Team, then Save."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "User",
+    "definition": "Anyone who logs in to Salesforce, including employees and external users such as customers and partners."
+   },
+   {
+    "term": "User account",
+    "definition": "The record that identifies a user. Its settings determine the features and records the user can access."
+   },
+   {
+    "term": "Username",
+    "definition": "A login name in email-address format that must be unique across all of Salesforce. It need not be a real email address."
+   },
+   {
+    "term": "User license",
+    "definition": "Determines which features a user can access and which profiles are available to them."
+   },
+   {
+    "term": "Profile",
+    "definition": "Defines a user's default settings. Each user has one. The recommended starting point is Minimum Access - Salesforce, with permission sets added."
+   },
+   {
+    "term": "Permission set",
+    "definition": "A collection of permissions, such as object, field and user permissions, used to grant users extra access beyond their profile."
+   },
+   {
+    "term": "Role",
+    "definition": "An optional setting, one per user, that places the user in the role hierarchy and controls record visibility."
+   },
+   {
+    "term": "Alias",
+    "definition": "A short name that identifies a user where the full name doesn't fit. By default, the first letter of the first name plus the first four letters of the last name."
+   },
+   {
+    "term": "Freeze",
+    "definition": "Blocks a user from logging in without releasing their user license."
+   },
+   {
+    "term": "Deactivate",
+    "definition": "Deselecting Active. It blocks login and frees the user license. Users cannot be deleted."
+   },
+   {
+    "term": "User Access Summary",
+    "definition": "A view on the user detail page showing the user's permissions and the public groups and queues they belong to."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can list the fields every user account contains and which are optional.",
+   "I know a username must be email-formatted and unique across all Salesforce, while email addresses can repeat across orgs.",
+   "I can add one user (New User) or up to 10 (Add Multiple Users) and explain why the license is chosen before the profile.",
+   "I know users must change their password at first login and the login link works once.",
+   "I can explain the difference between freezing and deactivating, and why users can't be deleted.",
+   "I can explain why Minimum Access - Salesforce plus permission sets is recommended.",
+   "I can describe roles and how the role hierarchy affects data visibility.",
+   "I can find a user's permissions and what grants them with the User Access Summary.",
+   "I can complete the challenge: Salesforce license, Minimum Access - Salesforce profile, Western Sales Team role."
+  ],
+  "quiz": [
+   {
+    "question": "What is the maximum number of users you can add at once with Add Multiple Users?",
+    "options": [
+     "5",
+     "10",
+     "25",
+     "100"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Add Multiple Users lets you add up to 10 users at a time. Use New User for a single user."
+   },
+   {
+    "question": "Which statements about usernames are true?",
+    "options": [
+     "They must be unique across all of Salesforce",
+     "They must be formatted like an email address",
+     "They must be a real, working email address",
+     "They must be unique only within your org"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "Usernames must be globally unique and in email format. They don't have to be real email addresses, and uniqueness is across all Salesforce, not just your org."
+   },
+   {
+    "question": "What is the key difference between freezing and deactivating a user?",
+    "options": [
+     "Freezing deletes the user's records",
+     "Deactivating makes the user license available again, but freezing does not",
+     "Freezing allows login, but deactivating does not",
+     "Deactivating is only possible in Developer Edition"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Both prevent login. Only deactivation frees the user license, so deactivate users who leave the company."
+   },
+   {
+    "question": "Why can't you delete a user in Salesforce?",
+    "options": [
+     "Deletion is a paid feature",
+     "Deleting could cause orphaned records and loss of business information",
+     "Deleted users can still log in",
+     "Only Salesforce Support can delete users"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Users are deactivated instead of deleted so their records and data are preserved and not orphaned."
+   },
+   {
+    "question": "A user has clicked the one-time login link in the welcome email but never set a password. What must you do?",
+    "options": [
+     "Nothing, the link works again",
+     "Reset their password so they can log in",
+     "Create a new username",
+     "Freeze the account"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The login link can be used only once. If no password was set, the admin must reset the password."
+   },
+   {
+    "question": "Which profile does Salesforce recommend you assign, with access then granted via permission sets and permission set groups?",
+    "options": [
+     "Standard User",
+     "System Administrator",
+     "Minimum Access - Salesforce",
+     "Chatter Free User"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The recommended approach is the Minimum Access - Salesforce profile plus permission sets or permission set groups for needed permissions."
+   },
+   {
+    "question": "By default, what is the alias for a user named Jane Doe?",
+    "options": [
+     "jdoe",
+     "janed",
+     "Jane",
+     "jdo"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The alias defaults to the first letter of the first name plus the first four letters of the last name, or the whole last name if shorter. For Jane Doe that is jdoe."
+   },
+   {
+    "question": "Which of these is stored in a permission set rather than a profile?",
+    "options": [
+     "Login hours",
+     "Login IP ranges",
+     "Apex class access",
+     "Page layout assignments"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Apex class access is a permission set item. Login hours, login IP ranges and page layout assignments are profile settings."
+   },
+   {
+    "question": "A user account may be compromised and you need to block login immediately. Which action do you take?",
+    "options": [
+     "Click Freeze on the user's detail page",
+     "Delete the user",
+     "Remove their role",
+     "Change their alias"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Freeze prevents the user from logging in right away. Users can't be deleted, and role or alias changes don't block login."
+   },
+   {
+    "question": "Where can you find which permission set or profile grants a specific permission to a user?",
+    "options": [
+     "Company Information page",
+     "User Access Summary, using Access Granted By",
+     "The Login History page",
+     "The Role hierarchy"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "From the user's detail page, View Summary opens the User Access Summary. The row-level action Access Granted By shows what grants the permission."
+   },
+   {
+    "question": "Which statement about roles is true?",
+    "options": [
+     "Every user must have a role",
+     "A user can have multiple roles",
+     "Roles are optional, and each user can have only one",
+     "Roles are available in all editions"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Roles are optional and one per user. They are available only in Professional, Enterprise, Unlimited, Performance and Developer editions."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

@@ -1,0 +1,235 @@
+{
+ "guide": {
+  "overview": "This unit shows how to start collecting customer cases in Salesforce by setting up two basic channels: Email-to-Case and Web-to-Case. You first plan with the service team (attachment size, outbound email routing, templates and branding, web code snippets, custom case fields). Then you use Salesforce Go to turn on Email-to-Case and connect a support email address with a guided setup that ends in email forwarding. Last, you turn on Web-to-Case, configure its settings, and generate HTML for a web form that a web developer posts on the website.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives and why channels matter",
+    "points": [
+     "After this unit you can add an email service channel and turn questions from the web into cases.",
+     "Until customers' cases reach Salesforce, there is nothing to track, route, escalate, or answer, so channels come after basic case management setup."
+    ]
+   },
+   {
+    "heading": "Plan for web and email channels",
+    "points": [
+     "Ask the service team planning questions before you build the channels.",
+     "Example: maximum email attachment size to support. Answer in the unit: under 25 MB is fine.",
+     "Example: should outgoing email route through your own email servers for security or compliance? Answer in the unit: no, outgoing email can route through Salesforce.",
+     "Example: does the team use email templates, and are there branding requirements? Answer in the unit: no templates now, but they should use them later for consistency and add a logo.",
+     "Example: can a code snippet be added to the customer website to show a web form? Answer in the unit: yes.",
+     "Example: are custom case fields needed for the web form? Answer in the unit: not now."
+    ]
+   },
+   {
+    "heading": "Add Email-to-Case service",
+    "points": [
+     "Open Salesforce Go from the Setup Menu, search features for Email-to-Case, select it, click Get Started, then Turn on, then Confirm.",
+     "Next to Connect Your Support Email, click Manage, then Start, and select your email provider (the exercise uses Other Email).",
+     "Enter the support email address that appears to customers. In the exercise, use an unimportant address, not your Trailhead account email.",
+     "Choose details to add automatically to cases, such as priority or origin, then click Next.",
+     "Salesforce sends a verification email to your address. Open it in another tab, click Verify Email Address, then Continue. You land in the Service Console and can close that tab.",
+     "Back in the guided setup, check the box confirming you verified the address and click Next.",
+     "Copy the email-forwarding address that Salesforce shows and paste it into the forwarding field of your email application. Check your email provider's help for how.",
+     "Check the box confirming forwarding is set up and click Next. Salesforce tests the forwarding. Click Done after the test.",
+     "After setup, emails customers send to your address route to Salesforce as cases. Advertise the address on websites, brochures, business cards, and anywhere customers look for help."
+    ]
+   },
+   {
+    "heading": "Add Web-to-Case service",
+    "points": [
+     "Web-to-Case creates a form of case fields that customers fill out on your website. It can collect up to 5,000 new cases a day.",
+     "Process: decide which case fields display, generate the HTML for the form, and send the HTML to a web developer who puts it on the website.",
+     "In Salesforce Go, search features for Web-to-Case and select it. If it is off, click Turn On. Turning on Case Management also turns on some Web-to-Case features automatically.",
+     "Deselect any reCAPTCHA settings, because this exercise does not cover reCAPTCHA.",
+     "Click Set Case Origin to Web so cases from the form get the Web origin.",
+     "Select a response template to notify customers automatically that their case was created.",
+     "Click Hide Record Information to keep case information out of the email sent to customers. This applies only in the unlikely event that a case fails to create.",
+     "Optionally enter an email signature if you want one different from the response template's. Save your changes.",
+     "To generate the form, click Go to Setup next to Generate and Test Your Web-to-Case form on the Web-to-Case page in Salesforce Go.",
+     "Add the case fields you want, enter the URL customers go to after submitting (such as a thank-you page), and deselect Include reCAPTCHA in HTML if selected.",
+     "Click Generate, copy the HTML, send it to your web developer to post on the website, then click Finished."
+    ]
+   },
+   {
+    "heading": "Wrap up",
+    "points": [
+     "You can now collect cases from customers by email and web directly in Salesforce.",
+     "This builds on the Service Console, the stages of a service center implementation, and using Salesforce Go and Setup to find and deploy foundational case management features.",
+     "Resources: Salesforce Help articles on Web-to-Case and Email-to-Case, and a Knowledge article on configuring email forwarding from Gmail to Salesforce for Email-to-Case."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Email-to-Case",
+    "definition": "A feature that turns customer emails sent to your support address into Salesforce cases, using email forwarding."
+   },
+   {
+    "term": "Web-to-Case",
+    "definition": "A feature that generates an HTML web form of case fields so customers can submit cases from your website. It can collect up to 5,000 new cases a day."
+   },
+   {
+    "term": "Salesforce Go",
+    "definition": "A Setup area with guided setup, reached from the Setup Menu, where you search for and turn on features such as Email-to-Case and Web-to-Case."
+   },
+   {
+    "term": "Email-forwarding address",
+    "definition": "The Salesforce-generated address you copy and paste into your email application's forwarding field so that support emails reach Salesforce."
+   },
+   {
+    "term": "Support email address",
+    "definition": "The address that appears to customers and that you advertise as the way to contact support."
+   },
+   {
+    "term": "Case Origin",
+    "definition": "A case field showing how a case was created. In Web-to-Case, Set Case Origin to Web assigns the origin Web."
+   },
+   {
+    "term": "Response template",
+    "definition": "An email template used in Web-to-Case to notify customers automatically that their case was created."
+   },
+   {
+    "term": "Hide Record Information",
+    "definition": "A Web-to-Case setting that keeps case information out of the email sent to customers, which matters only if a case fails to create."
+   },
+   {
+    "term": "reCAPTCHA",
+    "definition": "A verification option for Web-to-Case forms. It is not covered in this exercise, so it is deselected."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Explain why channels are set up after basic case management.",
+   "List the planning questions for email and web channels.",
+   "Describe the Email-to-Case guided setup from Salesforce Go through forwarding and the Done step.",
+   "Know which address you copy from Salesforce (the email-forwarding address) and which one customers see (the support address).",
+   "State the Web-to-Case limit of 5,000 new cases a day.",
+   "List the Web-to-Case settings: Set Case Origin to Web, response template, Hide Record Information, signature.",
+   "Describe how to generate the Web-to-Case HTML and who posts it.",
+   "Remember that reCAPTCHA is deselected in this exercise."
+  ],
+  "quiz": [
+   {
+    "question": "During an Email-to-Case implementation, what must an admin copy from Salesforce to configure their email application?",
+    "options": [
+     "The verification code sent to the support email address",
+     "The support email address for advertising on business cards",
+     "The email-forwarding address",
+     "The HTML code for the auto-response template"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The guided setup shows an email-forwarding address, which you paste into your email application's forwarding field. The support email address is what customers see, and you do not copy it from Salesforce. Verification is done by clicking a link in an email, not by entering a code. The HTML code belongs to Web-to-Case."
+   },
+   {
+    "question": "What is the purpose of the Web-to-Case HTML Generator?",
+    "options": [
+     "It creates the URL for the “thank you” page that customers see after submission.",
+     "It provides the HTML code for the customer-facing web form that a web developer posts.",
+     "It automatically updates the case assignment rules to route new web cases.",
+     "It embeds reCAPTCHA verification into the support form."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "You pick the case fields and click Generate to get HTML for the form, then send it to a web developer to post. You enter the thank-you URL yourself, it does not change assignment rules, and reCAPTCHA is optional and was deselected in this exercise."
+   },
+   {
+    "question": "How many new cases per day can Web-to-Case help a team collect?",
+    "options": [
+     "500",
+     "1,000",
+     "5,000",
+     "25,000"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The unit states that Web-to-Case can help collect up to 5,000 new cases a day. The 25 MB figure in the unit is the email attachment planning example, not a case limit."
+   },
+   {
+    "question": "Where do you start the guided setup for Email-to-Case and Web-to-Case in this unit?",
+    "options": [
+     "Salesforce Go, from the Setup Menu",
+     "The App Launcher",
+     "The Service Console utility bar",
+     "Process Builder"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit begins both setups by selecting Salesforce Go from the Setup Menu and searching for the feature."
+   },
+   {
+    "question": "Which are steps in the Email-to-Case guided setup? (Select all that apply.)",
+    "options": [
+     "Verify the support email address using the email Salesforce sends",
+     "Paste the forwarding address into your email application",
+     "Generate HTML for a web developer",
+     "Wait for Salesforce to test that forwarding works, then click Done"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "Email-to-Case needs verification of the address, forwarding set up in the email application, and a Salesforce forwarding test. Generating HTML is part of Web-to-Case."
+   },
+   {
+    "question": "What does the Web-to-Case setting Hide Record Information do?",
+    "options": [
+     "It hides case fields from the web form.",
+     "It keeps case information out of the email sent to customers if a case fails to create.",
+     "It hides the case from service reps.",
+     "It removes the response template."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Hide Record Information prevents case information from appearing in the email sent to customers, which matters only in the unlikely event that a case fails to create."
+   },
+   {
+    "question": "What does Set Case Origin to Web do in Web-to-Case?",
+    "options": [
+     "It sets the origin of cases submitted through the form to Web.",
+     "It sends the form to the web developer.",
+     "It publishes the form on your website.",
+     "It turns on reCAPTCHA."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The setting makes cases created through the form carry the Web origin, so you can tell how they arrived."
+   },
+   {
+    "question": "After you click Generate on the Web-to-Case form page, what is the next step to make the form live?",
+    "options": [
+     "Email the forwarding address to customers",
+     "Copy the HTML and send it to a web developer to post on your website",
+     "Verify the support email address",
+     "Turn on Email-to-Case"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The generated HTML must be placed on your website, so you copy it and give it to a web developer. The other options belong to the Email-to-Case setup or are unrelated."
+   },
+   {
+    "question": "In the planning examples, what was the answer about whether outgoing emails must route through the company's email servers?",
+    "options": [
+     "Yes, for compliance",
+     "No, outgoing emails can route through Salesforce",
+     "Only for emails with attachments",
+     "Only for emails with templates"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The service team said outgoing emails can route through Salesforce, so no routing through company email servers is needed for this exercise."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

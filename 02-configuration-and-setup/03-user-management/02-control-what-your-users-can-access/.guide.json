@@ -1,0 +1,258 @@
+{
+ "guide": {
+  "overview": "This unit explains how Salesforce controls what users can access. It covers the four levels of data access (organization, objects, fields, records). It then shows how to build permission sets, bundle them into permission set groups (including muting permissions and assigning the group), and set organization-wide sharing defaults. The hands-on challenge has you create an `Account_Access` permission set, a `Sales_User` permission set group with a `Sales_User_Muted` muting permission set, assign the group to a user, and set sharing defaults for Account, Contract and Opportunity.",
+  "key_learnings": [
+   {
+    "heading": "Levels of data access",
+    "points": [
+     "Salesforce lets you configure access at four main levels: organization, objects, fields and records.",
+     "Organization level: maintain a list of authorized users, set password policies, and limit login access to certain hours and locations.",
+     "Object level: the simplest way to control access. Permissions on an object can stop a group of users from creating, viewing, editing or deleting any records of that object. Salesforce recommends configuring object permissions with permission sets and permission set groups.",
+     "Field level: restricts access to certain fields even on objects a user can access (for example, hiding a salary field from interviewers but showing it to hiring managers). Field permissions are also configured in permission sets.",
+     "Record level: lets users see an object but only certain records. Set the baseline with organization-wide defaults, then open up access with the role hierarchy, sharing rules, manual sharing and other sharing features.",
+     "Combining controls at different levels gives the right access for thousands of users without setting permissions for each user individually."
+    ]
+   },
+   {
+    "heading": "Permission sets",
+    "points": [
+     "Permission sets are collections of settings and permissions that determine what users can do. They grant access to objects, fields, tabs and other features, and extend access without changing users' profiles.",
+     "Reusable, smaller permission sets help you avoid creating dozens or hundreds of profiles for each user and job function.",
+     "Recommended approach: assign users the Minimum Access - Salesforce profile, then use permission sets and permission set groups to manage access.",
+     "When you create a permission set, include all permissions needed for a job or task.",
+     "To create one: Setup > Quick Find `Permission Sets` > New > enter label and description > optionally limit by license > Save.",
+     "Object and field permissions are set under Object Settings (select an object, click Edit, then Save). User permissions are under App Permissions and System Permissions (Edit, check the box, Save)."
+    ]
+   },
+   {
+    "heading": "Permission set groups and muting",
+    "points": [
+     "A permission set group bundles permission sets by job persona or role. Assign the group to users instead of tracking many individual permission set assignments.",
+     "Users assigned a group receive the combined permissions of all permission sets in it.",
+     "A permission set can belong to more than one group.",
+     "You can mute specific permissions within a group so assigned users don't get them, without changing the underlying permission set.",
+     "To create a group: Setup > `Permission Set Groups` > New Permission Set Group > label and description > Save > Permission Sets in Group > Add Permission Set > select sets > Add > Done.",
+     "To mute: on the group's overview page click Muting Permission Set in Group > New > keep the default name > Save > open the muting set > Edit > check the boxes in the Muted column > Save.",
+     "To assign: on the group's overview page click Manage Assignments > Add Assignments > select users > Next > optionally set an expiration date (useful for temporary access) > Assign."
+    ]
+   },
+   {
+    "heading": "Organization-wide sharing defaults",
+    "points": [
+     "Organization-wide defaults (OWD) set the baseline level of access users have to records they don't own.",
+     "To decide the default for an object, ask: Who is the most restricted user? Is there ever an instance they shouldn't see? Is there ever an instance they shouldn't edit?",
+     "Private: only the record owner and users above them in the role hierarchy can view, edit and report on the records.",
+     "Public Read Only: all users can view and report on records but not edit them. Only the owner and users above in the hierarchy can edit.",
+     "Public Read/Write: all users can view, edit and report on all records.",
+     "Controlled by Parent: a user can perform an action on a record if they can perform that action on the associated parent record.",
+     "With Private or Public Read Only, you can grant more access using the role hierarchy, sharing rules or other sharing features. These can only grant more access. They can't restrict access below the OWD.",
+     "To set: Setup > `Sharing Settings` > Edit in the Organization-Wide Defaults area > choose Default Internal Access for each object. Select Grant Access Using Hierarchies for any custom object that doesn't have Controlled by Parent, so higher roles get automatic access."
+    ]
+   },
+   {
+    "heading": "Challenge summary",
+    "points": [
+     "Create permission set `Account_Access` (label Account Access, license None). Enable Account object permissions Read, Create, Edit, Delete, View All Records and Modify All Records, plus Read and Edit access for all Account fields.",
+     "Create permission set group `Sales_User` (label Sales User) that includes `Account_Access`.",
+     "In the group, create the muting permission set `Sales_User_Muted` (name Sales User Muted). Mute the Account object permissions Delete, View All Records and Modify All Records. Mute Edit Access on the Annual Revenue and Customer Priority fields.",
+     "Assign the permission set group to the user created in the previous unit.",
+     "Set OWD: Account and Contract to Public Read Only (visible but not editable for all users). Opportunity to Private (visible only to owners and users higher in the role hierarchy).",
+     "Wait for sharing updates to finish processing before checking the challenge."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Permission set",
+    "definition": "A collection of settings and permissions that determine what users can do. It extends access without changing profiles."
+   },
+   {
+    "term": "Permission set group",
+    "definition": "A bundle of permission sets based on a job persona or role. Users assigned it get the combined permissions of its permission sets."
+   },
+   {
+    "term": "Muting permission set",
+    "definition": "A permission set within a permission set group that mutes selected permissions so users assigned the group don't receive them."
+   },
+   {
+    "term": "Minimum Access - Salesforce profile",
+    "definition": "The recommended baseline profile. Additional access is granted through permission sets and permission set groups."
+   },
+   {
+    "term": "Organization-wide defaults (OWD)",
+    "definition": "The baseline level of access users have to records they don't own."
+   },
+   {
+    "term": "Private",
+    "definition": "OWD setting where only the record owner and users above them in the role hierarchy can view, edit and report on records."
+   },
+   {
+    "term": "Public Read Only",
+    "definition": "OWD setting where all users can view and report on records, but only the owner and users above can edit."
+   },
+   {
+    "term": "Public Read/Write",
+    "definition": "OWD setting where all users can view, edit and report on all records."
+   },
+   {
+    "term": "Controlled by Parent",
+    "definition": "OWD setting where access to a record depends on the user's access to the associated parent record."
+   },
+   {
+    "term": "Field-level security",
+    "definition": "Restricts access to specific fields even when users can access the object."
+   },
+   {
+    "term": "Grant Access Using Hierarchies",
+    "definition": "Sharing setting that gives higher roles in the role hierarchy automatic access to records. It applies to custom objects not Controlled by Parent."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "List the four levels of data access and give an example of each.",
+   "Explain why to use Minimum Access - Salesforce plus permission sets instead of many profiles.",
+   "Describe the steps to create a permission set and set object, field and user permissions.",
+   "Describe how to create a permission set group, mute permissions and assign it with an optional expiration.",
+   "Define Private, Public Read Only, Public Read/Write and Controlled by Parent.",
+   "State that sharing features can only grant more access than the OWD.",
+   "Recall the challenge names: Account_Access, Sales_User, Sales_User_Muted.",
+   "Recall the challenge OWDs: Account and Contract Public Read Only, Opportunity Private."
+  ],
+  "quiz": [
+   {
+    "question": "Which are the four main levels at which you can configure data access in Salesforce?",
+    "options": [
+     "Organization, objects, fields, records",
+     "Profiles, roles, groups, queues",
+     "Organization, apps, tabs, reports",
+     "Objects, fields, workflows, flows"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Access is configured at the organization, object, field and record levels. The other options mix in unrelated features."
+   },
+   {
+    "question": "What is the recommended way to manage user access, according to this unit?",
+    "options": [
+     "Clone a profile for each job function",
+     "Assign the Minimum Access - Salesforce profile and use permission sets and permission set groups",
+     "Give everyone the System Administrator profile",
+     "Set permissions on each user individually"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Reusable permission set building blocks avoid creating dozens or hundreds of profiles. Cloning profiles is what this approach avoids."
+   },
+   {
+    "question": "What happens when a user is assigned a permission set group?",
+    "options": [
+     "They get only the first permission set in the group",
+     "They get the combined permissions of all permission sets in the group, minus any muted permissions",
+     "They lose their profile",
+     "They get access to all records"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A group combines the permissions of its permission sets, and muting removes selected permissions from that combined set."
+   },
+   {
+    "question": "Which statements about permission set groups are true? (Select all that apply.)",
+    "options": [
+     "A permission set can be in more than one group",
+     "You can mute specific permissions within a group",
+     "Assignments can have an expiration date",
+     "Groups can only be assigned to profiles, not users"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Reuse across groups, muting and optional assignment expiration are all supported. Groups are assigned to users."
+   },
+   {
+    "question": "Which OWD setting lets only the record owner and users above them in the role hierarchy view the records?",
+    "options": [
+     "Public Read Only",
+     "Public Read/Write",
+     "Private",
+     "Controlled by Parent"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Private limits view, edit and reporting to the owner and users above in the hierarchy. Public Read Only lets all users view."
+   },
+   {
+    "question": "Which OWD setting should you use so all users can view Account records but only owners can edit them?",
+    "options": [
+     "Private",
+     "Public Read Only",
+     "Public Read/Write",
+     "Controlled by Parent"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Public Read Only allows all users to view and report but not edit. Only the owner and users above can edit."
+   },
+   {
+    "question": "An object's OWD is Private. Can a sharing rule be used to restrict access further than that?",
+    "options": [
+     "Yes, sharing rules can remove access",
+     "No, sharing features can only grant more access than the OWD",
+     "Yes, but only with manual sharing",
+     "Only if the role hierarchy is disabled"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "OWD sets the most restrictive baseline. The role hierarchy, sharing rules and other features can only open access up."
+   },
+   {
+    "question": "Where do you set organization-wide defaults in Setup?",
+    "options": [
+     "Permission Sets",
+     "Sharing Settings",
+     "Profiles",
+     "Users"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Setup > Sharing Settings > Edit in the Organization-Wide Defaults area, then pick the Default Internal Access for each object."
+   },
+   {
+    "question": "In the challenge, which OWD should Opportunity have?",
+    "options": [
+     "Public Read/Write",
+     "Public Read Only",
+     "Private",
+     "Controlled by Parent"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Opportunity should be visible only to record owners and users higher in the role hierarchy, which is Private. Account and Contract are Public Read Only."
+   },
+   {
+    "question": "How do you stop users in a permission set group from deleting accounts, even though the included permission set grants Delete?",
+    "options": [
+     "Edit the Account_Access permission set",
+     "Mute the Delete object permission in the group's muting permission set",
+     "Remove the group from the user",
+     "Change the OWD to Private"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Muting in the group's muting permission set removes the permission only for users assigned that group. The underlying permission set stays unchanged so other groups can reuse it."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

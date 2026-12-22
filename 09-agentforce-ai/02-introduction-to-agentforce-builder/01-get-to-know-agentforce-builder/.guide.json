@@ -1,0 +1,250 @@
+{
+ "guide": {
+  "overview": "This unit introduces Agentforce Builder, the step-by-step interface for creating, customizing, previewing and deploying AI agents (your \"Agentforce\" workforce) to places like Slack, your CRM or your website. You'll tour Agentforce Studio (the Build and Observe panes and the Agents panel), see how the New Agent flow works (pick a template or describe the agent's purpose, then name it), learn the tools used to customize an agent (Explorer palette, Canvas, Script view, Preview, Settings, Asset Library), and see how Agentforce Observability (Analytics and Optimization) helps you improve agents after release. Earning Introduction to Agentforce and Autonomous Agents first is recommended.",
+  "key_learnings": [
+   {
+    "heading": "Why Agentforce Builder",
+    "points": [
+     "With Agentforce, admins or users with Agentforce permissions can build a workforce of AI agents that help customers and employees, for example helping sales reps with prospecting, supporting customer service with help requests, or giving feedback in sales role-play scenarios.",
+     "Agentforce Builder helps you create and deploy agents to where employees or customers need them, such as Slack, your CRM, or your website.",
+     "Its step-by-step interface guides you through the choices and information-gathering that qualify each agent for its role. You can also preview and fine-tune agents in it."
+    ]
+   },
+   {
+    "heading": "Agentforce Studio",
+    "points": [
+     "Find Agentforce Studio in the App Launcher.",
+     "Build pane: access the agents you've created, launch Agentforce Test Suites, create or modify prompt templates, add or update data your agent can access (data libraries, retrievers, search indexes), and choose which AI models your agents use.",
+     "Observe pane: monitor agent performance through agent analytics, and review agent insights and session data from customer or employee interactions to optimize performance.",
+     "Agents panel: view a clickable list of all your agents and click the New Agent button to open Agentforce Builder and create a brand new agent."
+    ]
+   },
+   {
+    "heading": "Building a new agent",
+    "points": [
+     "Clicking New Agent starts a guided process.",
+     "What do you want your agent to do?: choose from many preconfigured agent templates. Using a preconfigured template is best practice because common subagents, actions and variables are already included for that type of agent.",
+     "If no template fits, type the agent's purpose in the What do you want your agent to do? field.",
+     "The template you choose or the description you write defines the subagents and actions associated with your agent.",
+     "Name your agent: choose a descriptive name."
+    ]
+   },
+   {
+    "heading": "Customizing your agent",
+    "points": [
+     "After you name the agent and click Let's Go, relevant subagents and actions are automatically associated and the agent becomes functional. You can then try it out and customize it further.",
+     "Explorer palette: add or edit subagents, actions, variables, data sources and more.",
+     "Canvas panel: modify the agent with the natural language editor, add logic with quick actions, or use the picker to add resources like subagents, actions and variables.",
+     "Preview mode: test the agent and view behind-the-scenes conversation details showing which subagents, actions, instructions and reasoning were used to answer your preview queries. Refine based on performance.",
+     "Canvas and Script views: switch between natural language Canvas and code-based Script views. Changes in one show up in the other.",
+     "Conversation Preview pane: interact with the agent using real-world scenarios it was designed for, or not designed for, to see how it performs.",
+     "Save the current draft, or commit a version that you can activate to make it available to users. A committed version can't be modified, but you can create a draft and modify that.",
+     "Settings menu: edit the agent's name and description, set the languages it responds in, craft instructions guiding how it interacts with users, and customize welcome and error messages to match your business's voice and tone.",
+     "Asset Library: add or update subagents and actions from it, or create new ones."
+    ]
+   },
+   {
+    "heading": "Agentforce Observability",
+    "points": [
+     "Use the Observe pane in Agentforce Studio to see how a released agent performs and what to improve.",
+     "Agentforce Analytics captures every event and interaction within a session and logs them as individual events that you can query to optimize your agent.",
+     "Agentforce Optimization digs into conversations for insights on issues like unresolved interactions and knowledge gaps. Capabilities include intents, quality scores, session analysis and trend identification.",
+     "With observability information, return to Agentforce Builder to refine your agent.",
+     "Some Agentforce Observability tools require Data 360 licenses."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agentforce Builder",
+    "definition": "The step-by-step interface for creating, customizing, previewing and deploying Agentforce agents."
+   },
+   {
+    "term": "Agentforce Studio",
+    "definition": "The area, found in the App Launcher, with the Build and Observe panes and the Agents panel."
+   },
+   {
+    "term": "Build pane",
+    "definition": "Part of Agentforce Studio for accessing agents, Test Suites, prompt templates, data (libraries, retrievers, search indexes) and AI model choices."
+   },
+   {
+    "term": "Observe pane",
+    "definition": "Part of Agentforce Studio with tools for monitoring agent performance through analytics, insights and session data."
+   },
+   {
+    "term": "Agent template",
+    "definition": "A preconfigured agent type that already includes common subagents, actions and variables; best practice for starting a new agent."
+   },
+   {
+    "term": "Explorer palette",
+    "definition": "Builder tools for adding or editing subagents, actions, variables, data sources and more."
+   },
+   {
+    "term": "Canvas",
+    "definition": "The panel with a natural language editor, quick actions and a picker for modifying an agent; it syncs with the code-based Script view."
+   },
+   {
+    "term": "Script view",
+    "definition": "The code-based view of an agent; changes sync with Canvas view."
+   },
+   {
+    "term": "Preview mode",
+    "definition": "Where you test your agent and see which subagents, actions, instructions and reasoning it used."
+   },
+   {
+    "term": "Conversation Preview pane",
+    "definition": "Pane for interacting with your agent using real-world scenarios to see how it performs."
+   },
+   {
+    "term": "Committed version",
+    "definition": "A version of the agent you can activate for users; it can't be modified, but you can create a draft from it."
+   },
+   {
+    "term": "Asset Library",
+    "definition": "Source from which you add existing subagents and actions to an agent, or where you create new ones."
+   },
+   {
+    "term": "Agentforce Analytics",
+    "definition": "Observability tool that logs every event and interaction within a session as individual, queryable events."
+   },
+   {
+    "term": "Agentforce Optimization",
+    "definition": "Observability tool for conversation insights such as unresolved interactions and knowledge gaps, with intents, quality scores, session analysis and trends."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Explain how Agentforce Builder's guided setup helps you create an agent.",
+   "Name what the Build pane and Observe pane do and where to find Agentforce Studio.",
+   "State why preconfigured templates are best practice and what defines an agent's subagents and actions.",
+   "List the customization tools: Explorer palette, Canvas, Script view, Preview, Conversation Preview, Settings, Asset Library.",
+   "Distinguish saving a draft from committing a version, and know committed versions can't be edited.",
+   "Describe Agentforce Analytics versus Agentforce Optimization and note that some tools need Data 360 licenses."
+  ],
+  "quiz": [
+   {
+    "question": "What influences the subagents and actions that are associated with your agent?",
+    "options": [
+     "The variables you set",
+     "The template you choose or the description of the agent you write",
+     "Data sources",
+     "The language settings your agent interacts in"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The template you choose or the description you write for your agent defines the subagents and actions associated with it. Variables, data sources and language settings are customizations you make, not what determines the initial association."
+   },
+   {
+    "question": "Where can you test your agent’s performance?",
+    "options": [
+     "In the Language settings panel",
+     "In a predefined template",
+     "In Preview mode",
+     "In the Agent Router"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Preview mode lets you test your agent and see which subagents, actions, instructions and reasoning it used. Language settings and templates configure the agent; they don't test it."
+   },
+   {
+    "question": "Which is the best practice when starting a new agent?",
+    "options": [
+     "Always describe the agent from scratch",
+     "Use a preconfigured template when one fits the job",
+     "Build everything manually in Script view",
+     "Skip naming until after activation"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Preconfigured templates already include common subagents, actions and variables for that agent type. You describe the purpose only if no template fits."
+   },
+   {
+    "question": "Which Agentforce Studio pane would you use to choose the AI models your agents use?",
+    "options": [
+     "Observe pane",
+     "Build pane",
+     "Preview pane",
+     "Settings menu"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Build pane covers agents, Test Suites, prompt templates, data and AI model choices. The Observe pane is for monitoring performance."
+   },
+   {
+    "question": "Which are true about a committed version of an agent? (Select all that apply.)",
+    "options": [
+     "You can activate it to make it available to users",
+     "You can modify it directly",
+     "You can create a draft and modify the draft",
+     "It is the same as saving a draft"
+    ],
+    "correct": [
+     0,
+     2
+    ],
+    "explanation": "Committed versions can be activated but not edited directly; you create a draft to make changes. Saving only stores the current draft."
+   },
+   {
+    "question": "Where can you edit the agent's welcome and error messages and the languages it responds in?",
+    "options": [
+     "Settings menu",
+     "Explorer palette",
+     "Observe pane",
+     "Asset Library"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The Settings menu holds the name, description, languages, instructions, and welcome and error messages. The Explorer palette handles subagents, actions, variables and data sources."
+   },
+   {
+    "question": "Which tool captures every event and interaction within a session as individual events you can query?",
+    "options": [
+     "Agentforce Optimization",
+     "Agentforce Analytics",
+     "Conversation Preview",
+     "Agentforce Test Suites"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Agentforce Analytics logs session events for querying. Optimization focuses on insights like unresolved interactions and knowledge gaps."
+   },
+   {
+    "question": "What is true of Canvas and Script views?",
+    "options": [
+     "They are independent, so changes don't carry over",
+     "Changes in one appear in the other",
+     "Only Script view can edit subagents",
+     "Canvas is code-based and Script is natural language"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Canvas is the natural language view and Script is the code-based view. Changes in either show up in the other."
+   },
+   {
+    "question": "Which capabilities are part of Agentforce Optimization? (Select all that apply.)",
+    "options": [
+     "Intents",
+     "Quality scores",
+     "Session analysis",
+     "Trend identification"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "Optimization includes intents, quality scores, session analysis and trend identification to reveal issues such as unresolved interactions and knowledge gaps."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

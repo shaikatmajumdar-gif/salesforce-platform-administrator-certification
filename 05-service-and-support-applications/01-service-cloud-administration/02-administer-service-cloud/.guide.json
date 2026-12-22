@@ -1,0 +1,244 @@
+{
+ "guide": {
+  "overview": "This unit explains how to administer Service Cloud quickly and simply. Instead of a multi-month IT project with hundreds of disjointed settings, you follow four recommended stages of implementation (Foundation, Productivity and Efficiency, Channels and Expansion, Intelligence) and use Salesforce Go as a single guided launchpad to find, filter and turn on service features. The stages are recommendations, not rigid rules, so adapt them to your business needs. After this unit you can summarize the stages of a Service implementation and find and turn on key service features with Salesforce Go.",
+  "key_learnings": [
+   {
+    "heading": "Streamline Setup with Simplicity",
+    "points": [
+     "Setting up a service center used to be a multi-month project with heavy IT lifting. In the AI agent era, speed is the standard.",
+     "The goal is to deploy a functional, intelligent service environment as quickly and simply as possible so the team can start solving customer issues right away.",
+     "You don't have to dig through hundreds of disjointed settings menus. Salesforce Go is the unified launchpad for admin success.",
+     "Salesforce Go aggregates the most critical setup tasks, checklists and feature toggles into a single guided experience."
+    ]
+   },
+   {
+    "heading": "Stage 1: Foundation",
+    "points": [
+     "Foundation means getting started with the basics.",
+     "Users and security: create rep and supervisor profiles and set up secure access.",
+     "Data model: customize case fields, page layouts and status values.",
+     "Queues: create buckets for different types of issues, such as Billing or Returns.",
+     "Basic automation: add assignment, auto-response and escalation rules.",
+     "Service Console: customize the Service Console app and deploy it.",
+     "Slack: connect Slack to bring service conversations into team channels.",
+     "Email-to-Case or Web-to-Case: connect a support email address and add a simple web form on your website to collect inquiries."
+    ]
+   },
+   {
+    "heading": "Stage 2: Productivity and Efficiency",
+    "points": [
+     "This stage helps make the team faster and more efficient.",
+     "Knowledge base: upload articles so reps and AI agents can answer questions.",
+     "Productivity tools: enable Macros, Quick Text and History to reduce clicks and repetitive tasks.",
+     "Entitlements and milestones: define SLAs such as '2-hour response for Gold Customers' and flag or escalate near-missed times automatically.",
+     "Omni-Channel: turn on the routing engine to push work to reps automatically.",
+     "Mobile access: add the Salesforce Mobile app so reps can work on cases away from their desks."
+    ]
+   },
+   {
+    "heading": "Stage 3: Channels and Expansion",
+    "points": [
+     "This stage meets customers and teams where they are.",
+     "Self-service sites: launch an Experience Cloud site or help portal.",
+     "Digital channels: turn on Chat, Messaging (SMS, WhatsApp, Facebook Messenger) and Voice.",
+     "Agentforce Contact Center: a unified workspace combining Voice, digital channels and AI to handle conversations in real time.",
+     "Flows: build guided workflows to standardize complex processes like returns.",
+     "Field Service: for technicians or field reps who resolve issues on-site (mobile workforce management).",
+     "IT Service: manage internal IT requests such as password resets, hardware provisioning and software access, using incident, problem and change management."
+    ]
+   },
+   {
+    "heading": "Stage 4: Intelligence",
+    "points": [
+     "This stage activates AI help and measures success.",
+     "AI solutions for service: enable AI to summarize work, draft replies and more.",
+     "Agentforce Service Agent: deploy autonomous AI agents to handle routine customer cases entirely.",
+     "Agentforce Employee Agent: automate routine assistance for employees, giving access to company knowledge and streamlining workflows across departments.",
+     "Command Center for Service: track how well reps and AI agents are doing.",
+     "Track service metrics: create reports and visualizations to track service activity and customer signals in real time, with some help from AI.",
+     "The My Service Journey App can help you explore more service features and solutions."
+    ]
+   },
+   {
+    "heading": "Salesforce Go",
+    "points": [
+     "Salesforce Go is described as an admin's best friend, designed to help you manage implementation tasks easily.",
+     "Use filtering to find the exact features you want to set up.",
+     "It shows more features and products available based on your Salesforce edition.",
+     "You can quickly purchase add-on licenses for new products from it.",
+     "By using it you automate the heavy lifting of initial setup and can focus on optimizing workflows and deploying AI agents.",
+     "The stages are recommendations: adapt the order to the features that fit your business best."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Salesforce Go",
+    "definition": "A unified launchpad for admins that aggregates setup tasks, checklists and feature toggles in one guided experience, with filtering, edition-based feature discovery and add-on license purchase."
+   },
+   {
+    "term": "Foundation",
+    "definition": "Stage 1 of implementation: users and security, data model, queues, basic automation, Service Console, Slack, Email-to-Case or Web-to-Case."
+   },
+   {
+    "term": "Productivity and Efficiency",
+    "definition": "Stage 2: Knowledge base, productivity tools, entitlements and milestones, Omni-Channel, mobile access."
+   },
+   {
+    "term": "Channels and Expansion",
+    "definition": "Stage 3: self-service sites, digital channels, Agentforce Contact Center, Flows, Field Service, IT Service."
+   },
+   {
+    "term": "Intelligence",
+    "definition": "Stage 4: AI solutions, Agentforce Service Agent, Agentforce Employee Agent, Command Center for Service, service metrics."
+   },
+   {
+    "term": "Entitlements and milestones",
+    "definition": "Tools to define SLAs (for example, a 2-hour response for Gold Customers) and flag or escalate near-missed times."
+   },
+   {
+    "term": "Omni-Channel",
+    "definition": "The routing engine that pushes work to the right reps automatically."
+   },
+   {
+    "term": "Agentforce Service Agent",
+    "definition": "An autonomous AI agent that handles routine customer cases entirely."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Name the four stages in order: Foundation, Productivity and Efficiency, Channels and Expansion, Intelligence.",
+   "List the Foundation items: users and security, data model, queues, basic automation, Service Console, Slack, Email-to-Case or Web-to-Case.",
+   "List the Productivity items: Knowledge, productivity tools, entitlements and milestones, Omni-Channel, mobile.",
+   "List the Channels items: self-service sites, digital channels, Agentforce Contact Center, Flows, Field Service, IT Service.",
+   "List the Intelligence items: AI solutions, Service Agent, Employee Agent, Command Center, metrics.",
+   "Explain that the stages are recommendations, not rigid rules.",
+   "Describe what Salesforce Go does: filtering, edition-based discovery, add-on license purchase, guided setup."
+  ],
+  "quiz": [
+   {
+    "question": "Implementing a Knowledge base and macros to reduce repetitive tasks is part of which stage of service setup?",
+    "options": [
+     "Productivity and Efficiency",
+     "Foundation",
+     "Channels and Expansion",
+     "Intelligence"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Knowledge base and productivity tools such as Macros, Quick Text and History belong to Stage 2, Productivity and Efficiency."
+   },
+   {
+    "question": "Which statement accurately describes a key function of Salesforce Go?",
+    "options": [
+     "It is solely used for configuring case assignment and auto-response rules.",
+     "It is designed to help you manage implementation tasks easily, including discovering features.",
+     "It prevents the purchase of add-on licenses to keep the configuration simple.",
+     "It requires the admin to memorize hundreds of settings menus."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Salesforce Go helps manage implementation tasks and discover features. It isn't limited to case rules, it lets you quickly buy add-on licenses, and it removes the need to memorize settings."
+   },
+   {
+    "question": "Which stage includes creating queues and assignment, auto-response and escalation rules?",
+    "options": [
+     "Foundation",
+     "Intelligence",
+     "Channels and Expansion",
+     "Productivity and Efficiency"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Queues and basic automation are core setup items in Stage 1, Foundation."
+   },
+   {
+    "question": "Which feature belongs to the Channels and Expansion stage?",
+    "options": [
+     "Macros",
+     "Messaging (SMS, WhatsApp, Facebook Messenger)",
+     "Case page layouts",
+     "Command Center for Service"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Digital channels such as Chat, Messaging and Voice are in Stage 3. Macros are Stage 2, page layouts Stage 1, and Command Center Stage 4."
+   },
+   {
+    "question": "Which are part of the Intelligence stage? (Select all that apply.)",
+    "options": [
+     "Agentforce Service Agent",
+     "Omni-Channel",
+     "Command Center for Service",
+     "Agentforce Employee Agent"
+    ],
+    "correct": [
+     0,
+     2,
+     3
+    ],
+    "explanation": "Agentforce Service Agent, Employee Agent and Command Center for Service are Stage 4. Omni-Channel is Stage 2."
+   },
+   {
+    "question": "How should an admin treat the four stages of implementation?",
+    "options": [
+     "As rigid rules that must be followed strictly in order",
+     "As recommendations to adapt to the organization's business needs",
+     "As optional tasks that Salesforce Go completes automatically",
+     "As applicable only to IT service teams"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit says the stages are recommendations rather than rigid rules, and each organization should prioritize what fits its needs."
+   },
+   {
+    "question": "Which feature defines SLAs like a '2-hour response for Gold Customers'?",
+    "options": [
+     "Queues",
+     "Entitlements and milestones",
+     "Quick Text",
+     "Web-to-Case"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Entitlements and milestones define promised response times and flag or escalate near-missed times (Stage 2)."
+   },
+   {
+    "question": "What does Salesforce Go let you do? (Select all that apply.)",
+    "options": [
+     "Filter to find the exact features you want to set up",
+     "Discover features available based on your edition",
+     "Quickly purchase add-on licenses for new products",
+     "Replace the need for any admin decisions"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Go offers filtering, edition-based discovery and add-on license purchase. It doesn't remove the admin's strategic role."
+   },
+   {
+    "question": "Where would you set up Field Service and IT Service?",
+    "options": [
+     "Foundation",
+     "Productivity and Efficiency",
+     "Channels and Expansion",
+     "Intelligence"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Both Field Service (mobile workforce) and IT Service (incident, problem and change management) are listed in Stage 3."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

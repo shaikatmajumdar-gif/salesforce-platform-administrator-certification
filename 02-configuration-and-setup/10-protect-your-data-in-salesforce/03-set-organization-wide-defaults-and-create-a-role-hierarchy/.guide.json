@@ -1,0 +1,236 @@
+{
+ "guide": {
+  "overview": "This unit is a hands-on project in which you build the data-access foundation for a recruiting scenario. You create three custom objects (Applicant, Interviewer and Position), add a `Status` picklist to Position, and set the organization-wide defaults (OWD) for those objects to Private. You then extend the role hierarchy with new roles under the VP of Services, Director of Direct Sales and SVP of Human Resources, and assign users to those roles. The scenario matters because Private defaults restrict record access, and the role hierarchy gives managers, directors and VPs access to the records owned by the people below them. The unit ends with a challenge worth 100 points that checks your work in your own hands-on org.",
+  "key_learnings": [
+   {
+    "heading": "Scenario and purpose",
+    "points": [
+     "Profiles and permissions set which objects users can access. Record-level access (which individual records they can view and edit) is set separately with sharing settings.",
+     "The project sets a baseline of access with organization-wide defaults. This baseline can leave directors and VPs without the access they need, and the role hierarchy addresses that.",
+     "The finished objects (Applicants, Interviewers, Positions) are ready for sharing. The next project step sets up sharing rules so the recruitment team can share applicant information."
+    ]
+   },
+   {
+    "heading": "Create custom objects",
+    "points": [
+     "Go to Setup, then Object Manager, then Create, then Custom Object.",
+     "You create three objects: Applicant, Interviewer and Position. The first two are marked 'Starts with vowel sound' and Position is not, because the article is 'an' for Applicant and Interviewer and 'a' for Position.",
+     "For each object, set the Record Name Data Type to Text and select Allow Reports and Allow Search.",
+     "Use Save & New between objects and Save on the last one."
+    ]
+   },
+   {
+    "heading": "Add the Status picklist to Position",
+    "points": [
+     "In the Position object, open Fields & Relationships, click New and choose Picklist.",
+     "Set the Field Label to `Status`. Choose 'Enter values, with each value separated by a new line' and enter `New`, `Open` and `Closed`.",
+     "Select 'Restrict picklist to the values defined in the value set', then click Next, Next and Save."
+    ]
+   },
+   {
+    "heading": "Set organization-wide defaults",
+    "points": [
+     "In Setup, open Quick Find, search for Sharing Settings and select it. Click Edit in the Organization-Wide Defaults area.",
+     "Set the Default Internal Access for Applicant, Interviewer and Position to Private.",
+     "Click Save. A notice says that sharing operations have been initiated and that certain operations may not be available. This is expected while the recalculation runs.",
+     "With Private, users can see only the records they own, plus records shared with them through the role hierarchy, sharing rules and so on."
+    ]
+   },
+   {
+    "heading": "Build the role hierarchy",
+    "points": [
+     "In Setup, search for Roles, select Set Up Roles and click Expand All.",
+     "Below CEO, add `VP of Services`. Under it, add `Accounts Receivable` and `Customer Support Director`.",
+     "Add `Customer Support Rep` reporting to Customer Support Director.",
+     "Add `Sales Engineer` reporting to Director, Direct Sales.",
+     "Add `Recruiter` reporting to SVP, Human Resources.",
+     "For each role, the label and the 'Role Name as displayed on reports' are the same. Use Save & New for each role except the last, and Save on the last one.",
+     "Because roles above in the hierarchy inherit access to records owned by roles below (when Grant Access Using Hierarchies is on), the hierarchy gives directors and VPs access to their reports' records even under Private defaults."
+    ]
+   },
+   {
+    "heading": "Assign users to roles",
+    "points": [
+     "In Roles, click Expand All, then click Assign next to a role. In the Available Users picklist, select All Users, pick the user, click the Add arrow and Save.",
+     "Noah Larkin is assigned to VP of Services, Maya Lorrette to Accounts Receivable, Amy Daniels to Sales Engineer, Ted Kim to Recruiter, and you to Customer Support Rep."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Organization-Wide Defaults (OWD)",
+    "definition": "The baseline level of access users have to records they do not own, set per object in Sharing Settings."
+   },
+   {
+    "term": "Private",
+    "definition": "An OWD setting where only the record owner and users above them in the role hierarchy can view and edit the record, unless access is opened up some other way."
+   },
+   {
+    "term": "Role hierarchy",
+    "definition": "A structure of roles that gives users higher in the hierarchy access to records owned by users below them."
+   },
+   {
+    "term": "Custom object",
+    "definition": "An object created to store data specific to your organization, such as Applicant, Interviewer or Position."
+   },
+   {
+    "term": "Restrict picklist to the values defined in the value set",
+    "definition": "A picklist option that stops users and API calls from saving values that are not in the defined list."
+   },
+   {
+    "term": "Sharing Settings",
+    "definition": "The Setup page where you configure OWDs and sharing rules."
+   },
+   {
+    "term": "Role Name as displayed on reports",
+    "definition": "The role name that appears in reports for a role. In this project it matches the role label."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Create the Applicant, Interviewer and Position custom objects with Text record names, Allow Reports and Allow Search.",
+   "Know when to select 'Starts with vowel sound'.",
+   "Add a restricted `Status` picklist to Position with New, Open and Closed.",
+   "Set OWD default internal access to Private for all three objects in Sharing Settings.",
+   "Build the roles VP of Services, Accounts Receivable, Customer Support Director, Customer Support Rep, Sales Engineer and Recruiter under the correct parents.",
+   "Assign Noah Larkin, Maya Lorrette, Amy Daniels, Ted Kim and yourself to the correct roles.",
+   "Explain why the role hierarchy matters when OWDs are Private."
+  ],
+  "quiz": [
+   {
+    "question": "Which default internal access setting do you apply to Applicant, Interviewer and Position?",
+    "options": [
+     "Public Read Only",
+     "Public Read/Write",
+     "Private",
+     "Controlled by Parent"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The project sets all three custom objects to Private so that users see only their own records, plus any records shared with them through the hierarchy or sharing rules. The other options open up access more than the project requires."
+   },
+   {
+    "question": "Where do you configure organization-wide defaults?",
+    "options": [
+     "Setup > Sharing Settings",
+     "Setup > Profiles",
+     "Setup > Object Manager > Page Layouts",
+     "Setup > Flows"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "OWDs are edited in Setup > Sharing Settings. Profiles control object and field permissions, not the record-level baseline."
+   },
+   {
+    "question": "Which values do you enter for the `Status` picklist on Position?",
+    "options": [
+     "Draft, Active, Retired",
+     "New, Open, Closed",
+     "Applied, Hired, Rejected",
+     "Open, In Progress, Done"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The project specifies New, Open and Closed, entered one per line, with the picklist restricted to those values."
+   },
+   {
+    "question": "Which role does the Recruiter role report to?",
+    "options": [
+     "VP of Services",
+     "Director, Direct Sales",
+     "SVP, Human Resources",
+     "Customer Support Director"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Recruiter reports to SVP, Human Resources. Sales Engineer reports to Director, Direct Sales, and the Customer Support roles sit under VP of Services."
+   },
+   {
+    "question": "Which role does Sales Engineer report to?",
+    "options": [
+     "Customer Support Director",
+     "Director, Direct Sales",
+     "VP of Services",
+     "CEO"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Sales Engineer is created under Director, Direct Sales."
+   },
+   {
+    "question": "Why do the Applicant and Interviewer objects select 'Starts with vowel sound' while Position does not?",
+    "options": [
+     "Because they are standard objects",
+     "Because the label starts with a vowel sound, so the article is 'an' rather than 'a'",
+     "Because it makes them searchable",
+     "Because it makes them private"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The checkbox only controls whether the grammatical article used in the UI is 'an' or 'a'. Applicant and Interviewer start with vowel sounds, and Position does not. It does not affect searching or privacy."
+   },
+   {
+    "question": "Which options are true about the role hierarchy built in this project? Select all that apply.",
+    "options": [
+     "Customer Support Rep reports to Customer Support Director",
+     "Accounts Receivable and Customer Support Director both report to VP of Services",
+     "VP of Services is created below CEO",
+     "Recruiter reports to VP of Services"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "VP of Services is added below CEO. Accounts Receivable and Customer Support Director sit under it, and Customer Support Rep sits under the director. Recruiter reports to SVP, Human Resources, not the VP of Services."
+   },
+   {
+    "question": "What do you select on the Allow settings for each custom object?",
+    "options": [
+     "Allow Reports and Allow Search",
+     "Allow Activities only",
+     "Allow Chatter only",
+     "Deploy only"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The project has you select Allow Reports and Allow Search for each custom object."
+   },
+   {
+    "question": "After saving the OWD changes, you see a message that sharing operations have been initiated. What does it mean?",
+    "options": [
+     "The save failed and you must retry",
+     "Sharing access is being recalculated, and this is expected",
+     "The objects were deleted",
+     "You lack permission"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Changing OWDs triggers a sharing recalculation, and Salesforce shows the notification while it processes. It is not an error."
+   },
+   {
+    "question": "Which user is assigned to the Accounts Receivable role?",
+    "options": [
+     "Noah Larkin",
+     "Maya Lorrette",
+     "Amy Daniels",
+     "Ted Kim"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Maya Lorrette goes in Accounts Receivable. Noah Larkin is VP of Services, Amy Daniels is Sales Engineer and Ted Kim is Recruiter."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

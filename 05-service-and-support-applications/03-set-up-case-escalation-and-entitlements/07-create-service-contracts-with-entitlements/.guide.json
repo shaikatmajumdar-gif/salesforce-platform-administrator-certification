@@ -1,0 +1,217 @@
+{
+ "guide": {
+  "overview": "This unit is a hands-on project. You create a service contract for Edge Communications, add an entitlement to it, log a Product Support case that uses the entitlement, and add the Milestones component to the Case record page. The Milestones component shows the milestone countdown. The project finishes the end-to-end support process for Ursa Major Solar: custom fields, page layouts, record types, assignment rules, escalation rules, entitlements and milestones. It assumes the entitlement process and milestones are already set up. The source text has a few inconsistencies, which are noted below.",
+  "key_learnings": [
+   {
+    "heading": "Create a Service Contract",
+    "points": [
+     "Open the App Launcher, select Service, open the Service Contracts tab, click New, and enter the details.",
+     "Contract Name is `123-456789`.",
+     "Account Name is Edge Communications, chosen from the lookup after typing Edge.",
+     "Start Date is today. End Date is one year from today. Term (months) is `12`.",
+     "Click Save."
+    ]
+   },
+   {
+    "heading": "Add an Entitlement to the Service Contract",
+    "points": [
+     "On the service contract, open the Related tab and click New in the Entitlements related list.",
+     "The step intro calls it a Platinum Phone Support entitlement that uses the Standard Support entitlement process. The field values given are Entitlement Name `Basic Phone Support`, Account Name Edge Communications, Start Date today, End Date one year from today, and SLA Policy `Platinum Support`.",
+     "The SLA Policy field is what links the entitlement to the entitlement process.",
+     "Click Save."
+    ]
+   },
+   {
+    "heading": "Log a Case to Test the Process",
+    "points": [
+     "From the service contract, click the Account Name link (Edge Communications) to open the Account record.",
+     "Click Edit, set the Support Level field to Platinum, and Save.",
+     "On the account's Related tab, click New in the Cases related list. Choose the Product Support record type and click Next.",
+     "Case values are Type Problem, Case Reason Performance, Case Origin Phone, Product Batteries, and Entitlement Name `Basic Phone Support`. The Subject is `Batteries not working`, which a later step confirms. The Description value is not given.",
+     "Save the case. Open it by clicking its case number, which is first in the list, and scroll down to the details.",
+     "The case shows the Entitlement Name and SLA Policy Start Time fields. These show that the entitlement is applied and the SLA clock has started."
+    ]
+   },
+   {
+    "heading": "Take a Look at the Milestone Tracker",
+    "points": [
+     "The milestone tracker shows how much time remains before milestones in an entitlement process are hit.",
+     "Open the new case, click the gear icon, and choose Edit Page. This opens Lightning App Builder.",
+     "From the Lightning Components menu, drag the Milestones component to the top-right of the canvas. It goes above the case details and below the highlight panel.",
+     "Click Save, then Activate, then Assign as Org Default. Leave Desktop selected, click Next, click Save, and click Save again. Then return to the record.",
+     "Refresh the case page if the component doesn't appear. Click Show More in the Milestones component.",
+     "The countdown has started for both the First Response and Resolution Time milestones."
+    ]
+   },
+   {
+    "heading": "Resources and Challenge",
+    "points": [
+     "The project takes about 15 minutes and has a Challenge worth 100 points.",
+     "The listed resources are the Salesforce Help articles Entitlements, Service Contracts, Set Up Service Contracts and Work with Service Contracts."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Service Contract",
+    "definition": "A record of a customer support agreement. It holds a contract name, account, start and end dates, and term, and it can have entitlements."
+   },
+   {
+    "term": "Entitlement",
+    "definition": "A record that defines the support a customer is eligible for. It is tied to an account and a date range, and an SLA Policy links it to an entitlement process."
+   },
+   {
+    "term": "Entitlement Process",
+    "definition": "A timeline of milestones that a case must meet to satisfy the support terms. This project uses the Standard Support process."
+   },
+   {
+    "term": "Milestone",
+    "definition": "A required step in a support process with a time limit, such as First Response or Resolution Time."
+   },
+   {
+    "term": "Milestone Tracker (Milestones component)",
+    "definition": "A Lightning component on the Case record page that shows the time remaining for each milestone."
+   },
+   {
+    "term": "SLA Policy Start Time",
+    "definition": "A field on the case showing when the entitlement process started on that case."
+   },
+   {
+    "term": "Lightning App Builder",
+    "definition": "The tool, opened with Edit Page from the gear icon, used to add components such as Milestones to record pages."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Create service contract `123-456789` for Edge Communications with a 12-month term.",
+   "Add the entitlement from the Entitlements related list with SLA Policy `Platinum Support`.",
+   "Set the account's Support Level to Platinum.",
+   "Log a Product Support case with Entitlement Name `Basic Phone Support`.",
+   "Check Entitlement Name and SLA Policy Start Time on the case.",
+   "Add the Milestones component to the Case record page, then Save, Activate and Assign as Org Default for Desktop.",
+   "Confirm the First Response and Resolution Time countdowns are running."
+  ],
+  "quiz": [
+   {
+    "question": "Which two milestones show a running countdown on the test case in the Milestones component?",
+    "options": [
+     "First Response",
+     "Resolution Time",
+     "Escalation Time",
+     "Closure Time"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "After you click Show More in the Milestones component, the countdown has begun for the First Response and Resolution Time milestones. The other two are not milestones in this project."
+   },
+   {
+    "question": "What term and dates does the service contract use?",
+    "options": [
+     "Term of 12 months, start today, end one year from today",
+     "Term of 6 months, start today, end in six months",
+     "Term of 24 months, start today, end in two years",
+     "No term, only a start date"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The contract lasts a year, so Term (months) is 12 and the End Date is one year from today."
+   },
+   {
+    "question": "Where do you add the entitlement to the service contract?",
+    "options": [
+     "The Entitlements related list on the Related tab of the service contract",
+     "The Setup menu under Entitlement Settings",
+     "The Milestones component",
+     "The Cases tab"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "On the service contract's Related tab you click New in the Entitlements related list."
+   },
+   {
+    "question": "Which field on the entitlement links it to the entitlement process?",
+    "options": [
+     "SLA Policy",
+     "Support Level",
+     "Case Origin",
+     "Term (months)"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The SLA Policy field is set (to Platinum Support in this project) and ties the entitlement to its process. Support Level is an account field, and Case Origin is a case field."
+   },
+   {
+    "question": "Which Support Level value do you set on the Edge Communications account before logging the case?",
+    "options": [
+     "Platinum",
+     "Basic",
+     "Gold",
+     "Standard"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "You edit the account and add Platinum to the Support Level field."
+   },
+   {
+    "question": "Which case record type do you select when logging the test case?",
+    "options": [
+     "Product Support",
+     "Billing Support",
+     "Feature Request",
+     "Internal"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "You select Product Support and click Next before entering case details."
+   },
+   {
+    "question": "Which fields on the case show that the entitlement was applied?",
+    "options": [
+     "Entitlement Name and SLA Policy Start Time",
+     "Contract Name and Term",
+     "Support Level and Product",
+     "Case Reason and Type"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The case details show Entitlement Name and SLA Policy Start Time. The others are not the fields the project points you to."
+   },
+   {
+    "question": "Which steps are needed to make the Milestones component appear for agents?",
+    "options": [
+     "Edit Page from the gear icon, drag Milestones onto the page, Save and Activate as Org Default",
+     "Add Milestones as a field on the page layout",
+     "Create a new Apex trigger",
+     "Enable it in the Service Contracts tab"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "You edit the Lightning record page in App Builder, add the Milestones component, then Save and Activate it. You assign it as Org Default for Desktop."
+   },
+   {
+    "question": "How do you reach the Account record from the service contract so you can set Support Level?",
+    "options": [
+     "Click the Account Name link on the Service Contract page",
+     "Use the Entitlements related list",
+     "Open Setup and search for accounts",
+     "Click the gear icon"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Clicking the Account Name field on the Service Contract page opens the account, where you click Edit."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

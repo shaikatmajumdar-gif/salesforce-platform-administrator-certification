@@ -1,0 +1,239 @@
+{
+ "guide": {
+  "overview": "This unit covers what to check before you convert a custom field from one data type to another in Salesforce. It explains which conversions can cause data loss, which fields can't be converted at all, what happens with large conversions and deployments, and the extra restrictions on relationship fields (master-detail and lookup) and on text-to-picklist conversions.",
+  "key_learnings": [
+   {
+    "heading": "Conversions that can cause data loss",
+    "points": [
+     "Changing to or from Date or Date/Time can lose data.",
+     "Changing to Number, Percent or Currency from any other type can lose data.",
+     "Changing from Checkbox to any other type can lose data.",
+     "Changing from Picklist (Multi-Select) to any other type can lose data.",
+     "Changing a picklist to a multi-select picklist keeps the currently defined picklist values. If records hold values that aren't in the picklist definition, those values are deleted from the records when the data type changes.",
+     "Changing from Auto Number to any other type can lose data.",
+     "Changing to Auto Number from any type except Text can lose data.",
+     "Changing from Text to Picklist can lose data.",
+     "Changing from Text Area (Long) to any type except Email, Phone, Text, Text Area or URL can lose data.",
+     "If data is lost, any list view based on the custom field is deleted, and assignment and escalation rules can be affected."
+    ]
+   },
+   {
+    "heading": "Considerations for changing a custom field's data type",
+    "points": [
+     "You can't change the data type of a custom field that is mapped for lead conversion.",
+     "If you change the type of an external ID field to anything other than text, number or email, the field no longer acts as an external ID.",
+     "Not every data type can be converted. An existing custom field can't be converted into an encrypted field, and an encrypted field can't be converted into another type.",
+     "A field encrypted with Shield Platform Encryption can't have its type changed.",
+     "In Salesforce Knowledge article types, the file field type can't be converted into other data types.",
+     "You can't change the type of a custom field that is referenced by other items in Setup, such as Visualforce pages, Apex code, processes or flows.",
+     "Before changing a type, make sure the field isn't the target of a workflow field update. Also make sure it isn't referenced in a field update formula that the new type would invalidate.",
+     "Changing a type can require changing many records at once. If the request is queued, you get an email notification when the process completes.",
+     "The source lists these conversions among the considerations: Picklist to Text, Picklist (Multi-Select) or Checkbox; Text to Picklist; Date/Time to Time; and Time to Text."
+    ]
+   },
+   {
+    "heading": "Deployment and package upgrade limits",
+    "points": [
+     "A type change made through the metadata `deploy()` method or a package upgrade can fail with an error related to custom field data types.",
+     "This happens when the deployment changes the type of one or more custom fields and the objects that contain them hold a large amount of data.",
+     "The limit is 85 million custom field type conversions.",
+     "Example: an object with 30 million records and three text fields changed to picklists is 90 million conversions, which is over the limit."
+    ]
+   },
+   {
+    "heading": "Relationship field restrictions",
+    "points": [
+     "You can convert relationship fields to nonrelationship fields and vice versa, but only on external objects.",
+     "With a large number of records, Salesforce shows a waiting page after you request a master-detail to lookup conversion, or the reverse.",
+     "Converting between master-detail and lookup can fail if the number of affected records is very large.",
+     "After you create a roll-up summary field on an object, you can't convert that object's master-detail relationship into a lookup.",
+     "If any records have a null value in the lookup field, you can't convert the lookup into a master-detail.",
+     "Converting master-detail to lookup on the detail custom object automatically sets the org-wide default to Public Read/Write.",
+     "Converting lookup to master-detail sets the org-wide default to Controlled by Parent."
+    ]
+   },
+   {
+    "heading": "Text to picklist restrictions",
+    "points": [
+     "By default, an upper limit of 4,000 applies to inactive unrestricted picklist values for each field. If you exceed it when converting text to picklist, you get an error message.",
+     "You can't convert a defined unique text field to a picklist or a multi-select picklist.",
+     "If you deploy an object definition in `package.xml` and convert a text field to a picklist, the label of each picklist value is the value's `fullName`."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Data loss on conversion",
+    "definition": "Existing values that can't be represented in the new field type are removed. Dependent list views are deleted, and assignment and escalation rules can be affected."
+   },
+   {
+    "term": "External ID",
+    "definition": "A custom field used as an identifier from another system. After a type change it keeps working only if the new type is text, number or email."
+   },
+   {
+    "term": "Shield Platform Encryption",
+    "definition": "A feature that encrypts field data. A field encrypted with it can't have its type changed."
+   },
+   {
+    "term": "Roll-up summary field",
+    "definition": "A field on the master object. Once one exists, the master-detail relationship can't be converted to a lookup."
+   },
+   {
+    "term": "Org-wide default",
+    "definition": "The baseline sharing access for an object. It becomes Public Read/Write when a detail object's master-detail is converted to a lookup, and Controlled by Parent in the reverse conversion."
+   },
+   {
+    "term": "85 million conversion limit",
+    "definition": "The maximum number of custom field type conversions a metadata `deploy()` or package upgrade can handle. It is calculated as records multiplied by the number of fields changed."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "List the conversions that can cause data loss.",
+   "Remember that dependent list views are deleted when data is lost.",
+   "Know which fields can't be converted: lead-conversion mapped, encrypted, referenced in Apex, Visualforce, flows or processes, and Knowledge file fields.",
+   "Remember the external ID rule: it holds only for text, number or email.",
+   "Remember the 85 million conversion limit, and how to calculate records multiplied by fields.",
+   "Know the master-detail and lookup rules: roll-up summary, null lookups, and the org-wide default changes.",
+   "Remember the text-to-picklist limit of 4,000 and the unique text restriction."
+  ],
+  "quiz": [
+   {
+    "question": "Which of these conversions can cause data loss? Select all that apply.",
+    "options": [
+     "Checkbox to Text",
+     "Text to Picklist",
+     "Picklist (Multi-Select) to Text",
+     "Text to Auto Number"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Changing from Checkbox to any other type, from Text to Picklist, and from Picklist (Multi-Select) to any other type can all cause data loss. Text to Auto Number is the exception, because converting to Auto Number is only listed as lossy from types other than Text."
+   },
+   {
+    "question": "What happens to list views based on a field if the type conversion loses data?",
+    "options": [
+     "They are kept unchanged",
+     "They are deleted",
+     "They are converted to the new type",
+     "They are archived"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "If data is lost, any list view based on the custom field is deleted. Assignment and escalation rules can also be affected."
+   },
+   {
+    "question": "Can you change the data type of a custom field that is mapped for lead conversion?",
+    "options": [
+     "Yes, always",
+     "Yes, but only for text fields",
+     "No",
+     "Only with Shield Platform Encryption"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "A custom field that is mapped for lead conversion can't have its data type changed."
+   },
+   {
+    "question": "An external ID field is changed to a type other than text, number or email. What is the result?",
+    "options": [
+     "The conversion is blocked",
+     "The field no longer acts as an external ID",
+     "The field becomes encrypted",
+     "The field keeps working as an external ID"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The conversion is allowed, but the field stops acting as an external ID unless the new type is text, number or email."
+   },
+   {
+    "question": "Which fields can't be converted to another type? Select all that apply.",
+    "options": [
+     "A field referenced by an Apex class",
+     "A field encrypted with Shield Platform Encryption",
+     "A field referenced by a flow",
+     "A plain text field with no references"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Fields referenced by Visualforce, Apex, processes or flows can't have their type changed. Fields encrypted with Shield Platform Encryption can't either. An unreferenced plain text field can be converted."
+   },
+   {
+    "question": "A deployment changes three text fields to picklists on an object with 30 million records. What is the likely outcome?",
+    "options": [
+     "It succeeds, because the limit is per field",
+     "It can fail, because 90 million conversions exceeds the 85 million limit",
+     "It succeeds but deletes the records",
+     "It always succeeds when sent as a package upgrade"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "30 million records multiplied by 3 fields is 90 million conversions. That is over the limit of 85 million for `deploy()` or package upgrades."
+   },
+   {
+    "question": "Which statement about master-detail and lookup conversions is true?",
+    "options": [
+     "A lookup with null values on some records can be converted to master-detail",
+     "A master-detail can be converted to a lookup after a roll-up summary field is created",
+     "A lookup converted to master-detail changes the org-wide default to Controlled by Parent",
+     "Converting a detail object's master-detail to lookup sets the default to Private"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Converting lookup to master-detail sets the org-wide default to Controlled by Parent. Null lookup values block conversion to master-detail, and an existing roll-up summary blocks conversion to lookup. Converting master-detail to lookup sets the default to Public Read/Write, not Private."
+   },
+   {
+    "question": "What is the default upper limit on inactive unrestricted picklist values per field when converting text to a picklist?",
+    "options": [
+     "1,000",
+     "4,000",
+     "10,000",
+     "85 million"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The default upper bound is 4,000. If you exceed it during text-to-picklist conversion, you get an error."
+   },
+   {
+    "question": "Can you convert a defined unique text field to a picklist?",
+    "options": [
+     "Yes",
+     "No, not to a picklist or a multi-select picklist",
+     "Only to a multi-select picklist",
+     "Only in a sandbox"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A defined unique text field can't be converted to a picklist or a multi-select picklist."
+   },
+   {
+    "question": "When you change a picklist to a multi-select picklist and a record holds a value that isn't in the picklist definition, what happens to that value?",
+    "options": [
+     "It is added to the definition",
+     "It is deleted from the record",
+     "It is moved to a new text field",
+     "It is kept as an inactive value"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Currently defined picklist values are retained. Values on records that aren't in the picklist definition are deleted when the data type changes."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

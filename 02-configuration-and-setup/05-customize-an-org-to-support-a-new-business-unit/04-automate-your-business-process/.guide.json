@@ -1,0 +1,270 @@
+{
+ "guide": {
+  "overview": "This unit is a hands-on project in which you automate case handling for a Customer Support team. Manager Kenya Collins wants billing cases routed to the right queue and wants the team notified when a performance issue is logged. First, you create a Billing Support Agents queue and add a rule entry to the Standard case assignment rule so that new Billing cases go to that queue. You test it with a billing case. Then you create an active escalation rule named Support. It has a rule entry for cases whose Case Reason equals Performance, and an escalation action that reassigns the case and notifies a user with an email template. You test it with a Product Support case and check the Case Escalations queue. The challenge is worth 500 points. The scraped text leaves some field values blank (for example the queue Label, the Sort Order and the case Subject and Description). Take those values from the instructions in your launched org.",
+  "key_learnings": [
+   {
+    "heading": "Assignment rules: concepts",
+    "points": [
+     "Assignment rules define conditions that determine how leads or cases are processed.",
+     "In this project the goal is to route billing cases to the correct queue, as requested by Customer Support manager Kenya Collins.",
+     "The case assignment rule is built from a rule and its rule entries. Each rule entry has a sort order, criteria and an assignee."
+    ]
+   },
+   {
+    "heading": "Create the Billing Support Agents queue",
+    "points": [
+     "In Setup, use Quick Find to open Queues, then click New.",
+     "Complete the Label (the Queue Name field auto-populates). Deselect Send Email to Members.",
+     "Under Available Objects, select Case and click Add so it moves to Selected Objects. The queue can then own Case records.",
+     "In Queue Members, search Users. Select User: Aaron Hartzler and User: Fumiko Suzuki, click Add, then click Save."
+    ]
+   },
+   {
+    "heading": "Add a rule entry to the Standard case assignment rule",
+    "points": [
+     "In Setup, open Case Assignment Rules, click the Standard case assignment link, then click Edit.",
+     "Select the Active checkbox so this is the active case assignment rule, then click Save. Only one case assignment rule can be active at a time.",
+     "Under Rule Entries, click New and set the Sort Order (Step 1).",
+     "Step 2 criteria are two rows. The first is Case: Status equals New. The second is Case: Case Record Type equals Billing. Use Lookup (New Window), select the value and click Insert Selected.",
+     "In Step 3, choose Queue as the assignee type. Use Assignee Lookup (New Window) to select Billing Support Agents, then click Save."
+    ]
+   },
+   {
+    "heading": "Test the assignment rule",
+    "points": [
+     "From the App Launcher, open Service and go to the Cases tab. Click New, select the Billing record type and click Next.",
+     "Use Contact Name Sean Forbes and Account Name Edge Communications. Choose any Product, set Type to Electronic and Case Origin to Phone, and fill in the Subject and Description. Click Save.",
+     "The case matches the rule entry (Status New and record type Billing), so it should be assigned to the Billing Support Agents queue."
+    ]
+   },
+   {
+    "heading": "Escalation rules: concepts",
+    "points": [
+     "Escalation rules automatically escalate a case when it meets the criteria you choose.",
+     "The business need is that the Customer Support team is notified whenever a case about a performance issue is logged."
+    ]
+   },
+   {
+    "heading": "Create the Support escalation rule",
+    "points": [
+     "In Setup, use Quick Find to open Escalation Rules, then click New.",
+     "Enter the Rule Name Support, select the Active checkbox and click Save.",
+     "Choose the new Support rule from the Case Escalation Rules list and click New under Rule Entries.",
+     "Set the Sort Order. For the criteria, use the field Case: Case Reason, operator equals, value Performance (picked with Lookup (New Window) and Insert Selected). Click Save."
+    ]
+   },
+   {
+    "heading": "Configure the escalation action",
+    "points": [
+     "Under Escalation Actions, click New and set Age Over to 1.",
+     "In Auto-reassign cases, use Assignee Lookup (New Window) to select your own name.",
+     "In Notify This User, use User Lookup (New Window) to select your own name.",
+     "For the Notification Template, use Email Template Lookup (New Window). Go to the Unfiled Public Classic Email Templates folder and choose Support: Escalated Case Notification. Click Save."
+    ]
+   },
+   {
+    "heading": "Test the escalation rule",
+    "points": [
+     "From Service, go to the Cases tab, click New, select the Product Support record type and click Next.",
+     "Use Contact Name Sean Forbes and Account Name Edge Communications. Choose any Product, set Type to Electronic, Case Origin to Email and Case Reason to Performance, and fill in the Subject and Description. Click Save.",
+     "Copy the new case number. In Setup, open Case Escalations from Quick Find.",
+     "Filter the queue with Case To Escalate equals the case number and click Search.",
+     "Note the escalation actions listed and when you can expect the escalation alert email for the case."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Assignment rule",
+    "definition": "A rule that defines conditions that determine how leads or cases are processed, for example which user or queue becomes the owner."
+   },
+   {
+    "term": "Queue",
+    "definition": "A holding place for records, such as cases, that members can pick up. A queue must have the relevant object (here Case) in its Selected Objects."
+   },
+   {
+    "term": "Rule entry",
+    "definition": "One row within a rule. It has a sort order, criteria and an action or assignee, and it is evaluated in sort order."
+   },
+   {
+    "term": "Escalation rule",
+    "definition": "A rule that automatically escalates a case when it meets the criteria you choose."
+   },
+   {
+    "term": "Escalation action",
+    "definition": "The step performed when a case meets an escalation rule entry. Here it has an Age Over value, an auto-reassign assignee, and a notified user with an email template."
+   },
+   {
+    "term": "Age Over",
+    "definition": "The escalation action setting for how old a case must be before the action fires. In this project it is set to 1."
+   },
+   {
+    "term": "Case Escalations queue",
+    "definition": "A Setup page where you can filter by Case To Escalate and review pending escalation actions for a case."
+   },
+   {
+    "term": "Record type",
+    "definition": "Used here to distinguish case types (Billing and Product Support). It is used as a criterion in the rule entry (Case: Case Record Type equals Billing)."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can describe what assignment rules and escalation rules do.",
+   "I can create a queue with Case as a supported object, add members and deselect Send Email to Members.",
+   "I can activate the Standard case assignment rule and add a rule entry for Status New and Record Type Billing that assigns to the queue.",
+   "I can create and test a Billing case with Sean Forbes and Edge Communications.",
+   "I can create an active escalation rule named Support with a Case Reason equals Performance entry.",
+   "I can set the escalation action's Age Over, auto-reassign user, notified user and email template.",
+   "I can test the escalation with a Product Support case and review it in the Case Escalations queue."
+  ],
+  "quiz": [
+   {
+    "question": "What is the purpose of assignment rules?",
+    "options": [
+     "They define conditions that determine how leads or cases are processed",
+     "They automatically close cases after a set time",
+     "They control which fields are visible on a page layout",
+     "They grant object permissions to profiles"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Assignment rules define conditions that determine how leads or cases are processed, for example routing them to a user or queue. The other options describe other features."
+   },
+   {
+    "question": "Which object must be moved to the Selected Objects list so the Billing Support Agents queue can own billing cases?",
+    "options": [
+     "Lead",
+     "Case",
+     "Account",
+     "Contact"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A queue can only own records of the objects listed in its Selected Objects. Because the queue must hold billing cases, you add Case."
+   },
+   {
+    "question": "Which users are added as members of the Billing Support Agents queue?",
+    "options": [
+     "Kenya Collins and Sean Forbes",
+     "Aaron Hartzler and Fumiko Suzuki",
+     "Sean Forbes and Fumiko Suzuki",
+     "Aaron Hartzler and Kenya Collins"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The project adds User: Aaron Hartzler and User: Fumiko Suzuki as queue members. Kenya is the manager and Sean Forbes is the case contact."
+   },
+   {
+    "question": "Which setting is changed on the queue when it is created?",
+    "options": [
+     "Send Email to Members is deselected",
+     "Send Email to Members is selected",
+     "The queue is made inactive",
+     "Lead is added as a supported object"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The instructions say to deselect Send Email to Members. The only object added is Case."
+   },
+   {
+    "question": "Which assignment rule is edited and activated in this project?",
+    "options": [
+     "A new rule named Support",
+     "The Standard case assignment rule",
+     "The Standard lead assignment rule",
+     "The Case Escalations rule"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "You open the Standard case assignment rule, select Active and save, then add a rule entry. The Support rule is the escalation rule created later."
+   },
+   {
+    "question": "Which criteria does the rule entry use to route cases to the Billing Support Agents queue?",
+    "options": [
+     "Case: Status equals New, and Case: Case Record Type equals Billing",
+     "Case: Case Reason equals Performance only",
+     "Case: Case Origin equals Phone, and Case: Type equals Electronic",
+     "Account Name equals Edge Communications"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The two criteria rows are Case: Status equals New and Case: Case Record Type equals Billing. Case Reason Performance belongs to the escalation rule."
+   },
+   {
+    "question": "In Step 3 of the assignment rule entry, which assignee type do you choose?",
+    "options": [
+     "User",
+     "Queue",
+     "Role",
+     "Public Group"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "You select Queue and then use Assignee Lookup to choose Billing Support Agents."
+   },
+   {
+    "question": "Which criterion does the Support escalation rule entry use?",
+    "options": [
+     "Case: Case Reason equals Performance",
+     "Case: Status equals New",
+     "Case: Case Record Type equals Billing",
+     "Case: Priority equals High"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Kenya wants the team notified about performance issues, so the entry matches Case: Case Reason equals Performance."
+   },
+   {
+    "question": "Which settings are configured in the escalation action? Select all that apply.",
+    "options": [
+     "Age Over set to 1",
+     "Auto-reassign to your own user",
+     "Notify your own user with the Support: Escalated Case Notification template",
+     "Assign the case to the Billing Support Agents queue"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The action sets Age Over to 1, auto-reassigns to your name, and notifies your name using the Support: Escalated Case Notification template. The Billing Support Agents queue is used only in the assignment rule."
+   },
+   {
+    "question": "Which record type and Case Reason do you use to test the escalation rule?",
+    "options": [
+     "Billing record type, Case Reason Performance",
+     "Product Support record type, Case Reason Performance",
+     "Product Support record type, Case Origin Phone only",
+     "Billing record type, Case Origin Email"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The test case uses the Product Support record type with Case Reason Performance, so that it matches the escalation rule entry. Its Case Origin is Email."
+   },
+   {
+    "question": "How do you check the escalation actions for the test case?",
+    "options": [
+     "Open Case Escalations in Setup and filter with Case To Escalate equals the case number",
+     "Open Queues in Setup and view the Billing Support Agents queue",
+     "Run a standard case report",
+     "Open Email Templates and view the template history"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The project has you copy the case number, open Case Escalations from Quick Find, and filter on Case To Escalate equals that number."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

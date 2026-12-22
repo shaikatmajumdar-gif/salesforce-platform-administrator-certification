@@ -1,0 +1,219 @@
+{
+ "guide": {
+  "overview": "This unit is a hands-on project. You build a customized Lightning Experience Home page for support reps using Lightning App Builder, then activate it for the Service Console app and two profiles. The home page is the first thing users see after logging in, so showing information relevant to them helps them work faster. You create a Home Page called Support Home Page from the Standard Home Page template. You add a Recent Items component relabeled \"Recent Cases\", a Chatter Feed, Today's Tasks and Today's Events components, and a Rich Text component that links to the Salesforce Trust site. Then you save and activate the page. The unit ends by pointing to the next request: a custom account list view for sales reps.",
+  "key_learnings": [
+   {
+    "heading": "Why customize the Home page",
+    "points": [
+     "The Home page is what users see first after logging in.",
+     "It can be customized to highlight information specific to the user. Easy access to pertinent information means more efficiency.",
+     "Home pages are customized with Lightning App Builder."
+    ]
+   },
+   {
+    "heading": "Create the Home page in Lightning App Builder",
+    "points": [
+     "From Setup, enter `Lightning App` in Quick Find and select Lightning App Builder.",
+     "Click New, select Home Page, then click Next.",
+     "Label the page `Support Home Page` and click Next.",
+     "Choose the Standard Home Page template and click Done."
+    ]
+   },
+   {
+    "heading": "Show the five most recent cases (Recent Items)",
+    "points": [
+     "Drag the Recent Items component onto the canvas.",
+     "Set Label to Custom and enter `Recent Cases` as the Custom Label.",
+     "Click Select. Move the currently selected object (API Anomaly Event Store) to Available with the left arrow. Then move `Case` from Available to Selected with the right arrow, and click OK.",
+     "Set Number of Records to Display to `5`."
+    ]
+   },
+   {
+    "heading": "Chatter, tasks and events",
+    "points": [
+     "Drag the Chatter Feed component onto the canvas and set Feed Type to `To Me`. This shows posts where the support rep is @mentioned.",
+     "Drag on the Today's Tasks component.",
+     "Drag on the Today's Events component to show upcoming events for today."
+    ]
+   },
+   {
+    "heading": "Link to the Salesforce Trust site (Rich Text)",
+    "points": [
+     "Drag the Rich Text component into the Today's Tasks box. A text entry field appears below the box.",
+     "Enter `Be sure to check the Salesforce Trust site.`",
+     "Highlight the text \"Salesforce Trust\" and click the Link button. Enter the URL `https://trust.salesforce.com`, then click Save."
+    ]
+   },
+   {
+    "heading": "Activate the page",
+    "points": [
+     "Click Save in the upper right, then Activate.",
+     "Click App and Profile, then Assign to Apps and Profiles.",
+     "Select the Service Console app and click Next.",
+     "Select the profiles `Custom: Support Profile` and `System Administrator`, then click Next and Save.",
+     "Your layout may differ. Click the back arrow to leave Lightning App Builder.",
+     "Users with the support profile now have a personalized home page. The next task is a custom account list view for sales reps."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Lightning App Builder",
+    "definition": "The Setup tool used to build and customize Lightning pages, including Home pages, by dragging components onto a canvas."
+   },
+   {
+    "term": "Standard Home Page template",
+    "definition": "The page template chosen when creating Support Home Page. It provides the starting layout for components."
+   },
+   {
+    "term": "Recent Items component",
+    "definition": "A Home page component listing recently used records. It can be relabeled and limited to chosen objects and a number of records."
+   },
+   {
+    "term": "Chatter Feed component",
+    "definition": "A component that shows a Chatter feed. With Feed Type `To Me`, it shows posts that @mention the user."
+   },
+   {
+    "term": "Rich Text component",
+    "definition": "A component for entering formatted text and links, used here to link to the Salesforce Trust site."
+   },
+   {
+    "term": "App and Profile assignment",
+    "definition": "An activation option that assigns the Home page to specific apps and profiles."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can open Lightning App Builder from Setup and create a Home Page labeled Support Home Page using the Standard Home Page template.",
+   "I can configure Recent Items with the Custom label Recent Cases, the Case object only, and 5 records.",
+   "I can set the Chatter Feed type to To Me.",
+   "I can add Today's Tasks and Today's Events components.",
+   "I can add a Rich Text link to https://trust.salesforce.com.",
+   "I can activate the page for the Service Console app and the Custom: Support Profile and System Administrator profiles."
+  ],
+  "quiz": [
+   {
+    "question": "Which tool do you use to customize the Home page in this project?",
+    "options": [
+     "Schema Builder",
+     "Lightning App Builder",
+     "Process Builder",
+     "Flow Builder"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Home page is customized with Lightning App Builder, found by entering Lightning App in Setup Quick Find. The other tools build data models or automation, not pages."
+   },
+   {
+    "question": "What label is given to the new Home page, and which template is used?",
+    "options": [
+     "Support Home Page; Standard Home Page template",
+     "Service Home; Header and Right Sidebar",
+     "Support Home Page; Header and Two Regions",
+     "Home Support; Standard Home Page template"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "You label the page `Support Home Page` and click the Standard Home Page template."
+   },
+   {
+    "question": "To show the five most recent cases, which component do you use and how do you configure it?",
+    "options": [
+     "Chatter Feed with Feed Type To Me",
+     "Recent Items, with Custom label Recent Cases, only the Case object selected, and 5 records",
+     "Today's Tasks with 5 records",
+     "Rich Text with a link to Cases"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Recent Items is configured with the Custom label `Recent Cases`. `Case` is moved into Selected, replacing API Anomaly Event Store, and Number of Records to Display is set to 5."
+   },
+   {
+    "question": "Which Chatter Feed setting shows posts where the support rep is @mentioned?",
+    "options": [
+     "Feed Type: News Feed",
+     "Feed Type: Company",
+     "Feed Type: To Me",
+     "Feed Type: Bookmarked"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The `To Me` feed type shows posts that mention the user. The other options show different feeds."
+   },
+   {
+    "question": "Which components are added to show today's work for the support rep? (Select all that apply.)",
+    "options": [
+     "Today's Tasks",
+     "Today's Events",
+     "Report Chart",
+     "Dashboard"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "The project adds the Today's Tasks and Today's Events components. Report Chart and Dashboard are not used."
+   },
+   {
+    "question": "How do you add a link to the Salesforce Trust site?",
+    "options": [
+     "Drag a Rich Text component into the Today's Tasks box, enter the text, highlight \"Salesforce Trust\", click Link, and enter https://trust.salesforce.com",
+     "Add a Chatter Feed and post the URL",
+     "Edit the Recent Items component and add a URL",
+     "Add a custom Visualforce page"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "A Rich Text component supports formatted text and links. You highlight the words and use the Link button to enter the URL."
+   },
+   {
+    "question": "Which apps and profiles is the page assigned to in the activation step? (Select all that apply.)",
+    "options": [
+     "Service Console app",
+     "Custom: Support Profile",
+     "System Administrator",
+     "Sales app"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "You choose Assign to Apps and Profiles, select the Service Console app, then select the profiles Custom: Support Profile and System Administrator. The Sales app is not selected."
+   },
+   {
+    "question": "After saving, what is the sequence to activate the page?",
+    "options": [
+     "Activate, then App and Profile, then Assign to Apps and Profiles",
+     "Click Activate, then Org Default only",
+     "Publish the page from Setup > Users",
+     "Clone the page then Save"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Click Save, then Activate. Then choose App and Profile and Assign to Apps and Profiles."
+   },
+   {
+    "question": "What is the main reason for customizing the Home page?",
+    "options": [
+     "To reduce storage usage",
+     "To highlight user-specific information so users are more efficient",
+     "To replace the need for profiles",
+     "To create new objects"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The home page is the first thing users see. Surfacing pertinent information makes them more efficient."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

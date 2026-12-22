@@ -1,0 +1,226 @@
+{
+ "guide": {
+  "overview": "This unit is a hands-on project at Ursa Major Solar. You build a record-triggered flow in Flow Builder that emails product support specialist Ada Balewa (and you) whenever a new case is created for a large account. First you create a Classic Email Template and an Email Alert on the Case object. Then you build a record-triggered flow on Case, run when a record is created, with a Decision element that checks whether the account is large. The Yes outcome sends the email alert. Finally you save and activate the flow, then test it by creating a Product Support case on the United Oil & Gas Corp account.",
+  "key_learnings": [
+   {
+    "heading": "Build a Template and Alert",
+    "points": [
+     "The flow references an email template and an email alert, so you create both before you build the flow.",
+     "Create the template in Setup > Classic Email Templates > New Template. Choose the Text type.",
+     "Template settings: Folder is `Unfiled Public Classic Email Templates`, and Available for Use is selected. Leave Template Unique Name and Encoding at their defaults. You supply the Email Template Name (Notification of New Case for Large Account), the Subject and the Email Body.",
+     "Create the alert in Setup > Email Alerts > New Email Alert (click Continue first if a splash page appears).",
+     "Alert settings: Object is `Case` and Email Template is the template you just created. Recipient Type is User, with Ada Balewa added to Selected Recipients. Add your own email under Additional Emails. From Email Address is Current User's email address. Leave Unique Name at its default."
+    ]
+   },
+   {
+    "heading": "Create the record-triggered flow",
+    "points": [
+     "Open the App Launcher, search for auto, select Automation, and click New in the Flows panel.",
+     "Select Record-Triggered Flow (listed under Frequently Used).",
+     "Set Object to `Case`.",
+     "Under Configure Trigger, select A record is created.",
+     "Under Condition Requirements, select None, so the flow runs for every new case.",
+     "Select Actions and Related Records. This is the option for running the flow after the record is saved."
+    ]
+   },
+   {
+    "heading": "Add the Decision element",
+    "points": [
+     "On the path before the End component, click the + icon, search for and select Decision.",
+     "Label the decision `Large Account?` with API Name `Large_Account`.",
+     "Create an outcome labeled `Yes` with Outcome API Name `Yes`. Set Condition Requirements to Any Condition is Met (OR).",
+     "Condition 1: Triggering Case > Account ID > Annual Revenue, Greater Than or Equal, `20000000`. Condition 2: Triggering Case > Account ID > Employees, Greater Than or Equal, `5000`.",
+     "Choose the Account ID option that has a Record data type, shown by a > in its row, so you can reach the account's fields.",
+     "Because the conditions use OR, an account counts as large if either its revenue or its employee count meets the threshold.",
+     "Rename the Default Outcome to `No`."
+    ]
+   },
+   {
+    "heading": "Create an alert for the Yes outcome",
+    "points": [
+     "On the path under the Yes outcome, click + and select the Send Email Alert action.",
+     "Select the email alert you created (Email Alert notifying support agents of new case at large account).",
+     "Set Label to `Notification of Case for Large Account` and API Name to `Notification_of_Case_for_Large_Account`.",
+     "Set Record ID to Triggering Case > Case Id."
+    ]
+   },
+   {
+    "heading": "Save and activate the flow",
+    "points": [
+     "Click Save and set Label to `Notification: Case for Large Account`.",
+     "Check that the Flow API Name is `Notification_Case_for_Large_Account`.",
+     "Set Description to `Notify Product Support Specialist regarding new cases for large accounts.`",
+     "Click Save, then Activate, then click the back arrow."
+    ]
+   },
+   {
+    "heading": "Test the automation",
+    "points": [
+     "Open the Service app, go to Accounts, choose All Accounts, and open United Oil & Gas Corp. Its Annual Revenue and Employees on the Details tab show it is a large account.",
+     "On the Related tab, click New in the Cases related list and select the Product Support record type.",
+     "Enter these values: Type Problem, Case Reason Breakdown, Status New, Case Origin Phone, Product Charge Controllers. Also enter a Subject and Description, then Save.",
+     "Check your email for the alert."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Record-Triggered Flow",
+    "definition": "A flow that starts automatically when a record is created, updated or deleted."
+   },
+   {
+    "term": "Decision element",
+    "definition": "A flow element that routes the flow down different paths (outcomes) based on conditions."
+   },
+   {
+    "term": "Default Outcome",
+    "definition": "The path taken when no other outcome's conditions are met. It is renamed No in this project."
+   },
+   {
+    "term": "Classic Email Template",
+    "definition": "A reusable email template, here a Text template, that an email alert references."
+   },
+   {
+    "term": "Email Alert",
+    "definition": "A configured email, tied to an object, with a template and recipients, that automation can send."
+   },
+   {
+    "term": "Triggering Case",
+    "definition": "The flow resource that holds the Case record that started the flow."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Create a Text Classic Email Template in the Unfiled Public Classic Email Templates folder.",
+   "Create an Email Alert on Case with Ada Balewa and your email as recipients.",
+   "Create a Record-Triggered Flow on Case that runs when a record is created, with condition requirements None.",
+   "Add the Decision `Large Account?` with a Yes outcome using OR: Annual Revenue >= 20000000, Employees >= 5000.",
+   "Rename the Default Outcome to No.",
+   "Add a Send Email Alert action on the Yes path, with Record ID set to Triggering Case > Case Id.",
+   "Save the flow as `Notification: Case for Large Account` and activate it.",
+   "Test by creating a Product Support case on United Oil & Gas Corp and check your email."
+  ],
+  "quiz": [
+   {
+    "question": "Which two things must exist before you build the flow, because the flow references them?",
+    "options": [
+     "A Classic Email Template",
+     "A permission set",
+     "An Email Alert",
+     "A validation rule"
+    ],
+    "correct": [
+     0,
+     2
+    ],
+    "explanation": "The flow's Send Email Alert action uses an email alert, which in turn uses a classic email template. Neither a permission set nor a validation rule is needed."
+   },
+   {
+    "question": "Which trigger setting is used for the flow?",
+    "options": [
+     "A record is updated",
+     "A record is created",
+     "A record is deleted",
+     "A record is created or updated"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The flow notifies Ada about new cases, so it uses A record is created on the Case object."
+   },
+   {
+    "question": "How should the Yes outcome's Condition Requirements be set?",
+    "options": [
+     "All Conditions Are Met (AND)",
+     "Any Condition is Met (OR)",
+     "Custom Condition Logic",
+     "None"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "An account is large if either Annual Revenue >= 20000000 or Employees >= 5000, so the conditions are joined with OR."
+   },
+   {
+    "question": "What threshold values define a large account in this flow?",
+    "options": [
+     "Annual Revenue >= 20000000 or Employees >= 5000",
+     "Annual Revenue >= 2000000 and Employees >= 500",
+     "Annual Revenue > 5000 or Employees > 20000000",
+     "Annual Revenue >= 20000000 and Employees >= 5000"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The project uses Greater Than or Equal 20000000 for Annual Revenue (seven zeros) and 5000 for Employees, joined with OR."
+   },
+   {
+    "question": "When selecting the resource for the conditions, which Account ID option should you choose?",
+    "options": [
+     "The one with a text data type",
+     "The one with a Record data type, shown by a >",
+     "Any, they are identical",
+     "Case Id"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Only the record-type Account ID lets you drill down to the account's Annual Revenue and Employees fields."
+   },
+   {
+    "question": "What should the Record ID be for the Send Email Alert action?",
+    "options": [
+     "Triggering Case > Case Id",
+     "Triggering Case > Account ID",
+     "The Decision element ID",
+     "Ada Balewa's User ID"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The alert is on the Case object, so it needs the ID of the triggering case."
+   },
+   {
+    "question": "What is the Default Outcome renamed to?",
+    "options": [
+     "Large",
+     "No",
+     "Default",
+     "Skip"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Default Outcome label is set to No. It is the path for accounts that are not large."
+   },
+   {
+    "question": "Which account and record type are used to test the flow?",
+    "options": [
+     "Any small account with the Billing record type",
+     "United Oil & Gas Corp with the Product Support record type",
+     "Ada Balewa's account with the Warranty record type",
+     "United Oil & Gas Corp with the Billing record type"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "United Oil & Gas Corp is a large account. A new Product Support case on it should trigger the email alert."
+   },
+   {
+    "question": "Which Condition Requirements setting on the trigger makes the flow run for every new case?",
+    "options": [
+     "None",
+     "All Conditions Are Met (AND)",
+     "Formula Evaluates to True",
+     "Any Condition is Met (OR)"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "With None selected, no entry criteria filter new cases, so the Decision element does the large account check instead."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

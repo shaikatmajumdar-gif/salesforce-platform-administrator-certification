@@ -1,0 +1,232 @@
+{
+ "guide": {
+  "overview": "This unit is a short hands-on project (about 15 minutes) in which you set up user access for a new Customer Support team in a brand-new Trailhead Playground. You create two users, Fumiko Suzuki (Japan-based) and Aaron Hartzler (US-based), choosing the right user license, profile, role and locale settings for each. You also verify your own email address so you can send test emails from Salesforce later in the project. After this unit you can create users with the appropriate licenses, profiles, roles and details, configure locale settings (language, time zone, regional preferences) for global teams, and assign access based on business requirements.",
+  "key_learnings": [
+   {
+    "heading": "Before you start",
+    "points": [
+     "Create a brand-new Trailhead Playground for this project. Click the three dots next to Launch at the bottom of the page and select Create a Trailhead Playground.",
+     "Creating a playground typically takes 3-4 minutes.",
+     "Using an existing org or playground can cause problems completing the badge."
+    ]
+   },
+   {
+    "heading": "Creating users: general rules",
+    "points": [
+     "Go to Setup, enter Users in Quick Find, select Users, then click New User.",
+     "Some fields are mandatory (such as name and email). Others can be skipped if they don't apply to a user.",
+     "The email address you enter auto-populates as the Username. Usernames must be unique across Salesforce, but email addresses do not have to be unique.",
+     "In this project you use your own email address for the new users. You then replace the auto-populated username with this formula: first initial + last name @ your initials + your favorite color + .com. Example: ahartzler@DKorange.com.",
+     "Alias and Nickname auto-populate."
+    ]
+   },
+   {
+    "heading": "User 1: Fumiko Suzuki (Japan)",
+    "points": [
+     "Role: Customer Support, International.",
+     "User License: Salesforce Platform.",
+     "Profile: Standard Platform User.",
+     "Time Zone: (GMT +09:00) Japan Standard Time (Asia/Tokyo).",
+     "Locale: Japanese (Japan).",
+     "Language: Japanese.",
+     "Click Save & New to go straight to the next user."
+    ]
+   },
+   {
+    "heading": "User 2: Aaron Hartzler (US)",
+    "points": [
+     "Role: Customer Support, North America.",
+     "User License: Salesforce.",
+     "Profile: Standard User.",
+     "Keep the default locale settings (time zone, locale, language) because he is US-based.",
+     "Use your own email address, replace the username with the formula, then click Save."
+    ]
+   },
+   {
+    "heading": "Verify your email address",
+    "points": [
+     "Salesforce requires a verified email address to send emails through Salesforce, such as emails to contacts or leads. A later step sends a test email.",
+     "From Setup, click Users, then click your name to open the Advanced User Details.",
+     "Click Verify next to your email address, then click OK in the pop-up window.",
+     "Check your email and click the verification link.",
+     "If it already says Verified, you don't need to do anything."
+    ]
+   },
+   {
+    "heading": "Concepts behind the choices",
+    "points": [
+     "The user license determines which features a user can access. The profile (which must be compatible with the license) controls what the user can do. The role determines the user's position in the role hierarchy.",
+     "Locale settings (time zone, locale, language) support global teams. Language sets the display language, and locale controls regional formats such as dates and numbers."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "User License",
+    "definition": "Determines the baseline features a user can access. In this project: Salesforce Platform for Fumiko and Salesforce for Aaron."
+   },
+   {
+    "term": "Profile",
+    "definition": "Defines what a user can do in the org. Fumiko gets Standard Platform User and Aaron gets Standard User."
+   },
+   {
+    "term": "Role",
+    "definition": "Places a user in the role hierarchy, such as Customer Support, International or Customer Support, North America."
+   },
+   {
+    "term": "Username",
+    "definition": "A login name that auto-populates from the email address and must be unique across Salesforce."
+   },
+   {
+    "term": "Locale",
+    "definition": "A setting for regional formats such as dates, times and numbers, for example Japanese (Japan)."
+   },
+   {
+    "term": "Time Zone",
+    "definition": "The user's time zone, for example (GMT +09:00) Japan Standard Time (Asia/Tokyo)."
+   },
+   {
+    "term": "Verified email address",
+    "definition": "An email address confirmed through a link, which is required to send emails from Salesforce."
+   },
+   {
+    "term": "Trailhead Playground",
+    "definition": "A free hands-on Salesforce org used to complete Trailhead projects."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Create a new Trailhead Playground (3-4 minutes) before starting.",
+   "Open Setup > Users > New User.",
+   "Remember that the email auto-populates the username, and that usernames must be unique.",
+   "Replace the username with first initial + last name @ initials + color + .com.",
+   "Fumiko: role Customer Support, International; Salesforce Platform license; Standard Platform User profile; Asia/Tokyo; Japanese (Japan); Japanese.",
+   "Aaron: role Customer Support, North America; Salesforce license; Standard User profile; default locale settings.",
+   "Save & New after Fumiko and Save after Aaron.",
+   "Verify your own email address through Advanced User Details and the email link."
+  ],
+  "quiz": [
+   {
+    "question": "Which user license and profile do you assign to Fumiko Suzuki?",
+    "options": [
+     "Salesforce license, Standard User profile",
+     "Salesforce Platform license, Standard Platform User profile",
+     "Salesforce Platform license, Standard User profile",
+     "Salesforce license, Standard Platform User profile"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Fumiko uses the Salesforce Platform license with the Standard Platform User profile. Aaron is the one with the Salesforce license and Standard User profile."
+   },
+   {
+    "question": "Which role is assigned to Aaron Hartzler?",
+    "options": [
+     "Customer Support, International",
+     "Customer Support, North America",
+     "Customer Support Manager",
+     "No role"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Aaron is US-based, so his role is Customer Support, North America. International is Fumiko's role."
+   },
+   {
+    "question": "Which locale settings apply to Fumiko Suzuki?",
+    "options": [
+     "Time zone Asia/Tokyo, locale Japanese (Japan), language Japanese",
+     "Time zone Asia/Tokyo, locale English (US), language English",
+     "Default US settings",
+     "Time zone Pacific, language Japanese"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Fumiko is based in Japan, so her time zone is (GMT +09:00) Japan Standard Time (Asia/Tokyo), her locale is Japanese (Japan) and her language is Japanese."
+   },
+   {
+    "question": "What must be true of a Salesforce username?",
+    "options": [
+     "It must match the email address",
+     "It must be unique within Salesforce",
+     "It must be the user's alias",
+     "It must be the user's nickname"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Usernames must be unique within Salesforce. Email addresses don't have to be unique, which is why the auto-populated username is replaced."
+   },
+   {
+    "question": "Which are valid parts of the username formula in this project? Select all that apply.",
+    "options": [
+     "User's first initial",
+     "User's last name",
+     "Your initials and favorite color followed by .com",
+     "The user's profile name"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The formula is first initial + last name @ your initials + your favorite color + .com, such as ahartzler@DKorange.com. The profile name is not part of it."
+   },
+   {
+    "question": "Why verify your own email address in this unit?",
+    "options": [
+     "It's required to log in",
+     "Salesforce requires a verified email to send emails through Salesforce, and a later step sends a test email",
+     "It changes your profile",
+     "It creates a new user"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A verified email address is required to send emails to contacts or leads from Salesforce. You need it for the test email later in the project."
+   },
+   {
+    "question": "Which locale settings does Aaron Hartzler get?",
+    "options": [
+     "Japanese language and Tokyo time zone",
+     "The default locale settings",
+     "No locale settings",
+     "Settings copied from Fumiko"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The project tells you to stick with the default locale settings for the US-based Aaron."
+   },
+   {
+    "question": "Where do you start the verification of your email address?",
+    "options": [
+     "Setup > Users > click your name > click Verify next to your email address",
+     "Setup > Profiles",
+     "Setup > Roles",
+     "The Trailhead Playground launch menu"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "From Setup, click Users and open your name to reach the Advanced User Details. There you click Verify, click OK, then follow the link in the email."
+   },
+   {
+    "question": "Why does the project recommend a brand-new Trailhead Playground?",
+    "options": [
+     "Existing orgs can't have users",
+     "Using an existing org or playground can cause problems completing the badge",
+     "It's faster to log in",
+     "New playgrounds have no licenses"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The source warns that an existing org or playground can cause problems completing the badge."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

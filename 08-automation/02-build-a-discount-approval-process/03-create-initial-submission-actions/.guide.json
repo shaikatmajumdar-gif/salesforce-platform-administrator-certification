@@ -1,0 +1,222 @@
+{
+ "guide": {
+  "overview": "This unit is the third stage of the Discount Approval Process project. You continue on the inactive `Discount Approval Process`. First you add an initial submission action: a field update that sets Approval Status to Pending. Then you build two approval steps. Step 1 sends larger discounts to the submitter's manager. Step 2 sends the largest discounts to Allison Wheeler. You finish by activating the process so Trailhead can check your work. The activation is premature, and you deactivate the process at the start of the next step. The source text here doesn't include the exact step names, descriptions, step numbers or discount percentage thresholds, because the tables in the page lost those values. Take them from the project's instructions in your org.",
+  "key_learnings": [
+   {
+    "heading": "Initial submission actions",
+    "points": [
+     "An initial submission action runs when a user first submits a record for approval.",
+     "By default the record is locked when it is submitted. The project unlocks it in a later step.",
+     "To get here, enter `Approval Processes` in Quick Find and open `Discount Approval Process` from the Inactive Approval Processes section, unless you are still on that page from the previous step.",
+     "In the Initial Submission Actions section, use the Add New picklist and choose Field Update."
+    ]
+   },
+   {
+    "heading": "Field update for Approval Status",
+    "points": [
+     "The Name and Unique Name come from the project's instructions, and the Unique Name auto-populates.",
+     "Field to Update is Approval Status.",
+     "Under Picklist Options, choose A specific value and set it to `Pending`.",
+     "Click Save."
+    ]
+   },
+   {
+    "heading": "Approval step 1 (manager)",
+    "points": [
+     "Click New Approval Step. Enter the Name and Description, and set the Step Number as the project specifies. The Unique Name auto-populates.",
+     "Click Next. Select the radio button for 'Enter this step if the following criteria are met, else approve record'.",
+     "Set the criteria to Opportunity: Discount Percentage, operator greater than, with the threshold from the project instructions.",
+     "Because of the 'else approve record' option, an opportunity that doesn't meet the criteria is approved automatically.",
+     "Click Next. Select 'Automatically assign using the user field selected earlier. (Manager)'.",
+     "Deselect 'The approver's delegate may also approve this request'. Then click Save.",
+     "On the What Would You Like To Do Now? page, select 'No, I'll do this later. Take me to the approval process detail page to review what I've just created.' Then click Go!."
+    ]
+   },
+   {
+    "heading": "Approval step 2 (Allison Wheeler)",
+    "points": [
+     "From the Approval Steps section, click New Approval Step. Enter the Name, Description and Step Number as specified.",
+     "Click Next. Select the radio button for 'Enter this step if the following criteria are met'.",
+     "Set the criteria to Opportunity: Discount Percentage, operator greater than, with the higher threshold from the project instructions.",
+     "Click Next. For Select Approver, choose 'Automatically assign to approver(s)' and set User to Allison Wheeler.",
+     "Select 'Approve or reject based on the FIRST response'.",
+     "Deselect 'Approver's delegate may also approve this request'.",
+     "Set Reject Behavior to 'Perform all rejection actions for this step AND all final rejection actions (Final Rejection)'.",
+     "Click Save. Then choose the 'No, I'll do this later...' option and click Go!."
+    ]
+   },
+   {
+    "heading": "Activation and next step",
+    "points": [
+     "On the approval process detail page, click Activate, then OK.",
+     "The activation is premature because the process still needs final approval and rejection actions. It lets Trailhead verify this step.",
+     "You deactivate the process at the beginning of the next step, which covers final approval and rejection actions.",
+     "The unit ends with a Challenge worth 100 points, checked in your own hands-on org."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Initial submission action",
+    "definition": "An action that runs when a user first submits a record for approval. In this project it is a field update."
+   },
+   {
+    "term": "Field update",
+    "definition": "An approval action that changes a field value automatically. Here it sets Approval Status to Pending."
+   },
+   {
+    "term": "Approval step",
+    "definition": "A stage in an approval process that defines which records enter it and who approves them."
+   },
+   {
+    "term": "Step entry criteria",
+    "definition": "The condition a record must meet to enter a step. Here it is Opportunity: Discount Percentage greater than a threshold."
+   },
+   {
+    "term": "Approver's delegate",
+    "definition": "A user the approver has designated to approve requests on their behalf. It is deselected in both steps."
+   },
+   {
+    "term": "Final Rejection",
+    "definition": "The set of actions that run when a record is finally rejected. Step 2's reject behavior triggers them."
+   },
+   {
+    "term": "Approve or reject based on the FIRST response",
+    "definition": "A setting that lets the first approver's decision decide the step's outcome."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Open Discount Approval Process from Approval Processes in Setup.",
+   "Add the initial submission Field Update: Approval Status = Pending.",
+   "Create step 1: Discount Percentage greater than the threshold, else approve record, assigned to the Manager, delegate deselected.",
+   "Create step 2: Discount Percentage greater than the higher threshold, assigned to Allison Wheeler, first response decides, delegate deselected, Final Rejection on reject.",
+   "Choose 'No, I'll do this later' after each step, then click Go!.",
+   "Click Activate, then OK, and remember to deactivate at the start of the next step.",
+   "Complete the Challenge in your hands-on org for 100 points."
+  ],
+  "quiz": [
+   {
+    "question": "When does an initial submission action occur?",
+    "options": [
+     "When the approval process is activated",
+     "When a user first submits a record for approval",
+     "When the final approver approves the record",
+     "When the record is unlocked"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Initial submission actions run when a record is first submitted for approval. Activation, final approval and unlocking are separate events."
+   },
+   {
+    "question": "Which field update does this unit configure as the initial submission action?",
+    "options": [
+     "Approval Status set to Pending",
+     "Approval Status set to Approved",
+     "Discount Percentage set to 0",
+     "Stage set to Closed Lost"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Field to Update is Approval Status, with the picklist option 'A specific value' set to Pending. Approved comes later, in the final approval actions."
+   },
+   {
+    "question": "What is the effect of choosing 'Enter this step if the following criteria are met, else approve record' on step 1?",
+    "options": [
+     "Records that don't meet the criteria are rejected",
+     "Records that don't meet the criteria are approved automatically",
+     "Records that don't meet the criteria are sent to Allison Wheeler",
+     "The process is deactivated"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The 'else approve record' option approves a record automatically if it doesn't meet the step criteria."
+   },
+   {
+    "question": "Who is the approver in step 1?",
+    "options": [
+     "Allison Wheeler",
+     "A queue",
+     "The manager, using the user field selected earlier",
+     "The record owner"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Step 1 uses 'Automatically assign using the user field selected earlier. (Manager)'. Allison Wheeler is the approver in step 2."
+   },
+   {
+    "question": "Which settings apply to step 2? Select all that apply.",
+    "options": [
+     "Approver is the user Allison Wheeler",
+     "Approve or reject based on the FIRST response is selected",
+     "Delegate approval is allowed",
+     "Reject Behavior performs all rejection actions for this step AND all final rejection actions"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "Step 2 assigns Allison Wheeler, uses the first response, and triggers Final Rejection on rejection. The delegate checkbox is deselected, so delegate approval is not allowed."
+   },
+   {
+    "question": "Which filter criteria field is used for both approval steps?",
+    "options": [
+     "Opportunity: Amount",
+     "Opportunity: Discount Percentage",
+     "Opportunity: Stage",
+     "Account: Rating"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Both steps use Opportunity: Discount Percentage with the operator 'greater than'. Only the threshold differs between the steps."
+   },
+   {
+    "question": "What should you select on the What Would You Like To Do Now? page after saving each step?",
+    "options": [
+     "Yes, I'd like to define a step now",
+     "No, I'll do this later. Take me to the approval process detail page...",
+     "Activate immediately",
+     "Delete the step"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The project has you return to the approval process detail page, so you can add the next step or activate."
+   },
+   {
+    "question": "Why is activating the approval process at the end of this unit described as premature?",
+    "options": [
+     "Activation isn't allowed for Opportunities",
+     "The final approval and rejection actions still aren't configured",
+     "The record would stay unlocked",
+     "Step 2 isn't saved yet"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The activation lets Trailhead verify this step. The process still needs final approval and rejection actions, and you deactivate it at the start of the next step."
+   },
+   {
+    "question": "What happens to a record by default when it is submitted for approval?",
+    "options": [
+     "It is deleted",
+     "It is locked",
+     "It is cloned",
+     "It is archived"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Records are locked by default on submission. The project unlocks the record in a later step."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

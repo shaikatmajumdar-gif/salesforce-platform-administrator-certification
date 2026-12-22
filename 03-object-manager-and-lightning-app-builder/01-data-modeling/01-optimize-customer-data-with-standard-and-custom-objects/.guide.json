@@ -1,0 +1,281 @@
+{
+ "guide": {
+  "overview": "This unit introduces the Salesforce data model through DreamHouse, a realty company whose admin, D'Angelo, needs to track properties. Salesforce has no standard way to track them, so he builds a custom object. You learn that database tables map to objects, columns map to fields and rows map to records. You also learn the difference between standard and custom objects and the main kinds of fields (identity, system, name and custom). You then see common data types and the steps to create a custom object, a custom field and a record. The unit ends with best practices for customizing responsibly and a hands-on challenge to build an Offer object.",
+  "key_learnings": [
+   {
+    "heading": "Data model basics",
+    "points": [
+     "A data model is a way to model database tables so they make sense to humans. A spreadsheet is a useful analogy.",
+     "In Salesforce, a database table is an object, a column is a field and a row is a record.",
+     "For example, instead of an account spreadsheet you have an Account object with fields and many identically structured records.",
+     "The data model is the collection of objects and fields in an app."
+    ]
+   },
+   {
+    "heading": "Types of objects",
+    "points": [
+     "Salesforce supports standard objects, custom objects, external objects, platform events and BigObjects. This unit focuses on standard and custom objects.",
+     "Standard objects are included with Salesforce. Examples are Account, Contact, Lead and Opportunity.",
+     "Custom objects are objects you create to store information specific to your company or industry, such as a custom Property object for DreamHouse.",
+     "Objects are containers for information and also provide functionality. For example, creating a custom object makes the platform automatically build things like the page layout for the user interface."
+    ]
+   },
+   {
+    "heading": "Creating a custom object",
+    "points": [
+     "Create a fresh Trailhead Playground, launch it, open Setup (gear icon) and go to the Object Manager tab.",
+     "Click Create | Custom Object.",
+     "Enter the Label (Property) and Plural Label (Properties). The Object Name and Record Name auto-fill.",
+     "Select Launch New Custom Tab Wizard after saving this custom object, then click Save.",
+     "On the New Custom Object Tab page, choose a Tab Style, which sets the icon shown in the UI. Then click Next, Next and Save."
+    ]
+   },
+   {
+    "heading": "Field types",
+    "points": [
+     "Identity field: an 18-character, case-insensitive ID that is generated automatically for every record and appears in its URL. Records also have a 15-character case-sensitive version. An example account ID is 0015000000Gv7qJAAN.",
+     "System fields: read-only fields with system information, such as CreatedDate, LastModifiedById and LastModifiedDate.",
+     "Name field: every record needs a name. It can be text (Julie Bean) or auto-numbered (case CA-1024).",
+     "Custom fields: fields you create on standard or custom objects, such as a birthday on Contact.",
+     "Identity, system and name fields are standard on every object. Standard objects also have prebuilt standard fields."
+    ]
+   },
+   {
+    "heading": "Data types",
+    "points": [
+     "Every field has a data type that says what kind of information it stores. Choose the type based on the data you want to store.",
+     "Checkbox: a simple yes/no value.",
+     "Date and DateTime: dates or date/time combinations, such as birthdays or sales milestones.",
+     "Formula: a value calculated automatically from a formula you write, such as an agent's commission on a home sale.",
+     "Currency is used for the Price field in this unit, and Auto Number is used for record names in the challenge."
+    ]
+   },
+   {
+    "heading": "Creating a custom field and a record",
+    "points": [
+     "Go to Object Manager | Property | Fields & Relationships and click New. Select a data type (Currency), click Next, then enter the Field Label (Price), a Description and check Required. Click Next, Next, Save.",
+     "The new object already has a name field and system fields.",
+     "Custom fields have an API name ending in `__c`, such as `Price__c`.",
+     "To create a record, open the App Launcher, select Sales, open the Properties tab (check the More dropdown if you don't see it), click New, enter a name and price and click Save."
+    ]
+   },
+   {
+    "heading": "Customize responsibly",
+    "points": [
+     "Use descriptive, unique names. Avoid lazy names like Property2 when Condominium is clearer.",
+     "Add descriptions to custom objects and fields. Use help text for specialized or complicated customizations.",
+     "Make important fields required to avoid incomplete data."
+    ]
+   },
+   {
+    "heading": "Challenge",
+    "points": [
+     "Create a custom object with Label Offer, Object Name Offer and Record Name Offer Name. The Record Name Data Type is Auto Number, with Display Format OF-{0000} and Starting Number 1.",
+     "Add a Currency field with Field Label Offer Amount and Field Name Offer_Amount.",
+     "Add a Date field with Field Label Target Close Date and Field Name Target_Close_Date."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Data model",
+    "definition": "The collection of objects and fields in an app, describing how data is structured."
+   },
+   {
+    "term": "Object",
+    "definition": "A Salesforce database table that is a container for information. It also provides functionality such as an auto-generated page layout."
+   },
+   {
+    "term": "Field",
+    "definition": "A column on an object that stores one kind of information about a record."
+   },
+   {
+    "term": "Record",
+    "definition": "A row in an object, holding the data for one item, such as one property."
+   },
+   {
+    "term": "Standard object",
+    "definition": "An object included with Salesforce, such as Account, Contact, Lead or Opportunity."
+   },
+   {
+    "term": "Custom object",
+    "definition": "An object you create to store information specific to your company or industry."
+   },
+   {
+    "term": "Custom field",
+    "definition": "A field you create on a standard or custom object. Its API name ends in `__c`."
+   },
+   {
+    "term": "Identity field",
+    "definition": "An automatically generated, 18-character case-insensitive ID for each record. A 15-character case-sensitive version also exists."
+   },
+   {
+    "term": "System field",
+    "definition": "A read-only field that provides system information, such as `CreatedDate` or `LastModifiedDate`."
+   },
+   {
+    "term": "Formula field",
+    "definition": "A field whose value is calculated automatically from a formula you write."
+   },
+   {
+    "term": "Auto Number",
+    "definition": "A name data type that increments automatically for each new record, such as OF-0001."
+   },
+   {
+    "term": "Help text",
+    "definition": "Extra explanation shown to users about a field, useful for specialized or complicated customizations."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can map tables, columns and rows to objects, fields and records.",
+   "I can name the five object types and explain standard versus custom objects.",
+   "I can list the four field categories: identity, system, name and custom.",
+   "I can describe the Checkbox, Date/DateTime and Formula data types.",
+   "I know custom field API names end in `__c`.",
+   "I can outline the steps to create a custom object, a custom field and a record.",
+   "I can state the customization best practices: descriptive names, descriptions and help text, and required fields.",
+   "I can recall the Offer challenge settings."
+  ],
+  "quiz": [
+   {
+    "question": "In the Salesforce data model, what do database rows correspond to?",
+    "options": [
+     "Objects",
+     "Fields",
+     "Records",
+     "Tabs"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Tables are objects, columns are fields and rows are records. Objects are the tables and fields are the columns."
+   },
+   {
+    "question": "Which of these are standard objects?",
+    "options": [
+     "Account",
+     "Contact",
+     "Property (created by D'Angelo)",
+     "Opportunity"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "Account, Contact and Opportunity ship with Salesforce. Property is a custom object that D'Angelo creates."
+   },
+   {
+    "question": "What is the main reason DreamHouse needs a custom Property object?",
+    "options": [
+     "Salesforce has no standard way to track properties",
+     "Standard objects cannot have fields",
+     "Custom objects are free",
+     "Contacts cannot be stored in Salesforce"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Salesforce doesn't include a standard way to track properties. Custom objects store information specific to a company or industry."
+   },
+   {
+    "question": "What does a custom field's API name end with?",
+    "options": [
+     "__x",
+     "__c",
+     "__e",
+     "__r"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The `__c` suffix marks a custom field, such as `Price__c`."
+   },
+   {
+    "question": "Which describes the Identity field on a record?",
+    "options": [
+     "A read-only date field",
+     "An 18-character, case-insensitive value generated automatically",
+     "A text name entered by the user",
+     "A formula field"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The record ID is generated automatically and is 18 characters and case-insensitive. A 15-character case-sensitive version also exists."
+   },
+   {
+    "question": "Which are examples of system fields?",
+    "options": [
+     "CreatedDate",
+     "LastModifiedDate",
+     "LastModifiedById",
+     "Price__c"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "System fields are read-only and give information about the record. `Price__c` is a custom field."
+   },
+   {
+    "question": "Which field data type automatically calculates a value, such as an agent's commission?",
+    "options": [
+     "Checkbox",
+     "Date",
+     "Formula",
+     "Currency"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "A formula field is calculated automatically from a formula you write. A checkbox is yes/no and a date stores dates."
+   },
+   {
+    "question": "Which data type fits a simple yes/no value?",
+    "options": [
+     "Checkbox",
+     "DateTime",
+     "Formula",
+     "Auto Number"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "A checkbox field holds a yes/no value."
+   },
+   {
+    "question": "Which are recommended best practices when customizing?",
+    "options": [
+     "Use descriptive, unique names such as Condominium instead of Property2",
+     "Add descriptions and help text",
+     "Make important fields required",
+     "Give objects short, lazy names"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Descriptive names, descriptions and help text, and required fields improve clarity and data quality. Lazy names cause confusion."
+   },
+   {
+    "question": "In the challenge, what Display Format and Starting Number does the Offer object's Offer Name use?",
+    "options": [
+     "OF-{0000} and 1",
+     "Offer-{00} and 0",
+     "OF-{0000} and 100",
+     "Text and 1"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The Offer Name uses the Auto Number data type with Display Format OF-{0000} and Starting Number 1."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

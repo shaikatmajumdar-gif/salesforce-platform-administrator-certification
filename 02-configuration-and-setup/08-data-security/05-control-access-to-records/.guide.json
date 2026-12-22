@@ -1,0 +1,276 @@
+{
+ "guide": {
+  "overview": "This unit explains how Salesforce controls which individual records a user can see and edit. It covers the four record-level security controls (organization-wide defaults, role hierarchies, sharing rules, and manual sharing), how they layer on top of object permissions, and how to choose and set org-wide defaults. You apply this to the Recruiting app (Position is Public Read Only; Candidate, Job Application, and Review are Private). In the hands-on challenge, you create a Referral custom object and make its records visible only to the owner.",
+  "key_learnings": [
+   {
+    "heading": "Record-level security basics",
+    "points": [
+     "Record access determines which individual records users can view and edit in each object they already have access to.",
+     "Object permissions (from permission sets, permission set groups, and profile) set a user's baseline on an object. Record-level security controls access to records the user doesn't own.",
+     "Having create, read, or edit permission on an object does not mean the user can read or edit every record in it.",
+     "Record-level features add layers of increasing access, so you need to know which ones are configured to understand a user's access."
+    ]
+   },
+   {
+    "heading": "The four ways to control record access",
+    "points": [
+     "Organization-wide defaults: the default level of access users have to records they don't own. Use them to lock data down to the most restrictive level.",
+     "Role hierarchies: managers get access to the same records as their subordinates. Each role represents a level of data access a user or group needs.",
+     "Sharing rules: automatic exceptions to org-wide defaults for particular groups of users, giving access to records they don't own or can't normally see.",
+     "Manual sharing: record owners or users with sufficient permissions give read and edit access to users who don't have access any other way, using the Share button on the record.",
+     "The four are listed in order of increasing access. Start restrictive with org-wide defaults, then open access up with the other tools."
+    ]
+   },
+   {
+    "heading": "How the controls interact",
+    "points": [
+     "A user's baseline object permissions come from combined permission sets, permission set groups, and profile.",
+     "Access to records a user doesn't own is set first by org-wide defaults.",
+     "If org-wide defaults are anything less than Public Read/Write, the role hierarchy can open access back up for certain roles.",
+     "Sharing rules expand access to additional groups of users.",
+     "Each record owner can manually share individual records with other users using the Share button."
+    ]
+   },
+   {
+    "heading": "Organization-wide defaults",
+    "points": [
+     "Org-wide defaults set the baseline access to records a user doesn't own, and should represent the access of the most restricted user.",
+     "Org-wide defaults can never grant more access than the user's object permissions. They only modify those permissions for records the user doesn't own.",
+     "They can be set separately for each object and for internal vs. external users.",
+     "Private: only the record owner and users above them in the role hierarchy can view, edit, and report on the records.",
+     "Public Read Only: all users can view and report on records, but only the owner and users above them in the hierarchy can edit.",
+     "Public Read/Write: all users can view, edit, and report on all records.",
+     "Controlled by Parent: a user can view, edit, or delete a record if they can perform that action on the parent object record.",
+     "Sharing rules and role hierarchy can only grant additional access. They can't restrict access below the org-wide default."
+    ]
+   },
+   {
+    "heading": "Choosing a default: three questions",
+    "points": [
+     "Who is the most restricted user of this object?",
+     "Is there ever an instance of this object that this user shouldn't be allowed to see?",
+     "Is there ever an instance of this object that this user shouldn't be allowed to edit?",
+     "Recruiting example: standard employees are the most restricted users. They can see all Position records (hidden bonus fields don't matter for record access) but can't edit any, so Position is Public Read Only.",
+     "Candidate, Job Application, and Review records exist that some employees shouldn't see, so these are Private.",
+     "Review is the detail side of a master-detail relationship, so you can't set its default. It inherits the parent's setting, which is Private here."
+    ]
+   },
+   {
+    "heading": "Setting org-wide defaults",
+    "points": [
+     "From Setup, search Sharing Settings in Quick Find and select it.",
+     "Click Edit in the Organization-Wide Defaults area.",
+     "For each object, choose default internal access and default external access. In the example, external access is Private for all four recruiting objects.",
+     "Custom objects offer Private, Public Read Only, or Public Read/Write. Some standard objects have different options.",
+     "To stop the role hierarchy from automatically granting access, deselect Grant Access Using Hierarchies on a custom object that isn't Controlled by Parent. Then only the owner and users granted access through sharing features get access.",
+     "Click Save. Saving automatically runs sharing recalculation, and you get an email when it completes. Check status in View Setup Audit Trail."
+    ]
+   },
+   {
+    "heading": "Challenge summary",
+    "points": [
+     "Create a custom object with Label Referral, Plural Label Referrals, Object Name Referral, Record Name Referral Name, and Record Name Data Type Text.",
+     "Set the org-wide default for Referral to Private so records are visible only to the owner.",
+     "Optionally deselect Grant Access Using Hierarchies so users above the owner can't see records (this isn't checked)."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Record-level security",
+    "definition": "Controls that determine which individual records a user can view and edit within objects they have access to."
+   },
+   {
+    "term": "Organization-wide defaults (OWD)",
+    "definition": "The baseline level of access users have to records they don't own, set per object for internal and external users."
+   },
+   {
+    "term": "Role hierarchy",
+    "definition": "A structure that gives managers access to the same records as their subordinates."
+   },
+   {
+    "term": "Sharing rule",
+    "definition": "An automatic exception to org-wide defaults that gives particular groups of users access to records they don't own."
+   },
+   {
+    "term": "Manual sharing",
+    "definition": "Record owners or users with sufficient permissions share a single record with others via the Share button."
+   },
+   {
+    "term": "Private",
+    "definition": "Only the owner and users above them in the role hierarchy can view, edit, and report on the records."
+   },
+   {
+    "term": "Public Read Only",
+    "definition": "All users can view and report on records, but only the owner and users above them in the hierarchy can edit."
+   },
+   {
+    "term": "Public Read/Write",
+    "definition": "All users can view, edit, and report on all records."
+   },
+   {
+    "term": "Controlled by Parent",
+    "definition": "A user can view, edit, or delete a record if they can do the same on the parent record."
+   },
+   {
+    "term": "Grant Access Using Hierarchies",
+    "definition": "A checkbox on custom objects that lets the role hierarchy give access automatically. Deselect it to limit access to the owner and sharing-granted users."
+   },
+   {
+    "term": "Sharing recalculation",
+    "definition": "The process that automatically runs after org-wide defaults are updated to apply access changes to existing records."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "List the four record access controls in order: org-wide defaults, role hierarchies, sharing rules, manual sharing.",
+   "Explain that org-wide defaults lock data down and the other tools open it up.",
+   "Define Private, Public Read Only, Public Read/Write, and Controlled by Parent.",
+   "Remember org-wide defaults can't exceed object permissions, and sharing rules can't restrict access.",
+   "Apply the three questions to choose a default.",
+   "Explain why Review is automatically Private.",
+   "Know the Setup path to Sharing Settings and set internal and external defaults.",
+   "Know what Grant Access Using Hierarchies does.",
+   "Complete the Referral challenge with the Private default."
+  ],
+  "quiz": [
+   {
+    "question": "Which are the four ways to control access to records?",
+    "options": [
+     "Organization-wide defaults",
+     "Role hierarchies",
+     "Sharing rules",
+     "Manual sharing",
+     "Field-level security"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "The four record-level controls are org-wide defaults, role hierarchies, sharing rules, and manual sharing. Field-level security controls field visibility, not record access."
+   },
+   {
+    "question": "What should the org-wide default for an object represent?",
+    "options": [
+     "The access of the most privileged user",
+     "The access of the most restricted user",
+     "The access of the record owner",
+     "The access of administrators"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Org-wide defaults lock data down to the most restrictive level needed. Other tools then open access up."
+   },
+   {
+    "question": "Can an org-wide default give a user more access than their object permissions allow?",
+    "options": [
+     "Yes, Public Read/Write always lets users edit",
+     "No, org-wide defaults can never grant more than object permissions",
+     "Yes, but only for external users",
+     "Only for custom objects"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Object permissions are the baseline. Org-wide defaults only modify them for records the user doesn't own and can't exceed them."
+   },
+   {
+    "question": "Which org-wide default fits the Position object, where standard employees can view all positions but not edit any?",
+    "options": [
+     "Private",
+     "Public Read Only",
+     "Public Read/Write",
+     "Controlled by Parent"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Everyone may see every position, but no standard employee may edit one, so Public Read Only is right."
+   },
+   {
+    "question": "Why can't you set the org-wide default for the Review object?",
+    "options": [
+     "It's a standard object",
+     "It's the detail side of a master-detail relationship and inherits its parent's sharing setting",
+     "It has no owner",
+     "It's external only"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A detail record in a master-detail relationship automatically inherits its parent's sharing setting, so Review is Private."
+   },
+   {
+    "question": "Which statements about sharing rules are true?",
+    "options": [
+     "They can only grant additional access",
+     "They can restrict access below the org-wide default",
+     "They are automatic exceptions to org-wide defaults for groups of users",
+     "They are created by record owners using the Share button"
+    ],
+    "correct": [
+     0,
+     2
+    ],
+    "explanation": "Sharing rules are automatic exceptions that expand access. They can't restrict access, and the Share button is manual sharing."
+   },
+   {
+    "question": "Which setting makes a user able to view, edit, or delete a record only if they can do so on the parent record?",
+    "options": [
+     "Private",
+     "Public Read Only",
+     "Public Read/Write",
+     "Controlled by Parent"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Controlled by Parent ties access to the parent object's record access."
+   },
+   {
+    "question": "A custom object's org-wide default is Private, but you don't want managers above the owner to see records. What do you do?",
+    "options": [
+     "Deselect Grant Access Using Hierarchies",
+     "Create a sharing rule",
+     "Set it to Controlled by Parent",
+     "Use manual sharing"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Deselecting Grant Access Using Hierarchies stops the role hierarchy giving automatic access. Only the owner and users granted access through sharing features then see the records."
+   },
+   {
+    "question": "Where do you configure org-wide defaults?",
+    "options": [
+     "Setup > Sharing Settings > Edit in Organization-Wide Defaults",
+     "Setup > Profiles",
+     "Setup > Object Manager > Fields",
+     "Setup > Permission Set Groups"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Search Sharing Settings in Setup and click Edit in the Organization-Wide Defaults area."
+   },
+   {
+    "question": "What happens after you save changes to org-wide defaults?",
+    "options": [
+     "Nothing until you run a batch job",
+     "Sharing recalculation runs automatically and you get an email when it's done",
+     "Users must log out and back in",
+     "All sharing rules are deleted"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Updating org-wide defaults automatically runs sharing recalculation, and you're emailed when it completes. You can check status in View Setup Audit Trail."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

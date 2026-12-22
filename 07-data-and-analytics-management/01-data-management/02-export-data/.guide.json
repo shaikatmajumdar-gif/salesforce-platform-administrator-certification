@@ -1,0 +1,234 @@
+{
+ "guide": {
+  "overview": "This unit covers the two ways to export data from Salesforce: the in-browser Data Export Service and the separately installed Data Loader. It focuses on the Data Export Service. You will learn how it differs from Data Loader, how to run an export manually with Export Now, and how to schedule automatic exports. Exports come as CSV files in a zip archive. You can use them as a backup or to import data into another system.",
+  "key_learnings": [
+   {
+    "heading": "Two methods of exporting data",
+    "points": [
+     "Salesforce data is exported as a set of comma-separated values (CSV) files. You can use the files as a backup or import them into a different system.",
+     "Data Export Service is an in-browser service reached through the Setup menu. You don't install it.",
+     "Data Loader is a client application that you must install separately. You can run it through the user interface or the command line.",
+     "The command line option in Data Loader is useful for automating the export process or using APIs to integrate with another system."
+    ]
+   },
+   {
+    "heading": "Data Export Service frequency and edition limits",
+    "points": [
+     "You can export manually once every 7 days (weekly export) or once every 29 days (monthly export).",
+     "You can also export automatically at weekly or monthly intervals.",
+     "Weekly exports are available in Enterprise, Performance, and Unlimited Editions.",
+     "In Professional Edition and Developer Edition, you can generate backup files only every 29 days, or automatically at monthly intervals only."
+    ]
+   },
+   {
+    "heading": "Exporting data with the Data Export Service",
+    "points": [
+     "From Setup, enter `Data Export` in the Quick Find box. Then select Data Export and choose Export Now or Schedule Export.",
+     "Export Now prepares your files immediately. It is only available if enough time has passed since your last export.",
+     "Schedule Export runs the export automatically at the intervals your org allows.",
+     "Select the encoding for the export file.",
+     "Choose whether to include images, documents, attachments, and similar content.",
+     "Select Replace carriage returns with spaces to get spaces instead of carriage returns or line breaks in the export files. This is useful if you plan to use the files for importing or other integrations.",
+     "When scheduling, select the frequency (only available for organizations with monthly exports), the start and end dates, and the time of day.",
+     "Under Exported Data, choose the data types to include. Salesforce recommends Include all data if you are not familiar with the terminology for some data types.",
+     "Click Start Export or Save."
+    ]
+   },
+   {
+    "heading": "After the export runs",
+    "points": [
+     "Salesforce creates a zip archive of CSV files and emails you when it is ready.",
+     "Exports complete as soon as possible, but Salesforce can't guarantee the date and time of completion.",
+     "Large exports are broken into multiple files.",
+     "Download the zip file through the link in the email or by clicking Data Export in Setup.",
+     "Zip files are deleted 48 hours after the email is sent, so download them promptly."
+    ]
+   },
+   {
+    "heading": "Scenario: Get Cloudy",
+    "points": [
+     "Salesforce admin Chinua Toure automates weekly backups with the Data Export Service. He does this because data loss can have a serious financial impact on the business."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Data Export Service",
+    "definition": "An in-browser Salesforce service, accessed from Setup, that exports data manually or on a schedule as a zip archive of CSV files."
+   },
+   {
+    "term": "Data Loader",
+    "definition": "A client application you install separately. You can run it through the user interface or the command line, and it can automate exports or integrate through APIs."
+   },
+   {
+    "term": "CSV",
+    "definition": "Comma-separated values, the file format used for exported data."
+   },
+   {
+    "term": "Export Now",
+    "definition": "A Data Export option that prepares files immediately, if enough time has passed since the last export."
+   },
+   {
+    "term": "Schedule Export",
+    "definition": "A Data Export option that runs exports automatically at the allowed intervals, with start and end dates and a time of day."
+   },
+   {
+    "term": "Replace carriage returns with spaces",
+    "definition": "An export option that puts spaces in place of carriage returns or line breaks. It is useful for imports and integrations."
+   },
+   {
+    "term": "Include all data",
+    "definition": "The recommended Exported Data option if you are unfamiliar with the data type terminology."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Name the two export methods and say which one needs installing (Data Loader).",
+   "Recall the manual export gaps: 7 days for weekly, 29 days for monthly.",
+   "Know which editions get weekly exports: Enterprise, Performance, Unlimited.",
+   "Know that Professional and Developer Editions only get monthly intervals.",
+   "Follow the path: Setup > Quick Find `Data Export` > Export Now or Schedule Export.",
+   "Know the options to set: encoding, include images, documents and attachments, replace carriage returns, schedule details, and exported data types.",
+   "Remember that the result is a zip of CSV files and an email notification, and that the zip is deleted 48 hours after the email.",
+   "Remember that Salesforce can't guarantee when an export will complete."
+  ],
+  "quiz": [
+   {
+    "question": "The Data Export service:",
+    "options": [
+     "Can be operated through a command line.",
+     "Must be installed separately.",
+     "Must be installed by an actual wizard.",
+     "Is accessible through the Setup menu."
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Data Export Service is an in-browser service reached from Setup. The command line and separate installation describe Data Loader. The wizard option is a joke."
+   },
+   {
+    "question": "To export data manually using the Data Export service:",
+    "options": [
+     "From Setup, open Data Export and then select Export Now.",
+     "Install the Data Loader client application.",
+     "Grow a long beard and find a magical staff.",
+     "Open the Data Loader bin file in a command prompt and run the Extract All command."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "A manual export uses Setup > Data Export > Export Now. The other options involve Data Loader or are jokes, and none of them uses the Data Export Service."
+   },
+   {
+    "question": "Data Export’s Schedule Export option can be scheduled at the following intervals:",
+    "options": [
+     "Daily",
+     "Every other day",
+     "On Thursdays and twice on Tuesdays",
+     "Yearly",
+     "Monthly"
+    ],
+    "correct": [
+     4
+    ],
+    "explanation": "Schedule Export runs at monthly intervals. Weekly is also available in Enterprise, Performance, and Unlimited Editions, but it isn't one of the options listed. Daily, every other day, yearly, and the Tuesday option are not supported."
+   },
+   {
+    "question": "In what format does Salesforce deliver exported data?",
+    "options": [
+     "A zip archive of CSV files",
+     "A single XML file",
+     "An Excel workbook",
+     "A PDF report"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The export is a zip archive of comma-separated values (CSV) files. Large exports are split into multiple files."
+   },
+   {
+    "question": "How long after the notification email is sent are the export zip files deleted?",
+    "options": [
+     "24 hours",
+     "48 hours",
+     "7 days",
+     "29 days"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Zip files are deleted 48 hours after the email is sent. The 7 and 29 day figures are export frequency limits, not file retention."
+   },
+   {
+    "question": "Which editions can export weekly with the Data Export Service?",
+    "options": [
+     "Enterprise",
+     "Professional",
+     "Developer",
+     "Performance",
+     "Unlimited"
+    ],
+    "correct": [
+     0,
+     3,
+     4
+    ],
+    "explanation": "Weekly exports are available in Enterprise, Performance, and Unlimited Editions. Professional and Developer Editions are limited to every 29 days, or automatic monthly exports."
+   },
+   {
+    "question": "What does the Replace carriage returns with spaces option do?",
+    "options": [
+     "Removes all blank rows from the CSV files",
+     "Puts spaces instead of carriage returns or line breaks in the export files",
+     "Compresses the zip archive",
+     "Encrypts the exported data"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "It replaces carriage returns and line breaks with spaces. This is useful if you plan to use the files for importing or other integrations."
+   },
+   {
+    "question": "Which tool is a client application that must be installed separately and can be run from the command line to automate exports?",
+    "options": [
+     "Data Export Service",
+     "Data Loader",
+     "Export Now",
+     "Schedule Export"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Data Loader is installed separately and can run through the UI or the command line, which makes it useful for automation and API integration. The Data Export Service runs in the browser."
+   },
+   {
+    "question": "You are not familiar with the terminology for some data types in the Exported Data section. What does Salesforce recommend?",
+    "options": [
+     "Select only standard objects",
+     "Select Include all data",
+     "Skip the section and export nothing",
+     "Use Data Loader instead"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Salesforce recommends Include all data if you are unsure about the data type terminology. That way you don't leave anything out of the backup."
+   },
+   {
+    "question": "Why might Export Now be unavailable?",
+    "options": [
+     "The browser has no Data Loader installed",
+     "Not enough time has passed since your last export",
+     "You have selected Include all data",
+     "The zip file has already been downloaded"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Export Now is only available if enough time has passed since your last export. That is 7 days for weekly exports or 29 days for monthly exports."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

@@ -1,0 +1,238 @@
+{
+ "guide": {
+  "overview": "This unit explains field-level security (field permissions) in Salesforce. It is the second layer of the data access model, after object-level access and before record-level access. You learn why you would limit access to specific fields, how field permissions differ from page layouts, and how to set them in a single permission set. You also learn how to update one field across many permission sets in one go. The unit uses the Recruiting app example, for instance hiding a candidate's social security number from interviewers. The hands-on challenge is to create a permission set called Manage Job Applications.",
+  "key_learnings": [
+   {
+    "heading": "Why limit access to fields",
+    "points": [
+     "Field permissions (field-level security) control whether a user can see and edit the value of a particular field on an object.",
+     "They let you give users access to an object while restricting individual sensitive fields, such as a candidate's social security number, without hiding the whole object.",
+     "Field-level security is the second piece of the security puzzle, after object-level access. Record-level access is the final piece.",
+     "Recruiting app examples: on Position, hide minimum and maximum bonus from standard employees and interviewers. On Candidate, hide social security numbers from hiring managers and interviewers. On Job Application, make the Position and Candidate lookup fields read-only for hiring managers."
+    ]
+   },
+   {
+    "heading": "Field permissions vs. page layouts",
+    "points": [
+     "Page layouts only control field visibility on detail and edit pages.",
+     "Field permissions control field visibility everywhere in the app, including related lists, list views, reports and search results.",
+     "To be sure a user can't access a field, restrict it with field permissions for that object. No other shortcut gives the same level of protection."
+    ]
+   },
+   {
+    "heading": "Where and how to set field permissions",
+    "points": [
+     "You can apply field settings by modifying profiles or permission sets, or from the Field Accessibility menu in Setup.",
+     "Salesforce recommends permission sets and permission set groups for managing field permissions, as with object permissions.",
+     "Some field permissions are always enabled and can't be modified in permission sets or profiles.",
+     "After setting field-level security you can create page layouts to organize fields, verify users' access by checking field accessibility, and customize search layouts. Search layouts set the fields shown in search results, in lookup dialog search results, and in the key lists on tab home pages."
+    ]
+   },
+   {
+    "heading": "Set field permissions in one permission set",
+    "points": [
+     "From Setup, search for and select Permission Sets in Quick Find, then click New.",
+     "Enter a label and description (the example is Update Candidate Records) and select –None– for the license. Click Save.",
+     "In Find Settings, search for and select the object (Candidates) and click Edit.",
+     "Under Object Permissions, enable Read. Under Field Permissions, enable the needed field permissions, then click Save.",
+     "In the example, interviewers get Read and Edit on the Apex and C# checkboxes. They get Read only on Hire By date and hiring manager. They get no Read or Edit on SSN, email or phone.",
+     "You can then add the permission set to a permission set group or assign it directly to users."
+    ]
+   },
+   {
+    "heading": "Set field permissions for multiple permission sets",
+    "points": [
+     "Use this approach when you add a new field, or change access to existing fields, across many permission sets.",
+     "From Setup, open User Management Settings and enable Field-Level Security for Permission Sets during Field Creation if it isn't already enabled.",
+     "In Object Manager, select the object (Candidate), click Fields & Relationships, select the field (Job Category), and click Set Field-Level Security.",
+     "Update the field permissions for the available custom permission sets. You can select Permission sets with object permissions to show only sets with Create, Read, Edit or Delete access on the object. Then click Save.",
+     "Combining object, field and record-level controls gives a secure but flexible data access model."
+    ]
+   },
+   {
+    "heading": "Challenge summary",
+    "points": [
+     "Create a permission set with the label Manage Job Applications and API name `Manage_Job_Applications`, with license –None–.",
+     "Enable Read and Edit object permissions on Job Application.",
+     "Enable field permissions so assigned users can view all fields and edit all fields except Position and Candidate."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Field-level security (field permissions)",
+    "definition": "Settings that control whether a user can see and edit the value of a particular field on an object."
+   },
+   {
+    "term": "Permission set",
+    "definition": "A collection of settings and permissions that extends users' access. It is the recommended way to manage object and field permissions."
+   },
+   {
+    "term": "Permission set group",
+    "definition": "A group of permission sets that can be assigned together to users."
+   },
+   {
+    "term": "Page layout",
+    "definition": "Controls the organization and visibility of fields on detail and edit pages only. It does not secure fields elsewhere."
+   },
+   {
+    "term": "Field Accessibility",
+    "definition": "A Setup menu where you can view and apply field access settings and verify users' access to fields."
+   },
+   {
+    "term": "Search layout",
+    "definition": "Defines the fields that display in search results, lookup dialog search results, and the key lists on tab home pages."
+   },
+   {
+    "term": "Set Field-Level Security",
+    "definition": "A button on a field in Object Manager that updates the field's permissions across many permission sets at once."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain why you would limit access to specific fields.",
+   "I can explain how field permissions differ from page layouts.",
+   "I know field settings can be set in profiles, permission sets, or Field Accessibility, and that permission sets are recommended.",
+   "I can create a permission set and set object and field permissions.",
+   "I can update field permissions across multiple permission sets using Set Field-Level Security.",
+   "I know which User Management Settings option must be enabled for that.",
+   "I know the requirements of the Manage Job Applications challenge."
+  ],
+  "quiz": [
+   {
+    "question": "Which statement best describes the difference between page layouts and field permissions?",
+    "options": [
+     "Page layouts control field visibility everywhere, while field permissions only affect detail pages",
+     "Page layouts only control field visibility on detail and edit pages, while field permissions control it across the whole app, including reports and search",
+     "They are identical and interchangeable",
+     "Field permissions only affect reports"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Page layouts only affect detail and edit pages. Field permissions also apply to related lists, list views, reports and search results. The other options reverse or distort this."
+   },
+   {
+    "question": "What is the most reliable way to ensure a user cannot access a particular field?",
+    "options": [
+     "Remove it from the page layout",
+     "Restrict it using field permissions",
+     "Hide it from the search layout",
+     "Rename the field"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit says there are no other shortcuts that provide the same level of protection as field permissions. Removing a field from a layout still leaves it visible in reports, list views and so on."
+   },
+   {
+    "question": "Where can field-level security be set? (Select all that apply.)",
+    "options": [
+     "Profiles",
+     "Permission sets",
+     "The Field Accessibility menu in Setup",
+     "Email templates"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Field settings can be applied by modifying profiles or permission sets, or from the Field Accessibility menu. Email templates have no role in field security."
+   },
+   {
+    "question": "What does Salesforce recommend for managing field permissions?",
+    "options": [
+     "Profiles only",
+     "Permission sets and permission set groups",
+     "Page layouts",
+     "Manual sharing"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "As with object permissions, permission sets and permission set groups are recommended."
+   },
+   {
+    "question": "When creating the Update Candidate Records permission set, which license option is selected?",
+    "options": [
+     "Salesforce",
+     "Salesforce Platform",
+     "–None–",
+     "Chatter Free"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The steps say to select –None– for the license, which keeps the permission set usable with any user license."
+   },
+   {
+    "question": "In the Update Candidate Records example, which access do interviewers get on the Hire By date field?",
+    "options": [
+     "Read and Edit",
+     "Read only",
+     "No access",
+     "Edit only"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Interviewers can see Hire By date and the hiring manager name but not change them, so they get Read only."
+   },
+   {
+    "question": "Which setting must be enabled in User Management Settings so you can set field-level security on permission sets when creating a field?",
+    "options": [
+     "Enhanced Profile List Views",
+     "Field-Level Security for Permission Sets during Field Creation",
+     "Enable Field History",
+     "Restrict Field Access"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit instructs you to enable Field-Level Security for Permission Sets during Field Creation if it isn't already enabled."
+   },
+   {
+    "question": "You added a new field and want to update many permission sets at once. What do you do?",
+    "options": [
+     "Edit each permission set one by one",
+     "In Object Manager, open the field's Fields & Relationships entry and click Set Field-Level Security",
+     "Edit the page layout",
+     "Create a new profile"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Set Field-Level Security button on a field lets you update field permissions for multiple permission sets in one go."
+   },
+   {
+    "question": "For the Manage Job Applications challenge, which field permissions must be set?",
+    "options": [
+     "Read and edit all fields",
+     "Read all fields and edit all fields except Position and Candidate",
+     "Read only on all fields",
+     "Edit only Position and Candidate"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Assigned users can view all fields and edit all fields, except they can't edit Position and Candidate."
+   },
+   {
+    "question": "What is the final piece of the data access model after object and field-level security?",
+    "options": [
+     "Page layouts",
+     "Record-level access, specifying the individual records each user needs",
+     "Search layouts",
+     "Tab visibility"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit closes by saying the final piece is specifying the individual records each user needs access to."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

@@ -1,0 +1,210 @@
+{
+ "guide": {
+  "overview": "This unit introduces Schema Builder, a visual tool in Setup for viewing and editing your Salesforce data model. You learn to display existing objects and their relationships on a canvas, auto-arrange them, and create a new custom object and custom fields by dragging elements onto the canvas. It is especially useful for designing and understanding complex data models, such as the DreamHouse app's Contact, Favorite, Offer and Property objects. The hands-on challenge asks you to create a Text Area field labeled Street Address (API name `Street_Address`) that is always required.",
+  "key_learnings": [
+   {
+    "heading": "What Schema Builder is and why use it",
+    "points": [
+     "Schema Builder is a tool that lets you visualize and edit your data model.",
+     "It is useful for designing and understanding complex data models.",
+     "It is handy for introducing your Salesforce customizations to a co-worker or explaining how data flows through your system.",
+     "You can create objects and fields in this visual interface if you want to design your system and revise customizations on the spot.",
+     "Learning objectives: describe the advantages of Schema Builder, create a schema for a given object model, add a custom object, and add a custom field."
+    ]
+   },
+   {
+    "heading": "Viewing your data model",
+    "points": [
+     "From Setup, search for and click Schema Builder in the Quick Find box.",
+     "In the left panel, click Clear All to remove everything from the canvas.",
+     "Check the objects you want to see (in the example: Contact, Favorite, Offer and Property).",
+     "Click Auto-Layout to arrange the objects and show their relationships.",
+     "You can drag objects around the canvas. This does not change your objects or relationships; it only helps you visualize the model."
+    ]
+   },
+   {
+    "heading": "Creating an object",
+    "points": [
+     "In the left sidebar, click the Elements tab.",
+     "Click Object and drag it onto the canvas.",
+     "Enter information about the object, then click Save.",
+     "The new object appears in Schema Builder and also in Object Manager, just like the Property, Offer and Favorite objects."
+    ]
+   },
+   {
+    "heading": "Creating fields",
+    "points": [
+     "Creating fields is just like creating objects: from the Elements tab, choose a field type and drag it onto the object.",
+     "You can create relationship fields, formula fields and normal fields in Schema Builder.",
+     "Fill out the details of the field and click Save."
+    ]
+   },
+   {
+    "heading": "Challenge",
+    "points": [
+     "Data Type: Text Area.",
+     "Field Label: Street Address; Field Name: `Street_Address`.",
+     "Select Always require a value in this field in order to save a record."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Schema Builder",
+    "definition": "A Setup tool that lets you visualize and edit your data model, including objects, fields and relationships."
+   },
+   {
+    "term": "Elements tab",
+    "definition": "The tab in the Schema Builder left sidebar with objects and field types that you drag onto the canvas."
+   },
+   {
+    "term": "Auto-Layout",
+    "definition": "A Schema Builder button that automatically arranges the selected objects on the canvas."
+   },
+   {
+    "term": "Clear All",
+    "definition": "A Schema Builder left-panel option that removes all objects from the canvas so you can select just the ones you want."
+   },
+   {
+    "term": "Canvas",
+    "definition": "The Schema Builder area where objects and relationships are displayed and where you drop new elements."
+   },
+   {
+    "term": "Object Manager",
+    "definition": "The Setup area where you can also see objects created in Schema Builder."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain what Schema Builder is and its advantages.",
+   "I can open Schema Builder from Setup and use Clear All, object checkboxes and Auto-Layout.",
+   "I know that dragging objects does not change relationships.",
+   "I can create a custom object using the Elements tab.",
+   "I can create relationship, formula and normal fields by dragging them onto an object.",
+   "I know the challenge field: Text Area, Street Address, `Street_Address`, required."
+  ],
+  "quiz": [
+   {
+    "question": "Which statement best describes Schema Builder?",
+    "options": [
+     "A tool to visualize and edit your data model",
+     "A tool for writing Apex code",
+     "A tool for importing data",
+     "A tool for creating reports"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Schema Builder lets you visualize and edit your data model. It is not for code, data import or reporting."
+   },
+   {
+    "question": "How do you open Schema Builder?",
+    "options": [
+     "From Setup, search for Schema Builder in Quick Find",
+     "From the App Launcher only",
+     "From the Developer Console",
+     "From the Reports tab"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Go to Setup and search for Schema Builder in the Quick Find box."
+   },
+   {
+    "question": "What does dragging objects around the Schema Builder canvas do?",
+    "options": [
+     "Changes the relationships between them",
+     "Deletes the objects",
+     "Only changes the visual layout, not the objects or relationships",
+     "Moves them to another org"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Moving objects only helps you visualize the model; it doesn't change objects or relationships."
+   },
+   {
+    "question": "Which steps display Contact, Favorite, Offer and Property in the example?",
+    "options": [
+     "Click Clear All, check the objects, click Auto-Layout",
+     "Click Save, then Auto-Layout",
+     "Drag Object from Elements, then Clear All",
+     "Open Object Manager and click Auto-Layout"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Clear All, check the desired objects, then Auto-Layout arranges them."
+   },
+   {
+    "question": "How do you create a custom object in Schema Builder?",
+    "options": [
+     "Elements tab, drag Object onto the canvas, enter details, Save",
+     "Click Auto-Layout and type a name",
+     "Use Object Manager only",
+     "Drag a field onto the canvas"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Use the Elements tab, drag Object onto the canvas, fill in the details and click Save."
+   },
+   {
+    "question": "Which field kinds can you create in Schema Builder?",
+    "options": [
+     "Relationship fields",
+     "Formula fields",
+     "Normal fields",
+     "None of these"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The unit notes you can create relationship, formula and normal fields."
+   },
+   {
+    "question": "After creating an object in Schema Builder, where else does it appear?",
+    "options": [
+     "Object Manager",
+     "Nowhere else",
+     "Only in the Developer Console",
+     "Only in Reports"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "It shows up in Object Manager just like the Property, Offer and Favorite objects."
+   },
+   {
+    "question": "Which settings does the challenge require for the new field?",
+    "options": [
+     "Text Area, label Street Address, name Street_Address, required",
+     "Text, label Address, optional",
+     "Number, label Street, required",
+     "Text Area, label Street Address, not required"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The challenge needs a Text Area field with label Street Address, name `Street_Address`, and the always-require-a-value option selected."
+   },
+   {
+    "question": "How do you add a field to an object in Schema Builder?",
+    "options": [
+     "Drag a field type from the Elements tab onto the object",
+     "Click Clear All",
+     "Drag the object onto another object",
+     "Use Auto-Layout"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Choose a field type on the Elements tab and drag it onto the object, then fill details and Save."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

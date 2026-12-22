@@ -1,0 +1,234 @@
+{
+ "guide": {
+  "overview": "This unit shows how to build a custom Lightning Experience Home page in Lightning App Builder and roll it out to users. You create a Home page from the Standard Home Page template, rearrange standard components (Assistant, Performance, Today's Events, Key Deals, Today's Tasks), save it, activate it, and assign it to an app and profile combination (the Sales app and the System Administrator profile). You also learn the three activation options (org default, app default, app and profile) and the difference between a page copied from the standard page and one created from scratch. The challenge asks you to build a Home page labeled Sales Home (API name `Sales_Home`) and assign it to the Sales app and the Custom: Sales Profile profile. Use a brand-new Trailhead Playground, because an existing org can cause problems completing the badge.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives and setup",
+    "points": [
+     "After this unit you can create a custom Home page for Lightning Experience users, assign different Home pages to different profiles, and set the default Home page.",
+     "Use a brand-new Trailhead Playground. To create one, scroll to the bottom of the page, click the three dots next to Launch, and select Create a Trailhead Playground. It typically takes 3-4 minutes.",
+     "Using an existing org or playground can cause problems completing the badge."
+    ]
+   },
+   {
+    "heading": "Ways to create a custom Home page",
+    "points": [
+     "You can create a custom Home page from scratch using a template, clone it from another custom Home page, or edit a page from the Home tab in a Lightning app.",
+     "To edit an existing page, click the gear icon on the Home page and select Edit Page. If a customized page is already active, Edit Page opens that page.",
+     "You can customize the page for different types of users. You can assign custom pages to different apps and to app-and-profile combinations.",
+     "The first time you select Edit Page, Salesforce makes a copy of the standard page, and you edit that copy in Lightning App Builder. Copies keep a reference to the standard page, so Salesforce can upgrade them with new capabilities automatically.",
+     "A page created from scratch is fully owned by you. New page capabilities that Salesforce rolls out do not appear automatically."
+    ]
+   },
+   {
+    "heading": "Building the page in Lightning App Builder",
+    "points": [
+     "From Setup, enter App Builder in Quick Find and click Lightning App Builder.",
+     "Click New, select Home Page, then click Next. In the wizard, name the page, choose the Standard Home Page template, and click Done.",
+     "The components pane lists all standard components available for a Home page, plus any custom components installed in your org.",
+     "In the unit, you drag Assistant to the top-right region, Performance to the top-left, Today's Events to the lower left, and Key Deals to the lower right. You add Today's Tasks above the Assistant. Then you click Save.",
+     "Saving is not enough. Lightning pages must be activated before users can see them.",
+     "If the page isn't ready, click Not Yet to save and return to the App Builder. You can activate later with the Activation button in the toolbar."
+    ]
+   },
+   {
+    "heading": "Activating and assigning the page",
+    "points": [
+     "When you activate a Home page you have three options: make it the default for everyone in the org, make it the default for an app, or assign it to one or more app and profile combinations.",
+     "App and profile assignment gives users a page designed for their role.",
+     "Steps: click App and Profile, then Assign to Apps and Profiles. Select the Sales app and click Next. Select the System Administrator profile and click Next. Review the assignment and click Save.",
+     "After this, all System Administrator users see the new page while working in the Sales app.",
+     "To verify, go to the Home page of the Sales app in Lightning Experience and compare it with the standard default Home page. Some components are in new places."
+    ]
+   },
+   {
+    "heading": "Challenge requirements",
+    "points": [
+     "Create a Home page. Label: Sales Home. Template: Standard Home Page. API name: `Sales_Home`.",
+     "Include the components Performance, Assistant, Today's Tasks, and Key Deals.",
+     "Activate the page with app assignment Sales and profile assignment Custom: Sales Profile."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Lightning App Builder",
+    "definition": "The point-and-click tool in Setup for building Lightning pages, including Home pages, by dragging components onto a template."
+   },
+   {
+    "term": "Standard Home Page template",
+    "definition": "The template used to create the Home page in this unit. It has regions where you place components."
+   },
+   {
+    "term": "Activation",
+    "definition": "Making a saved Lightning page visible to users. A saved but inactive page is not seen by users."
+   },
+   {
+    "term": "App and Profile assignment",
+    "definition": "An activation option that assigns a Home page to specific app and profile combinations, so users in a given role see a page designed for them."
+   },
+   {
+    "term": "Org default",
+    "definition": "An activation option that makes the Home page the default for everyone in the org."
+   },
+   {
+    "term": "App default",
+    "definition": "An activation option that makes the Home page the default for a particular app."
+   },
+   {
+    "term": "Page copy",
+    "definition": "A page made by choosing Edit Page on the standard page. It keeps a reference to the standard page, so Salesforce can upgrade it with new capabilities."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can name three ways to create a custom Home page.",
+   "I can explain the difference between a copy of the standard page and a page created from scratch.",
+   "I can list the steps to open Lightning App Builder and create a Home page from the Standard Home Page template.",
+   "I know that a page must be activated, not just saved, before users can see it.",
+   "I can name the three activation options: org default, app default, and app and profile.",
+   "I can walk through assigning a page to the Sales app and a profile.",
+   "I remember the challenge values: label Sales Home, API name `Sales_Home`, components Performance, Assistant, Today's Tasks and Key Deals, and assignment to the Sales app and Custom: Sales Profile.",
+   "I know to use a brand-new Trailhead Playground."
+  ],
+  "quiz": [
+   {
+    "question": "After you save a new Home page in Lightning App Builder, what must you do so users can see it?",
+    "options": [
+     "Nothing, saved pages are visible immediately",
+     "Activate it",
+     "Clone it",
+     "Export it"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Lightning pages must be activated before users can see them. Saving alone does not make the page visible."
+   },
+   {
+    "question": "Which are valid activation options for a Home page? (Select all that apply.)",
+    "options": [
+     "Default for everyone in the org",
+     "Default for an app",
+     "Assignment to app and profile combinations",
+     "Assignment to a single record"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The unit lists three options: org default, app default, and app and profile combinations. Assignment to a single record is not a Home page option."
+   },
+   {
+    "question": "What is true about a Home page created by selecting Edit Page on the standard page for the first time?",
+    "options": [
+     "It is created from scratch and never changes",
+     "It is a copy that retains a reference to the standard page, so Salesforce can upgrade it",
+     "It cannot be edited",
+     "It is deleted when activated"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Copies of the standard page keep a reference to it, so Salesforce can add new capabilities to them. Pages built from scratch don't get these upgrades automatically."
+   },
+   {
+    "question": "Which statement about pages created from scratch is correct?",
+    "options": [
+     "They automatically receive new Salesforce page capabilities",
+     "You own them fully, and new capabilities don't appear automatically",
+     "They can't be assigned to profiles",
+     "They only work in Salesforce mobile"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A page built from scratch is owned completely by you. New capabilities Salesforce releases do not appear on it automatically."
+   },
+   {
+    "question": "What is the first navigation step to open Lightning App Builder?",
+    "options": [
+     "From Setup, enter App Builder in Quick Find and click Lightning App Builder",
+     "Open the Sales app and press Edit",
+     "Open Object Manager",
+     "Open the App Launcher and search Home"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit says to use Setup, then Quick Find with App Builder, then click Lightning App Builder."
+   },
+   {
+    "question": "Which of these is NOT a way to create a custom Home page?",
+    "options": [
+     "From scratch using a template",
+     "Clone another custom Home page",
+     "Edit a page from the Home tab in a Lightning app",
+     "Convert a Visualforce email template"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "The three ways are: create from scratch with a template, clone another custom Home page, or edit from the Home tab in a Lightning app."
+   },
+   {
+    "question": "In the unit's assignment, which app and profile get the New Home Page?",
+    "options": [
+     "Service app and Standard User",
+     "Sales app and System Administrator",
+     "Sales app and Custom: Sales Profile",
+     "Marketing app and System Administrator"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The walkthrough assigns the page to the Sales app and the System Administrator profile. The Custom: Sales Profile is used in the challenge, not the walkthrough."
+   },
+   {
+    "question": "What are the requirements of the challenge? (Select all that apply.)",
+    "options": [
+     "Label Sales Home with API name Sales_Home",
+     "Standard Home Page template",
+     "Components Performance, Assistant, Today's Tasks, Key Deals",
+     "Assigned to Sales app and Custom: Sales Profile"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "All four are part of the challenge: label and API name, the template, the four components, and activation for the Sales app and Custom: Sales Profile."
+   },
+   {
+    "question": "Why does the unit recommend a brand-new Trailhead Playground?",
+    "options": [
+     "Existing orgs can cause problems completing the badge",
+     "Existing orgs can't use Lightning App Builder",
+     "New playgrounds have more storage",
+     "It is required to activate pages"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit says that using an existing org or playground can run into problems completing the badge."
+   },
+   {
+    "question": "What does the Not Yet button do in the activation prompt?",
+    "options": [
+     "Deletes the page",
+     "Saves the page and returns you to the App Builder without activating",
+     "Activates it for the Sales app only",
+     "Assigns it to the System Administrator profile"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Not Yet saves the page and returns you to App Builder, which is useful when you aren't ready to make it public. You can activate it later with the Activation button."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

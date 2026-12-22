@@ -1,0 +1,250 @@
+{
+ "guide": {
+  "overview": "This unit shows how the Salesforce platform speeds up a business by replacing manual, scattered work with streamlined and automated processes. It uses the fictional Dreamhouse Realty to show a \"high impact, low effort\" first project (a custom property object, a screen flow and a Prompt Builder template). It then covers use cases in HR, IT, Finance, Product, Supply Chain and Ops, and lists the traits that make a process a good early candidate for the platform.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives",
+    "points": [
+     "Describe sample use cases for the platform.",
+     "Explain why the platform is useful across multiple departments, not only Sales."
+    ]
+   },
+   {
+    "heading": "High impact, low effort",
+    "points": [
+     "When you start building on the platform, tackle projects with a big impact that are easy to implement.",
+     "Dreamhouse problem: brokers like Michelle add properties in different ways. Some import data from outside sources and some create listing records by hand. This gives inconsistent formatting (such as price or square footage) and a lot of missing information.",
+     "Solution: D'Angelo (the admin) already built a custom property object with fields for each property's details. He then uses Flow Builder to create a screen flow for new listings. The flow captures all the details, minimizes missing information and standardizes formatting.",
+     "He then uses Prompt Builder, a low-code AI builder that is part of Salesforce's generative AI tools. It creates custom AI prompts grounded in Dreamhouse and customer data and sends them to large language models (LLMs). The prompts can generate things like personalized emails or customer service replies.",
+     "D'Angelo's prompt template generates customized emails about new properties for potential buyers. The emails are based on the property preferences each buyer has discussed with their broker.",
+     "Many Salesforce generative AI features are not enabled in regular Trailhead Playgrounds. Use the Quick Start: Prompt Builder module for hands-on practice.",
+     "One custom object plus low-code and generative AI tools can change how an organization collaborates."
+    ]
+   },
+   {
+    "heading": "What to look for in a good early project",
+    "points": [
+     "Heavy email collaboration.",
+     "Reliance on spreadsheets.",
+     "Shared local documents.",
+     "Time-intensive, repetitive manual steps.",
+     "Impact on only a few departments. This keeps the number of stakeholders small while you are still learning."
+    ]
+   },
+   {
+    "heading": "HR use case",
+    "points": [
+     "Julian in HR has hundreds of applications for dozens of openings. He also has to arrange training and hardware requests for new hires.",
+     "D'Angelo can build a custom app that streamlines and automates hiring and onboarding. It can list job openings, store applicants for each opening, send automated reminders to hiring managers, store orientation and training plans, manage equipment orders and track employee time off.",
+     "Apps built on the platform are available in the Salesforce mobile app, so HR reps can work from the office or a recruiting fair.",
+     "Flow Builder and generative AI work in any platform app. Prompt Builder can summarize candidate information, generate activities for prospective hires and create AI-generated outreach emails."
+    ]
+   },
+   {
+    "heading": "IT use case",
+    "points": [
+     "Regina in IT is swamped with tickets. D'Angelo can build the IT ticketing system in the same place as the CRM.",
+     "Benefits: all users and their information are already there, you can track cases per user, and it promotes collaboration between IT and employees.",
+     "Ways to streamline IT: reports and dashboards to aggregate and analyze requests, confirmation emails when requests are received, completed or updated, flows to queue requests and route them to the right team, screen flows to capture employee requests and build a knowledge base of common issues, and tracking of employee hardware assets.",
+     "The result is happier users, and IT has more time to build infrastructure instead of maintaining a separate system."
+    ]
+   },
+   {
+    "heading": "Use cases for other departments",
+    "points": [
+     "Finance: budget management, contract management, pricing.",
+     "Product: warranty management, preproduction testing, product ideas and innovation.",
+     "Supply Chain: procurement, vendor management, logistics.",
+     "Ops: asset and facilities management, merger and acquisition enablement, business agility.",
+     "For more inspiration, see the Salesforce Platform Customer Showcase in Resources."
+    ]
+   },
+   {
+    "heading": "Resources",
+    "points": [
+     "Salesforce Customer Stories: Salesforce Platform Customer Showcase.",
+     "Trailhead: Flow Builder Basics, Screen Flows and Prompt Builder Basics.",
+     "Salesforce Help: Einstein Generative AI Glossary of Terms."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Flow Builder",
+    "definition": "The tool used to build flows that automate processes. In this unit it builds a screen flow for creating new property listings."
+   },
+   {
+    "term": "Screen flow",
+    "definition": "A flow with screens that guide users through entering data, such as a new property listing, in a consistent format."
+   },
+   {
+    "term": "Prompt Builder",
+    "definition": "A low-code AI builder, part of Salesforce's generative AI tools. It creates prompt templates grounded in Salesforce and customer data and sends them to LLMs."
+   },
+   {
+    "term": "Large language model (LLM)",
+    "definition": "The AI model that receives the prompts from Prompt Builder and generates text such as emails or replies."
+   },
+   {
+    "term": "Custom object",
+    "definition": "An object created for your own data needs, such as the Dreamhouse property object, with fields for each detail."
+   },
+   {
+    "term": "High impact, low effort",
+    "definition": "The approach of choosing early projects that make a big difference but are easy to implement."
+   },
+   {
+    "term": "Dreamhouse Realty",
+    "definition": "The fictional real estate company used in Trailhead examples. Its admin is D'Angelo and its broker is Michelle."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain what \"high impact, low effort\" means and give the Dreamhouse property example.",
+   "I can name the five traits of a good early project.",
+   "I can say what Flow Builder screen flows and Prompt Builder each do.",
+   "I can list what an HR app can do.",
+   "I can list ways to streamline IT on the platform.",
+   "I can match use cases to Finance, Product, Supply Chain and Ops."
+  ],
+  "quiz": [
+   {
+    "question": "When identifying processes to bring into Salesforce, what are some things to look for?",
+    "options": [
+     "Manual processes with numerous steps",
+     "Documents shared on local directories",
+     "Teams relying on spreadsheets to run the business",
+     "A, B, and C",
+     "A and C"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Good candidates include time-intensive manual steps, shared local documents and reliance on spreadsheets. All three listed items are traits, so \"A, B, and C\" is correct and \"A and C\" leaves one out."
+   },
+   {
+    "question": "What are three use cases for Finance on the Salesforce platform?",
+    "options": [
+     "Help desk, Pricing, Facilities management",
+     "Vendor management, Transportation, Contract management",
+     "Budget management, Pricing, Contract management",
+     "Identity management, Billing management, Budget management."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Finance use cases are budget management, contract management and pricing. Help desk is IT, facilities management is Ops, and vendor management and logistics are Supply Chain."
+   },
+   {
+    "question": "Which tool did D'Angelo use to create a workflow that standardizes how brokers enter new property listings?",
+    "options": [
+     "Prompt Builder",
+     "Flow Builder",
+     "Report Builder",
+     "Einstein Glossary"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "He used Flow Builder to create a screen flow for new listings. Prompt Builder generates AI content such as emails, not the data-entry workflow."
+   },
+   {
+    "question": "What does Prompt Builder do?",
+    "options": [
+     "Creates custom AI prompts grounded in company and customer data that communicate with LLMs",
+     "Imports property data from spreadsheets",
+     "Builds mobile apps without any configuration",
+     "Creates dashboards of IT tickets"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Prompt Builder is a low-code AI builder that creates prompt templates grounded in Dreamhouse and customer data and sends them to LLMs to generate content such as personalized emails."
+   },
+   {
+    "question": "Which are traits of a good early project on the platform? Select all that apply.",
+    "options": [
+     "Heavy email collaboration",
+     "Reliance on spreadsheets",
+     "Impact on many departments with many stakeholders",
+     "Time-intensive, repetitive manual steps"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "Email collaboration, spreadsheets and repetitive manual steps are all good signs. Early projects should affect only a few departments, which keeps stakeholders to a minimum while you learn."
+   },
+   {
+    "question": "Which is a benefit of building an IT ticketing system in the same place as your CRM?",
+    "options": [
+     "Users and their information are already there",
+     "It removes the need for any reports",
+     "It works only on desktop",
+     "It stops employees from submitting requests"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "All users and their information are already in Salesforce, so you can track cases per user and encourage collaboration between IT and employees."
+   },
+   {
+    "question": "Which of these can a custom HR app on the platform do? Select all that apply.",
+    "options": [
+     "Store applicants for each job opening",
+     "Send automated reminders to hiring managers",
+     "Track employee time off",
+     "Replace the need for a mobile app on every device"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The HR app can list openings, store applicants, send reminders, store training plans, manage equipment orders and track time off. Apps are available in the Salesforce mobile app, but the unit does not say they replace it."
+   },
+   {
+    "question": "Which department's use cases are procurement, vendor management and logistics?",
+    "options": [
+     "Finance",
+     "Product",
+     "Supply Chain",
+     "Ops"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Procurement, vendor management and logistics are Supply Chain use cases. Ops covers asset and facilities management, M&A enablement and business agility."
+   },
+   {
+    "question": "Why did Dreamhouse brokers have trouble describing properties accurately to clients?",
+    "options": [
+     "Properties were entered inconsistently, with varying formats and missing information",
+     "The platform could not store property data",
+     "Brokers had no mobile access",
+     "Too many AI prompts were created"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Brokers imported data or created records by hand, which led to inconsistent formatting of details like price and square footage, and to missing information."
+   },
+   {
+    "question": "Which is NOT listed as a way to streamline IT with the platform?",
+    "options": [
+     "Flows to queue and route incoming requests",
+     "Screen flows to build a knowledge base of common issues",
+     "Tracking employee hardware assets",
+     "Managing job openings and applicants"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Managing job openings and applicants is an HR use case. The other three are listed IT uses."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

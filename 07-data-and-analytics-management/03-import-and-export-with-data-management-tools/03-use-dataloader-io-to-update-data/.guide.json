@@ -1,0 +1,209 @@
+{
+ "guide": {
+  "overview": "This unit is a short hands-on project (about 15 minutes). You use Dataloader.io to update the Account records you exported in the previous step. You fill in the blank Site column of the exported CSV with data from an account-site file and save it as a new CSV named Updated Account Site Import. Then you run an Update import task on the Account object in Dataloader.io. Finally, you build a list view in Salesforce to confirm that the 11 updated accounts now have Account Sites. The unit ends with a +100 point challenge.",
+  "key_learnings": [
+   {
+    "heading": "Goal and scenario",
+    "points": [
+     "You update the records you exported in the previous step. The aim is to fill in site information for the companies on the list, so the sales team can identify them by region.",
+     "The tool is Dataloader.io, a web-based data tool. You use an Update operation, not an Insert."
+    ]
+   },
+   {
+    "heading": "Prepare the CSV file",
+    "points": [
+     "Open the account-site file and save it to your Desktop. Keep it and the Accounts Export file (from the previous step) open.",
+     "Copy the Account Site column from the account-site file and paste it into the blank Site column of the Accounts Export file.",
+     "Save the Accounts Export as a CSV with a different name: Updated Account Site Import.",
+     "Windows (Excel): File > Save As, keep the type CSV (Comma delimited) (*.csv), name the file Updated Account Site Import, save it to the desktop, and click Yes if prompted. Close both files.",
+     "On an international computer, Excel may not use commas as the delimiter. Check the delimiter by opening the file in Notepad or an equivalent. A tab-delimited txt file is also possible.",
+     "Mac (Numbers): File > Export To > CSV…, click Next…, set Save As to Updated Account Site Import and Where to Desktop, click Export, then close Numbers and the file.",
+     "Google Sheets: File > Rename to Updated Account Site Import, then File > Download > Comma Separated Value (.csv), and make sure the file is on your desktop."
+    ]
+   },
+   {
+    "heading": "Run the update in Dataloader.io",
+    "points": [
+     "Click NEW TASK and select IMPORT. Select Update, then choose Account from the Object list and click Next.",
+     "Click Upload CSV, choose the Updated Account Site Import file from your desktop, and click Open.",
+     "Check that the data maps correctly to the existing fields. Any errors are prominently denoted.",
+     "Click Next, then Save & Run, then Run.",
+     "The update succeeded when Dataloader.io shows 11 successes, 0 errors. You can then close the Dataloader.io window."
+    ]
+   },
+   {
+    "heading": "View the results with a list view",
+    "points": [
+     "Open the App Launcher, select Sales, and click the Accounts tab.",
+     "Click List View Controls and select New. Enter Accounts Modified Today as the List Name and select Only I can see this list view. Click Save.",
+     "Add a first filter: Field Last Modified Date, Operator equals, with today as the value. Click Done.",
+     "Click Add Filter again and set Field = Account Site, Operator = not equal to, and Value left blank. The blank value is deliberate. It filters out accounts that have no Account Site. Click Done, then Save.",
+     "The 11 accounts you updated today should be listed, and all of them should now have Account Sites."
+    ]
+   },
+   {
+    "heading": "Wrap-up",
+    "points": [
+     "By the end of the project you have used the Data Import Wizard and Dataloader.io to import, export, and update records, including some field mapping.",
+     "The unit also includes a Trail Together video that starts at 18:32, and a Challenge worth +100 points."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Dataloader.io",
+    "definition": "A web-based data tool used here to import, export, and update Salesforce records from CSV files."
+   },
+   {
+    "term": "Update operation",
+    "definition": "An import operation that modifies existing records. It matches them by ID, so it does not create new ones."
+   },
+   {
+    "term": "CSV",
+    "definition": "Comma-separated values file format. Dataloader.io imports use this format."
+   },
+   {
+    "term": "Account Site",
+    "definition": "An Account field that records a location or region for the company. The `Site` column in the export maps to it."
+   },
+   {
+    "term": "List view",
+    "definition": "A filtered list of records in Salesforce. Here it is used to verify the update."
+   },
+   {
+    "term": "Save & Run",
+    "definition": "The Dataloader.io button that saves the task and leads to the Run step, which executes the import."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can prepare the CSV by pasting the Account Site column into the Site column and saving it as Updated Account Site Import.",
+   "I can name the steps in Dataloader.io: NEW TASK > IMPORT > Update > Account > Upload CSV > check mapping > Next > Save & Run > Run.",
+   "I know a successful result is 11 successes, 0 errors.",
+   "I can build the Accounts Modified Today list view with its two filters.",
+   "I understand why the Account Site filter value is left blank."
+  ],
+  "quiz": [
+   {
+    "question": "Which Dataloader.io operation do you choose when you import the Updated Account Site Import file?",
+    "options": [
+     "Insert",
+     "Update",
+     "Delete",
+     "Export"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The records already exist because you exported them earlier. You are changing their Site values, so you select Update. Insert would create duplicates."
+   },
+   {
+    "question": "Which object do you select from the Object list for this task?",
+    "options": [
+     "Contact",
+     "Lead",
+     "Account",
+     "Opportunity"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The exported records are Accounts, and the Site information is stored on the Account."
+   },
+   {
+    "question": "What result shows that the update ran successfully?",
+    "options": [
+     "0 successes, 11 errors",
+     "11 successes, 0 errors",
+     "5 successes, 6 errors",
+     "The window closes by itself"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The project states that the data has been updated when 11 successes, 0 errors is displayed."
+   },
+   {
+    "question": "What do you do with the Accounts Export file before importing it?",
+    "options": [
+     "Delete the Id column",
+     "Paste the Account Site column from the account-site file into the blank Site column, and save it as a CSV with a new name",
+     "Convert it to XML",
+     "Upload it unchanged"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Site column is blank in the export. You fill it from the account-site file and save the result as Updated Account Site Import in CSV format."
+   },
+   {
+    "question": "Why is the Value left blank in the Account Site \"not equal to\" filter?",
+    "options": [
+     "It is a mistake in the instructions",
+     "So the list shows only accounts that have an Account Site, because blank ones are filtered out",
+     "So all accounts are deleted",
+     "So that the filter is ignored"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "\"Not equal to\" blank excludes accounts with no Account Site. This leaves only the accounts that now have one."
+   },
+   {
+    "question": "Which filters make up the Accounts Modified Today list view? Select all that apply.",
+    "options": [
+     "Last Modified Date equals today",
+     "Account Site not equal to (blank)",
+     "Industry equals Technology",
+     "Created By equals Admin"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "The list uses two filters: Last Modified Date equals today, and Account Site not equal to a blank value."
+   },
+   {
+    "question": "What should you check if an international computer's Excel CSV does not import properly?",
+    "options": [
+     "Whether the file is delimited by commas, for example by opening it in Notepad",
+     "The screen resolution",
+     "Whether the file is read-only",
+     "The browser zoom level"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Excel on international computers may use a different delimiter than commas. Open the file in Notepad to check, or save it as tab-delimited txt."
+   },
+   {
+    "question": "What visibility setting is chosen for the Accounts Modified Today list view?",
+    "options": [
+     "All users can see this list view",
+     "Only I can see this list view",
+     "Share with selected groups",
+     "Public read-only"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The steps say to select Only I can see this list view, because it is only a personal check."
+   },
+   {
+    "question": "After choosing Update and the Account object and uploading the CSV, what should you do before clicking Next?",
+    "options": [
+     "Ensure the data is mapping correctly to the existing data",
+     "Delete the CSV",
+     "Disable the org",
+     "Reset your password"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "You confirm the field mapping. Errors are prominently denoted. Then you click Next, Save & Run, and Run."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

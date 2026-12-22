@@ -1,0 +1,252 @@
+{
+ "guide": {
+  "overview": "This unit explains the three kinds of relationships you can track around an account in Salesforce: contacts to accounts (including one contact related to several accounts), accounts to other accounts (account hierarchies via Parent Account), and accounts to your coworkers (account teams). Using the Get Cloudy Consulting example from Cloud Kicks, it shows how understanding these relationships helps you prepare for meetings and close deals more efficiently. It also covers best practices for modelling businesses with multiple locations and how to save time with a personal Default Account Team.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives and the three key relationships",
+    "points": [
+     "After this unit you can: understand the types of relationships accounts and contacts can have, relate a single contact to multiple accounts, create a hierarchy among related accounts, and set up an account team.",
+     "Relationship 1: companies (accounts) and the people who work at them (contacts). Contacts to Multiple Accounts lets you track people who work with several companies, including indirect relationships.",
+     "Relationship 2: customers (accounts) and other customers (other accounts). Account hierarchies, built with Parent Account, show how companies are related.",
+     "Relationship 3: customers (accounts) and coworkers who deal with them (other Salesforce users). Account teams show which reps and colleagues work on a deal and help you coordinate."
+    ]
+   },
+   {
+    "heading": "Contacts to Multiple Accounts",
+    "points": [
+     "Use it when a contact works with more than one company, for example a business owner who owns several companies or a consultant working for several organizations.",
+     "Relating one contact to multiple accounts lets you track relationships between people and businesses without creating duplicate records.",
+     "Every contact must be directly associated with an account. That is the account shown in Account Name, usually the company the contact is most closely associated with.",
+     "Any other accounts associated with the contact represent indirect relationships.",
+     "The Related Contacts list view shows current and past relationships and lets you capture unique, custom details about each relationship.",
+     "An administrator must enable Contacts to Multiple Accounts before your company can use it."
+    ]
+   },
+   {
+    "heading": "Using relationship details to help close deals",
+    "points": [
+     "On an account record you can review the contacts list with titles and roles. With Contacts to Multiple Accounts, contacts whose direct account is different still appear, such as James Gordan, who consulted for Get Cloudy but is not directly tied to it and may be worth contacting.",
+     "You can modify the values in the Roles field and create custom fields, such as a checkbox that marks the main contact for the account, to represent your relationships accurately."
+    ]
+   },
+   {
+    "heading": "Account hierarchies",
+    "points": [
+     "If you record the Parent Account on each account that has one, Salesforce can generate a family tree for the account. For example, Get Cloudy West lists the main Get Cloudy office as its Parent Account.",
+     "To view a hierarchy, click the Accounts tab, select an account, and click the hierarchy icon next to the account name.",
+     "The hierarchy saves you from digging through each record to see how companies are related, and can show whether a parent company is one you already do business with.",
+     "To set up a hierarchy, add a Parent Account to the account record."
+    ]
+   },
+   {
+    "heading": "Best practices for multi-location businesses",
+    "points": [
+     "Option 1, Global Enterprise Account: one global account with all contacts, opportunities, cases and so on linked to it. It makes records easy to find and report on at enterprise level, but the large mass of information is hard to manage and it is hard to see what each location needs.",
+     "Option 2, Location-Specific Accounts: an account for each location with its own contacts, opportunities and cases. You maintain more accounts and need more complex reports for the big picture, but you can use account ownership, hierarchies, specific sharing settings and more granular reporting, and track interactions per account.",
+     "Salesforce recommends establishing accounts for each separate location rather than squeezing all locations into one global account."
+    ]
+   },
+   {
+    "heading": "Account teams and Default Account Teams",
+    "points": [
+     "An account team is the group of employees working an account, such as a sales rep, sales manager, support agent, support manager and marketing personnel.",
+     "Each team member can be assigned a role and a level of access to the account and its opportunities and cases. For example, a support agent can see and edit cases tied to the account.",
+     "Account Teams is not set up automatically. An administrator must turn it on and set up the roles members can be assigned.",
+     "You set up the team for accounts you own.",
+     "A personal Default Account Team (set in your personal settings) saves re-entering the same members. Put in it the coworkers you usually work with on your accounts.",
+     "Add the whole default team to an account with Add Default Team from the Account Team related list action menu. You can also set Salesforce to add your default team automatically."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Contacts to Multiple Accounts",
+    "definition": "A feature, enabled by an administrator, that lets one contact be related to several accounts without duplicate records."
+   },
+   {
+    "term": "Direct relationship",
+    "definition": "The account shown in a contact's Account Name field, usually the company the contact is most closely associated with. Every contact needs one."
+   },
+   {
+    "term": "Indirect relationship",
+    "definition": "Any additional account associated with a contact through Contacts to Multiple Accounts."
+   },
+   {
+    "term": "Related Contacts list",
+    "definition": "A list showing current and past contact-account relationships and custom details about them."
+   },
+   {
+    "term": "Parent Account",
+    "definition": "A field on an account record that links it to its parent company and is used to build the account hierarchy."
+   },
+   {
+    "term": "Account hierarchy",
+    "definition": "A family tree of related accounts generated from Parent Account values, viewed through the hierarchy icon next to the account name."
+   },
+   {
+    "term": "Account team",
+    "definition": "The Salesforce users who work with an account, each with a role and level of access to the account, its opportunities and cases."
+   },
+   {
+    "term": "Default Account Team",
+    "definition": "A personal team of the coworkers you usually work with, set in personal settings, that can be added to accounts quickly or automatically."
+   },
+   {
+    "term": "Global enterprise account",
+    "definition": "A single account for a whole multi-location business with everything linked to it."
+   },
+   {
+    "term": "Location-specific accounts",
+    "definition": "Separate accounts for each location of a business; the recommended approach."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can name the three relationship types: contact-account, account-account, and account-coworker.",
+   "I can explain direct versus indirect relationships in Contacts to Multiple Accounts.",
+   "I know an administrator must enable Contacts to Multiple Accounts and Account Teams.",
+   "I can build and view an account hierarchy using Parent Account and the hierarchy icon.",
+   "I can compare global enterprise and location-specific accounts and state the recommendation.",
+   "I can describe account team roles and access, and set up and use a Default Account Team."
+  ],
+  "quiz": [
+   {
+    "question": "What two types of account-contact relationships can you see in Contacts to Multiple Accounts?",
+    "options": [
+     "Positive and negative",
+     "Parent and sibling",
+     "Happy and unhappy",
+     "Direct and indirect",
+     "Complete and incomplete"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "A contact has one direct relationship (the account in Account Name) and can have other indirect relationships with additional accounts. The other options are not relationship types in Salesforce."
+   },
+   {
+    "question": "How do you set up the account hierarchy?",
+    "options": [
+     "Ask an administrator to set it up for you.",
+     "Add a Parent Account to the account's record.",
+     "Record the parent account's name in a Note on the account.",
+     "Write it on a sticky note and put it on your desk."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Salesforce generates the hierarchy from the Parent Account field on each account record. Notes and sticky notes are not used to build it, and no administrator is needed."
+   },
+   {
+    "question": "Who should be on your personal Default Account Team?",
+    "options": [
+     "Coworkers from your department who want to know how you achieve all your success",
+     "All the contacts for all your accounts",
+     "Coworkers you usually work with on your accounts",
+     "Customers who responded positively to the last marketing campaign"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Account teams are made of coworkers (Salesforce users). A default team saves you re-entering the people you usually work with. Contacts and customers are not team members."
+   },
+   {
+    "question": "Which account must every contact be associated with?",
+    "options": [
+     "Any account the contact has worked with",
+     "A direct account shown in Account Name",
+     "The parent account only",
+     "No account is required"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Every contact needs a direct association with an account, which appears in Account Name. Other accounts are indirect relationships."
+   },
+   {
+    "question": "Who must enable Contacts to Multiple Accounts and Account Teams for your company?",
+    "options": [
+     "Each sales rep individually",
+     "An administrator",
+     "The contact",
+     "Salesforce enables both automatically"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Neither feature is on automatically. An administrator must enable Contacts to Multiple Accounts, and turn on Account Teams and set up its roles."
+   },
+   {
+    "question": "Which approach does Salesforce recommend for a business with multiple locations?",
+    "options": [
+     "One global enterprise account for all locations",
+     "A separate account for each location",
+     "Only contacts, with no accounts",
+     "Duplicate contacts for each location"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Location-specific accounts allow ownership, hierarchies, specific sharing settings and granular reporting, while hierarchies still give the big picture."
+   },
+   {
+    "question": "Which are benefits of location-specific accounts over a single global account? (Select all that apply.)",
+    "options": [
+     "Account ownership and specific sharing settings",
+     "More granular reporting",
+     "Fewer accounts to maintain",
+     "Easier tracking of opportunities and cases per location"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "Location-specific accounts give ownership, sharing, granular reporting and per-location tracking. The drawback is that you maintain more accounts, so option 3 is wrong."
+   },
+   {
+    "question": "How do you view an account's hierarchy?",
+    "options": [
+     "Click the hierarchy icon next to the account name",
+     "Open the Related Contacts list",
+     "Open the Account Team related list",
+     "Run the Roles field report"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "On the account record, click the hierarchy icon next to the account name. The other places show contacts or team members, not the account family tree."
+   },
+   {
+    "question": "What can members of an account team be given? (Select all that apply.)",
+    "options": [
+     "Different roles",
+     "Different levels of access to the account, opportunities and cases",
+     "Ownership of the contacts' personal settings",
+     "Access to edit cases, such as for a support agent"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "Each team member can have a role and a level of access to the account and its opportunities and cases; for example, a support agent can see and edit cases. Personal settings are not part of team access."
+   },
+   {
+    "question": "How can you add your default team to an account?",
+    "options": [
+     "Select Add Default Team from the Account Team related list action menu",
+     "Create a new contact for each member",
+     "Email an administrator",
+     "It can never be automated"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Use Add Default Team in the Account Team related list. You can also set Salesforce to add your default team automatically."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

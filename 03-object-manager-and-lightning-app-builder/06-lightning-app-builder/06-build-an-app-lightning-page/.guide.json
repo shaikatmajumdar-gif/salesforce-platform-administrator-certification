@@ -1,0 +1,221 @@
+{
+ "guide": {
+  "overview": "This unit shows you how to build a Lightning app page in Lightning App Builder and make it available to users in Lightning Experience and the Salesforce mobile app. You create a page called Top Accounts and Opportunities from the Two Regions template. You add a List View component and a Recent Items component, and you add global actions to the page. You then activate the page, which sets its tab label, icon, visibility and navigation position. Finally, you test it in Lightning Experience and in the mobile app. The unit ends with a hands-on challenge: build an app page named MyData.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives and purpose",
+    "points": [
+     "You learn to add components to a Lightning page, configure the properties of a page and its components, add actions to a page, and add the page to Lightning Experience and the mobile app.",
+     "An app page is a custom page that you add to the navigation bars of Lightning Experience apps and the Salesforce mobile app. It gives users easy access to the objects and items that matter most in that app."
+    ]
+   },
+   {
+    "heading": "Creating the app page",
+    "points": [
+     "Open Lightning App Builder: from Setup, enter `App Builder` in Quick Find, select Lightning App Builder, then click New.",
+     "Choose App Page, click Next, and name the page `Top Accounts and Opportunities`. Select the Two Regions template and click Done. Dismiss the walkthrough if it appears.",
+     "Drag a List View component into the first region. In the properties pane, set the object to Account, the filter to Platinum and Gold SLA Customers, and the number of records to display to 5.",
+     "Add a Recent Items component to the second region. Change its custom label to `Recent Opportunities`. Click Select and configure the Selected list so it contains only Opportunity.",
+     "Click Page in the properties pane, then Select, and add the actions Log a Call, New Account and New Opportunity. Only global actions can be added to a Lightning app page.",
+     "Change the toolbar view to Tablet-Landscape to preview the layout, then click Save and choose Not Yet (you activate in the next step)."
+    ]
+   },
+   {
+    "heading": "Activating the page and adding it to navigation",
+    "points": [
+     "Users can't access an app page until you activate it. Activation lets you set the custom tab label, visibility, and navigation position in one place.",
+     "By default the page label is used as the custom tab label, so don't change the name. The icon you choose, here the blue lightning bolt, is used in both the mobile app and Lightning Experience.",
+     "Keep visibility open to all users. The Activate for the System Administrators only setting is useful while you work on a page, because only admins can see and test it.",
+     "On the Lightning Experience tab, select the Sales app and click Add page to app. The page appears in second position by default. Leave it there, because in the top position it becomes the landing page for all Lightning Experience users.",
+     "On the Mobile Navigation tab, select Mobile Navigation Menu and click Add page to app. This adds the page to the Mobile Only Lightning app in the Salesforce mobile app.",
+     "Adding the page to the Sales app in Lightning Experience also makes it appear in the Sales app within the mobile app.",
+     "New pages added to Mobile Only navigation appear below Smart Search Items, which puts them in the Apps section of the menu. Drag the page up to below the Today menu item, click Save, then save the page."
+    ]
+   },
+   {
+    "heading": "Testing the page",
+    "points": [
+     "Lightning Experience: return to Setup, open the App Launcher, select Sales, and click Top Accounts and Opportunities in the navigation bar. The lightning bolt icon shows, and the three actions appear in the highlights panel.",
+     "Mobile app: log in with your Trailhead Playground credentials, open the App Launcher from the menu, and open the Sales app. You may need to pull to refresh the menu. Tap Top Accounts and Opportunities. The icon is at the lower left, and the three actions are in the action bar at the top."
+    ]
+   },
+   {
+    "heading": "Challenge summary",
+    "points": [
+     "Create an App Page with the label `MyData`, the One Region template, and the API name `MyData`.",
+     "Add a Recent Items component and select the objects Account, Contact and Lead.",
+     "Select Activate for All Users and add the page to the Mobile Navigation Menu."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Lightning App Builder",
+    "definition": "The point-and-click tool in Setup for building Lightning pages, including app pages, from components and templates."
+   },
+   {
+    "term": "App Page",
+    "definition": "A custom Lightning page that you add to app navigation in Lightning Experience and the Salesforce mobile app."
+   },
+   {
+    "term": "Two Regions template",
+    "definition": "A page template with two regions. The unit uses it to hold a List View and Recent Items component."
+   },
+   {
+    "term": "List View component",
+    "definition": "A component that shows records of one object filtered by a list view. The unit uses the Account object with the Platinum and Gold SLA Customers filter and 5 records."
+   },
+   {
+    "term": "Recent Items component",
+    "definition": "A component that shows recently viewed records. You can set a custom label and limit the selected objects."
+   },
+   {
+    "term": "Global action",
+    "definition": "An action not tied to a specific object. Only global actions can be added to a Lightning app page."
+   },
+   {
+    "term": "Activation",
+    "definition": "The step that makes a page available to users. It sets the tab label, icon, visibility and navigation position."
+   },
+   {
+    "term": "Mobile Navigation Menu",
+    "definition": "The navigation for the Mobile Only Lightning app in the Salesforce mobile app. You add the app page here."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can open Lightning App Builder and create an App Page from a template.",
+   "I can configure List View properties: object, filter and number of records.",
+   "I can configure Recent Items: custom label and Selected objects.",
+   "I know that only global actions can be added to an app page.",
+   "I can activate the page, set its label, icon and visibility, and add it to the Sales app.",
+   "I know why second position is used in Lightning Experience navigation.",
+   "I can add the page to the Mobile Navigation Menu and move it under Today.",
+   "I can test the page in Lightning Experience and in the mobile app.",
+   "I know the MyData challenge requirements."
+  ],
+  "quiz": [
+   {
+    "question": "Which type of action can you add to a Lightning app page?",
+    "options": [
+     "Only global actions",
+     "Only object-specific actions",
+     "Only quick actions tied to Opportunity",
+     "Any action, including custom Visualforce-only actions"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "App pages aren't tied to a specific object, so only global actions (such as Log a Call, New Account and New Opportunity) can be added."
+   },
+   {
+    "question": "Why does the unit leave the app page in the second position in the Sales app navigation?",
+    "options": [
+     "The first position is reserved for Home",
+     "Second is the only position allowed",
+     "In the top position it becomes the landing page for all Lightning Experience users",
+     "Second position hides it from mobile"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Placing the page first makes it the landing page for all Lightning Experience users. Second position avoids that. Other positions are allowed."
+   },
+   {
+    "question": "What is the purpose of activating a page for System Administrators only?",
+    "options": [
+     "It makes the page visible only on mobile",
+     "It lets you see and test the page while users can't see it",
+     "It deletes the page for other users",
+     "It makes the page the org default"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Restricting to admins is useful during development, because you can test the page without exposing it to users."
+   },
+   {
+    "question": "Which are used by default or controlled during activation of the app page? (Select all that apply.)",
+    "options": [
+     "The Lightning page label is used as the custom tab label",
+     "The icon you choose is used in the mobile app and Lightning Experience",
+     "Visibility of the tab",
+     "The page's template can be changed"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Activation covers the tab label (defaulting to the page label), the icon and visibility. The template is chosen at creation, not during activation."
+   },
+   {
+    "question": "Where do you add the page so it appears in the Mobile Only Lightning app in the mobile app?",
+    "options": [
+     "Lightning Experience tab, Sales app",
+     "Mobile Navigation tab, Mobile Navigation Menu",
+     "Utility bar settings",
+     "Page layout of Opportunity"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Mobile Navigation tab with Mobile Navigation Menu adds the page to the Mobile Only app navigation."
+   },
+   {
+    "question": "After adding the page to the Mobile Navigation Menu, where does it appear by default, and what do you do about it?",
+    "options": [
+     "Above Today, so nothing needs to change",
+     "Below Smart Search Items in the Apps section, so you drag it under Today",
+     "At the bottom of the screen, so you delete it",
+     "In Setup only, so you reactivate it"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "By default it lands below Smart Search Items and shows in the Apps section. Dragging it under the Today menu item moves it out of that section."
+   },
+   {
+    "question": "Which template and components does the Top Accounts and Opportunities page use?",
+    "options": [
+     "One Region with Recent Items",
+     "Two Regions with List View and Recent Items",
+     "Three Regions with Report Chart",
+     "Header and Right Sidebar with Related List"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The page uses the Two Regions template. It has a List View (Account) in the first region and Recent Items in the second."
+   },
+   {
+    "question": "Adding the page to the Sales app in Lightning Experience also has what effect on mobile?",
+    "options": [
+     "None",
+     "The page appears in the Sales app in the Salesforce mobile app too",
+     "The page replaces Home",
+     "The page becomes visible only to admins"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit notes that adding the page to the Sales app ensures it appears in the Sales app within the mobile app too."
+   },
+   {
+    "question": "In the challenge, which settings are required for the MyData page?",
+    "options": [
+     "One Region template, Recent Items with Account, Contact and Lead, Activate for All Users, add to the Mobile Navigation Menu",
+     "Two Regions template, List View, admins only",
+     "One Region template, Opportunity only, no activation",
+     "App Page with Tablet-Landscape only"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The challenge asks for an App Page labeled MyData, with the One Region template and a Recent Items component for Account, Contact and Lead. It must be activated for all users and added to the Mobile Navigation Menu."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

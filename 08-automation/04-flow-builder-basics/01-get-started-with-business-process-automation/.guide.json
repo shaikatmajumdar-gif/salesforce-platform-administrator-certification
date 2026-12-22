@@ -1,0 +1,224 @@
+{
+ "guide": {
+  "overview": "This unit introduces business process automation in Salesforce. It explains why automation is valuable (saving users' time, making sure required tasks get done, and improving data quality). It then sorts the ways an admin can automate into two categories: interactive experiences, which need user input, and behind-the-scenes automation, which starts and runs on its own. Most of the options are types of flows built in Flow Builder. The next unit explains what flows are.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives",
+    "points": [
+     "Explain the value of automation in Salesforce.",
+     "Describe the main ways to automate tasks in Salesforce."
+    ]
+   },
+   {
+    "heading": "The power of automation",
+    "points": [
+     "A business process is how an organization decides to meet its tasks and requirements. Processes are often unique to each organization, so an off-the-shelf solution rarely fits exactly.",
+     "Trimming a few minutes off a task that users repeat often can save hundreds of person-hours over a year.",
+     "A principle of good user experience: if the user can only do one thing, do it for them. Examples are creating a work order automatically after a deal closes, showing a call script in the UI, or creating three records from one form.",
+     "Benefits: it saves users' time, makes sure required tasks are done, and improves data quality.",
+     "Admins' use cases generally fall into two categories: interactive experiences and behind-the-scenes automation. You choose based on the requirements of the business process."
+    ]
+   },
+   {
+    "heading": "Interactive experiences",
+    "points": [
+     "Use these when the business process requires input from a user.",
+     "Screen Flows: built in Flow Builder; present info and ask users questions.",
+     "Autolaunched Flows: built in Flow Builder; run when a button is clicked, and can also be run by other automations.",
+     "Approval Processes: a series of steps with assigned approvers. Steps can automate tasks such as locking and updating records. They can run manually, when a button is clicked, or automatically when launched by another automation.",
+     "Lightning Components: use HTML and JavaScript to build an interactive component that you can embed in a page or app.",
+     "Visualforce Pages: use HTML and Apex code to build an interactive page."
+    ]
+   },
+   {
+    "heading": "Behind-the-scenes automation",
+    "points": [
+     "Use these when the process should start automatically and run in the background, such as when a record changes.",
+     "Record-Triggered Flows: run when a record is created, edited, or deleted.",
+     "Schedule-Triggered Flows: run at a time and frequency you specify.",
+     "Platform Event-Triggered Flows: run when a platform event message is received.",
+     "Data Cloud-Triggered Flow: runs when a change is made to data in Data 360. Data Cloud was rebranded to Data 360 as of October 14, 2025, and the functionality is unchanged.",
+     "Apex: code that writes reusable blocks of automation, and can be triggered in a variety of ways."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Business process",
+    "definition": "How an organization decides to meet its tasks and requirements."
+   },
+   {
+    "term": "Screen flow",
+    "definition": "A flow built in Flow Builder that presents information and asks users questions."
+   },
+   {
+    "term": "Autolaunched flow",
+    "definition": "A flow that runs when a button is clicked or when another automation launches it."
+   },
+   {
+    "term": "Approval process",
+    "definition": "A series of steps with assigned approvers that can lock and update records."
+   },
+   {
+    "term": "Record-triggered flow",
+    "definition": "A flow that runs when a record is created, edited, or deleted."
+   },
+   {
+    "term": "Schedule-triggered flow",
+    "definition": "A flow that runs at a time and frequency you specify."
+   },
+   {
+    "term": "Platform event-triggered flow",
+    "definition": "A flow that runs when a platform event message is received."
+   },
+   {
+    "term": "Data Cloud-triggered flow",
+    "definition": "A flow that runs when data changes in Data 360 (formerly Data Cloud)."
+   },
+   {
+    "term": "Apex",
+    "definition": "Code used to write reusable blocks of automation that can be triggered in various ways."
+   },
+   {
+    "term": "Visualforce page",
+    "definition": "An interactive page built with HTML and Apex code."
+   },
+   {
+    "term": "Lightning component",
+    "definition": "An interactive component built with HTML and JavaScript that can be embedded in a page or app."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain why automation saves time and improves data quality.",
+   "I can name the two categories of automation use cases.",
+   "I can list the five interactive options: screen flows, autolaunched flows, approval processes, Lightning components, and Visualforce pages.",
+   "I can list the five behind-the-scenes options: record-triggered, schedule-triggered, platform event-triggered, Data Cloud-triggered flows, and Apex.",
+   "I can match each automation type to what starts it."
+  ],
+  "quiz": [
+   {
+    "question": "True or false: One benefit of automation is that it can improve data quality and consistency.",
+    "options": [
+     "True",
+     "False"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit says automation saves users' time, makes sure required tasks are done, and improves the quality of your data."
+   },
+   {
+    "question": "Which type of automation runs at a specific date and time?",
+    "options": [
+     "Autolaunched flow",
+     "Screen flow",
+     "Record-triggered flow",
+     "Schedule-triggered flow"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "A schedule-triggered flow runs at a time and frequency you specify. Autolaunched flows run from a button or another automation, screen flows need user interaction, and record-triggered flows run when a record is created, edited, or deleted."
+   },
+   {
+    "question": "Which two categories do admin automation use cases generally fall into?",
+    "options": [
+     "Interactive experiences and behind-the-scenes automation",
+     "Declarative and programmatic automation",
+     "Sales and service automation",
+     "Manual and approval automation"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit groups use cases as interactive experiences (user input needed) and behind-the-scenes automation (runs automatically)."
+   },
+   {
+    "question": "Which options are interactive experiences that require user input?",
+    "options": [
+     "Screen flows",
+     "Record-triggered flows",
+     "Visualforce pages",
+     "Schedule-triggered flows",
+     "Lightning components"
+    ],
+    "correct": [
+     0,
+     2,
+     4
+    ],
+    "explanation": "Screen flows, Visualforce pages, Lightning components, autolaunched flows, and approval processes are listed as interactive. Record-triggered and schedule-triggered flows run behind the scenes."
+   },
+   {
+    "question": "A flow must run automatically whenever a record is created, edited, or deleted. Which type fits?",
+    "options": [
+     "Screen flow",
+     "Record-triggered flow",
+     "Visualforce page",
+     "Lightning component"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Record-triggered flows run on record create, edit, or delete. The other options are interactive."
+   },
+   {
+    "question": "Which automation uses a series of steps with assigned approvers and can lock and update records?",
+    "options": [
+     "Approval process",
+     "Platform event-triggered flow",
+     "Apex",
+     "Screen flow"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Approval processes define steps with assigned approvers, and those steps can automate tasks such as locking and updating records."
+   },
+   {
+    "question": "What starts a platform event-triggered flow?",
+    "options": [
+     "A user clicking a button",
+     "A platform event message being received",
+     "A scheduled time",
+     "A record being deleted"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Platform event-triggered flows run when a platform event message is received."
+   },
+   {
+    "question": "Which automation options are built using code?",
+    "options": [
+     "Apex",
+     "Visualforce pages",
+     "Screen flows",
+     "Lightning components"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "Apex is code. Visualforce uses HTML and Apex, and Lightning components use HTML and JavaScript. Screen flows are built in Flow Builder."
+   },
+   {
+    "question": "Which principle of user experience motivates automation in this unit?",
+    "options": [
+     "If the user can only do one thing, do it for them",
+     "Always give users as many options as possible",
+     "Require manual entry for every record",
+     "Avoid automating repeated tasks"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit cites this principle. For example, create the work order automatically after a deal closes."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

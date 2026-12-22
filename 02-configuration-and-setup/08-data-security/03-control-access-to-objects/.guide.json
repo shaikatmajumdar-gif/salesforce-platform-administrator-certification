@@ -1,0 +1,296 @@
+{
+ "guide": {
+  "overview": "This unit explains how to control which objects users can access in Salesforce. It compares profiles, permission sets and permission set groups, and recommends granting object permissions through permission sets and permission set groups on top of a minimal profile. Using the Recruiting app as the example, it covers four personas: recruiters, hiring managers, interviewers and standard employees. It walks through cloning and assigning a profile, creating a permission set (Access and Manage Reviews), creating and assigning a permission set group (Recruiters), and reviewing access with summaries. The hands-on challenge asks you to create a Manage Positions permission set and add it to the Recruiters group.",
+  "key_learnings": [
+   {
+    "heading": "Profiles, permission sets and permission set groups",
+    "points": [
+     "Object permissions control whether users can create, read, edit or delete records of an object. This is the simplest level of data access control.",
+     "Permission sets assign object, field and user permissions. Organize each one around a finite task, such as working with leads. A user can have multiple permission sets.",
+     "Permission set groups bundle several permission sets, usually to represent a persona such as Sales Rep. Users get all permissions of the included sets. A user can have multiple groups, and a permission set can be reused in different groups.",
+     "Profiles configure a user's default settings, such as assigned apps, record types and page layouts. Each user has exactly one profile.",
+     "Salesforce recommends setting object permissions with permission sets and permission set groups, although profiles can also hold them."
+    ]
+   },
+   {
+    "heading": "Recruiting app object requirements",
+    "points": [
+     "Recruiter (Mario): Read, Create and Edit on Position, Candidate, Job Application and Review. Recruiters must never be able to delete these records, because recruitment records must be kept for legal reasons.",
+     "Hiring Manager (Ben): Position Read, Create and Edit, but only for positions he manages. Candidate is Read only, with no SSN, for candidates who applied to his positions. Job Application is Read and Edit with no lookup fields. Review is Read, Create and Edit.",
+     "Interviewer (Melissa): Position is Read with no min/max bonus. Candidate is Read with no SSN. Job Application is Read. Review is Read, Create and Edit, only for records she owns.",
+     "Standard Employee (Harry): can Read positions without the min/max bonus fields and has no access to other Recruiting records.",
+     "Meeting these requirements takes security controls at three levels: objects, fields and records. This unit covers only the object level."
+    ]
+   },
+   {
+    "heading": "Setting up profiles",
+    "points": [
+     "Each user has one profile, tied to a user license. Standard profiles include Standard User, Marketing User, Contract Manager, System Administrator and Minimum Access - Salesforce.",
+     "You can't edit object permissions on a standard profile. Clone a profile and adjust the clone instead.",
+     "System Administrator has the widest access. It includes View All Data and Modify All Data, which override sharing settings, so be cautious about giving them to any other profile.",
+     "Best practice: assign the Minimum Access - Salesforce profile (or a clone of it), then add permissions through permission sets and permission set groups.",
+     "Configure these in profiles: default apps and record types, IP ranges, login hours and page layout assignment."
+    ]
+   },
+   {
+    "heading": "Create and assign a profile",
+    "points": [
+     "Enable Enhanced Profile User Interface in Setup under User Management Settings.",
+     "In Setup, go to Profiles and click Clone next to a similar profile. Name it, save it, then edit its default settings and save again.",
+     "To assign it, go to Users, click Edit next to the user, choose the new profile in the Profile dropdown and save."
+    ]
+   },
+   {
+    "heading": "Using permission sets and groups",
+    "points": [
+     "Reusable permission set building blocks help you avoid creating dozens or hundreds of profiles.",
+     "Example: a lead management permission set (delete and transfer leads) can be included in both the Sales Reps and Marketing Specialists groups.",
+     "Configure these in permission sets: Apex classes, connected app access, custom permissions, field permissions, object permissions, user permissions (app and system), tab settings and Visualforce pages.",
+     "To remove a permission, remove it from the base profile and from every permission set the user has. If the user is in a permission set group, you can use a muting permission set to mute selected permissions."
+    ]
+   },
+   {
+    "heading": "Recruiting app design",
+    "points": [
+     "Create three permission set groups: Recruiters, Hiring Managers and Interviewers.",
+     "Create permission sets per object task (reviews, candidates, positions, job applications) and reuse them across groups where appropriate. Don't grant too many permissions.",
+     "Recruiters, hiring managers and interviewers all need Read, Create and Edit on Review, so one permission set can be reused in all three groups.",
+     "Create a baseline permission set with limited read access to Position and include it in the persona groups so all users get that access.",
+     "Hiring Manager is one group because all hiring managers need the same object access whatever their department. Interviewers is a group because any employee may interview for a limited time, so you assign and remove users as needed."
+    ]
+   },
+   {
+    "heading": "Create a permission set and a group",
+    "points": [
+     "Permission set: Setup > Permission Sets > New. Enter a label (Access and Manage Reviews) and description, set License to --None--, and save. Search Reviews in Find Settings, click Edit, enable Read, Create and Edit, and save.",
+     "Permission set group: Setup > Permission Set Groups > New Permission Set Group. Enter the label (Recruiters) and description, and save. Click Permission Sets in Group, then Add Permission Set, select the set, then Add and Done.",
+     "To assign users, click Manage Assignments, then Add Assignment. Select users and click Next. Optionally set an expiration date for a temporary assignment, then click Assign."
+    ]
+   },
+   {
+    "heading": "Reviewing access with summaries",
+    "points": [
+     "Object Manager: select an object, then Object Access. It shows the permission sets, groups and profiles that grant access and at what level.",
+     "User: Setup > Users > select user > View Summary. It shows all object, field and user permissions and how each is granted.",
+     "Permission set or group: open it and click View Summary to see all included permissions."
+    ]
+   },
+   {
+    "heading": "Challenge",
+    "points": [
+     "Create a permission set with Label Manage Positions and API Name Manage_Positions, and License -None-.",
+     "Enable Read, Create and Edit on the Positions object.",
+     "Add the permission set to the Recruiters permission set group.",
+     "Optionally verify the result in the Position object's Object Access summary."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Object permissions",
+    "definition": "Settings that control whether users can create, read, edit or delete records of a given object."
+   },
+   {
+    "term": "Profile",
+    "definition": "A one-per-user set of default settings (apps, record types, page layouts, IP ranges, login hours) tied to a user license."
+   },
+   {
+    "term": "Permission set",
+    "definition": "A collection of permissions and settings for a finite task that can be assigned to many users. A user can have several."
+   },
+   {
+    "term": "Permission set group",
+    "definition": "A group of permission sets, typically representing a persona. Users receive all permissions of the included sets."
+   },
+   {
+    "term": "Muting permission set",
+    "definition": "A permission set used inside a permission set group to mute selected permissions."
+   },
+   {
+    "term": "Minimum Access - Salesforce",
+    "definition": "A very limited standard profile, recommended as the base for users who get further access through permission sets and groups."
+   },
+   {
+    "term": "View All Data / Modify All Data",
+    "definition": "Powerful System Administrator permissions that override sharing settings. Assign them with caution."
+   },
+   {
+    "term": "Enhanced Profile User Interface",
+    "definition": "A profile UI that makes profile settings easier to find and modify. It's enabled in User Management Settings."
+   },
+   {
+    "term": "View Summary",
+    "definition": "A button on user, permission set and permission set group pages that shows the permissions granted and how."
+   },
+   {
+    "term": "Object Access",
+    "definition": "An Object Manager page showing which permission sets, groups and profiles grant access to an object."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain how profiles, permission sets and permission set groups differ.",
+   "I know a user has one profile but can have many permission sets and groups.",
+   "I can list what is configured in profiles and what is configured in permission sets.",
+   "I know that standard profiles can't be edited, so I clone them.",
+   "I know that View All Data and Modify All Data override sharing settings.",
+   "I can clone a profile and assign it to a user.",
+   "I can create a permission set with object permissions and add it to a permission set group.",
+   "I can assign users to a group, including an optional expiration date.",
+   "I know how a muting permission set removes permissions inside a group.",
+   "I can use Object Access and View Summary to review access.",
+   "I can state the object permissions each Recruiting app persona needs."
+  ],
+  "quiz": [
+   {
+    "question": "How many profiles can a user be assigned, and how many permission sets?",
+    "options": [
+     "One profile, multiple permission sets",
+     "Multiple profiles, one permission set",
+     "One profile, one permission set",
+     "Multiple of each"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Each user has exactly one profile but can be assigned multiple permission sets and permission set groups."
+   },
+   {
+    "question": "Which are configured in profiles, as recommended in this unit?",
+    "options": [
+     "Default apps and record types",
+     "Login hours",
+     "Apex class access",
+     "Page layout assignment",
+     "IP ranges"
+    ],
+    "correct": [
+     0,
+     1,
+     3,
+     4
+    ],
+    "explanation": "Default apps and record types, IP ranges, login hours and page layout assignment belong in profiles. Apex classes are configured in permission sets."
+   },
+   {
+    "question": "How do you change object permissions that a standard profile grants?",
+    "options": [
+     "Edit the standard profile directly",
+     "Clone the profile and modify the clone",
+     "Delete the profile",
+     "Use Object Manager to edit the profile"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "You can't edit object permissions on standard profiles. Clone one and adjust the clone, or use permission sets."
+   },
+   {
+    "question": "Which profile is recommended as a base when you grant access through permission sets and groups?",
+    "options": [
+     "System Administrator",
+     "Standard User",
+     "Minimum Access - Salesforce",
+     "Contract Manager"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Minimum Access - Salesforce grants very limited permissions, so users get only what permission sets add."
+   },
+   {
+    "question": "What is a permission set group best described as?",
+    "options": [
+     "A single user's profile",
+     "A bundle of permission sets, usually representing a persona",
+     "A list of users sharing a role",
+     "A sharing rule"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Groups combine permission sets, such as the Recruiters persona, and users get all included permissions."
+   },
+   {
+    "question": "Reviews need Read, Create and Edit for recruiters, hiring managers and interviewers. What is the best approach?",
+    "options": [
+     "Create three separate permission sets",
+     "Put it in each profile",
+     "Create one permission set (Access and Manage Reviews) and reuse it in all three groups",
+     "Give all users Modify All Data"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Permission sets are reusable across groups, which reduces effort and keeps access consistent."
+   },
+   {
+    "question": "Which permissions override all sharing settings and should be given with caution?",
+    "options": [
+     "Read and Create",
+     "View All Data and Modify All Data",
+     "Edit and Delete on Reviews",
+     "Tab settings"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "View All Data and Modify All Data are included in the System Administrator profile and override sharing."
+   },
+   {
+    "question": "A user is in a permission set group and you need to take away one permission granted by an included permission set. What can you use?",
+    "options": [
+     "A muting permission set",
+     "A new profile only",
+     "A sharing rule",
+     "Nothing; you must delete the group"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "A muting permission set in the group mutes selected permissions. Without a group you must remove the permission from the profile and every permission set."
+   },
+   {
+    "question": "Which recruiter permissions does the Recruiting app require for Position, Candidate, Job Application and Review?",
+    "options": [
+     "Read, Create, Edit and Delete",
+     "Read, Create and Edit, with no Delete",
+     "Read only",
+     "Read and Delete"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Recruiters need Read, Create and Edit on these objects. Delete is withheld because recruitment records must be retained for legal reasons."
+   },
+   {
+    "question": "Where can you see which permission sets, groups and profiles grant access to the Position object?",
+    "options": [
+     "Object Manager > Position > Object Access",
+     "Setup > Login History",
+     "Profiles > Clone",
+     "Setup > Sharing Settings"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The Object Access page in Object Manager lists these and the level of access granted."
+   },
+   {
+    "question": "Which options can you set when assigning users to a permission set group?",
+    "options": [
+     "An expiration date for the assignment",
+     "A different profile for the group",
+     "An IP range",
+     "Nothing; assignment is permanent"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "An expiration date is optional, so access can be temporary. This suits interviewers."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

@@ -1,0 +1,314 @@
+{
+ "guide": {
+  "overview": "This unit introduces the Salesforce platform as more than CRM software. Standard features (sales, service, marketing, automation, data and AI) are like a model house, and the platform lets you customize and build what makes your company unique. You meet the fictional Dreamhouse Realty scenario, learn core terms (database, app, object, record, field, org), set up a Trailhead Playground, install the Dreamhouse app with a package, and add a custom field to the Contact object using no-code (declarative) tools. The hands-on challenge asks you to create a Currency field called Loan Amount on Contact.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives",
+    "points": [
+     "Define the Salesforce platform.",
+     "Describe the Dreamhouse scenario.",
+     "Create a Trailhead Playground.",
+     "Explain the difference between no-code (declarative) and programmatic development."
+    ]
+   },
+   {
+    "heading": "What the Salesforce platform is",
+    "points": [
+     "Salesforce is not just CRM software. It stores customer data, gives you processes to nurture prospects and provides ways to collaborate.",
+     "It comes with standard functionality: Leads and Opportunities (sell), Cases and Communities (service), the customizable Salesforce mobile app (work on the go), Slack and Communities (collaborate), Marketing Cloud Engagement (market), Flow Builder (automate), Data 360 (bring in, normalize and surface insights from current and legacy data) and Salesforce Einstein (predictive and generative AI).",
+     "The standard features are like a model house a real estate agent shows off. You could live there, but it lacks the unique things that make it yours.",
+     "The platform lets you customize and build whatever makes your company unique, so everyone is more successful."
+    ]
+   },
+   {
+    "heading": "Dreamhouse Realty scenario",
+    "points": [
+     "Dreamhouse Realty is a fictional company with a fresh approach to real estate. It uses Salesforce to connect employees and make home sales more efficient.",
+     "Michelle is the lead real estate broker. She finds potential buyers through web and mobile apps, where customers set filters to see properties and contact brokers to set up showings.",
+     "D'Angelo is the Salesforce administrator. He builds custom functionality on the platform so Michelle can edit and view property information and track potential buyers.",
+     "Standard objects like Accounts, Contacts and Leads exist, but a realty firm has industry-specific needs, such as a custom Property object."
+    ]
+   },
+   {
+    "heading": "Key terms",
+    "points": [
+     "Database: think of a giant spreadsheet where information you enter is stored so you can access it later.",
+     "App: a set of objects, fields and other functionality that supports a business process. Switch apps with the App Launcher.",
+     "Object: a table in the database that stores a particular kind of information. Standard objects include Accounts and Contacts. Custom objects include Property.",
+     "Record: a row in an object table, the actual data. For example, the Contemporary City Living property is a record.",
+     "Field: a column in an object table. Standard and custom objects both have fields, such as Address and Price on Property.",
+     "Org: short for organization, a specific instance of Salesforce. A company can have one or multiple orgs."
+    ]
+   },
+   {
+    "heading": "Trailhead Playground",
+    "points": [
+     "A Trailhead Playground is a safe hands-on environment for practicing skills before using them in real work.",
+     "It includes the standard app building and customization tools. It is a special type of Developer Edition (DE) org.",
+     "A playground is created automatically when you sign up for Trailhead.",
+     "Playgrounds are free, and you can have up to 10 at a time. To create one, click the three dots next to Launch and choose +Create Playground. Manage or delete playgrounds from your Trailhead profile.",
+     "This module needs a brand new playground, not an old or expired one."
+    ]
+   },
+   {
+    "heading": "Installing the Dreamhouse app",
+    "points": [
+     "Launch the playground. A new one shows Playground Starter, or you can find it in the App Launcher.",
+     "Use the Get Your Login Credentials tab to reset your password.",
+     "In Playground Starter, open the Install a Package tab, paste package ID `04tKY000000LOv6YAG` and click Install.",
+     "Select Install for All Users, then Install. Approve Third-party access (Yes, then Continue), which supplies updated information to the map. Click Done when it finishes.",
+     "Open the Dreamhouse app from the App Launcher, click the Settings tab, then Import Data to load sample properties, contacts and brokers.",
+     "Refresh the browser if property images or maps do not appear."
+    ]
+   },
+   {
+    "heading": "No-code vs. programmatic development",
+    "points": [
+     "No-code (declarative) development uses forms and drag-and-drop tools to do powerful customization without writing code.",
+     "Programmatic development uses things like Lightning components.",
+     "You can build much on the platform without being a programmer."
+    ]
+   },
+   {
+    "heading": "Adding a custom field (Prequalified?)",
+    "points": [
+     "Michelle wants to flag whether a buyer is prequalified for a loan. D'Angelo adds a custom field to the standard Contact object.",
+     "Steps: Setup, then the Object Manager tab, then Contact, then Fields & Relationships, then New.",
+     "Choose the data type Checkbox, since the data type says what kind of information the field holds. Click Next.",
+     "Enter the Field Label `Prequalified?`. Pressing Tab auto-populates the Field Name. Click Next.",
+     "Click Next again to accept the default field-level security.",
+     "Check the Contact Page Layouts to add the field to, then Save.",
+     "The field appears on the Details tab of a contact in the Dreamhouse app, and sometimes takes a few minutes.",
+     "The platform also makes the field available in reports and dashboards and in the Salesforce mobile app, with no extra work."
+    ]
+   },
+   {
+    "heading": "Hands-on challenge",
+    "points": [
+     "Create a field on the Contact object with data type Currency, field label `Loan Amount` and field name `Loan_Amount`.",
+     "The challenge is worth 500 points and runs in your own hands-on org, which should have the Dreamhouse package installed."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Salesforce platform",
+    "definition": "The foundation for customizing and building business applications unique to your company, beyond standard CRM functionality."
+   },
+   {
+    "term": "Database",
+    "definition": "Where Salesforce stores your information, like a giant spreadsheet."
+   },
+   {
+    "term": "App",
+    "definition": "A set of objects, fields and other functionality that supports a business process."
+   },
+   {
+    "term": "App Launcher",
+    "definition": "The tool used to see which app you're using and switch between apps."
+   },
+   {
+    "term": "Object",
+    "definition": "A table in the Salesforce database that stores a particular kind of information (standard or custom)."
+   },
+   {
+    "term": "Record",
+    "definition": "A row in an object table; the actual data."
+   },
+   {
+    "term": "Field",
+    "definition": "A column in an object table, such as Address or Price."
+   },
+   {
+    "term": "Org",
+    "definition": "Short for organization; a specific instance of Salesforce."
+   },
+   {
+    "term": "Trailhead Playground",
+    "definition": "A free, safe hands-on environment for practicing; a special type of Developer Edition org."
+   },
+   {
+    "term": "No-code (declarative) development",
+    "definition": "Customizing using forms and drag-and-drop tools without writing code."
+   },
+   {
+    "term": "Programmatic development",
+    "definition": "Development that uses code-based tools such as Lightning components."
+   },
+   {
+    "term": "Data type",
+    "definition": "Indicates what kind of information a field holds, such as Checkbox or Currency."
+   },
+   {
+    "term": "Field Label",
+    "definition": "The name users see for a field on the page."
+   },
+   {
+    "term": "Setup",
+    "definition": "The area where you configure and customize Salesforce, including the Object Manager."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain why Salesforce is more than CRM, using the model house analogy.",
+   "I can describe Dreamhouse Realty, Michelle and D'Angelo.",
+   "I can define database, app, object, record, field and org.",
+   "I can create a Trailhead Playground (free, up to 10).",
+   "I can install the Dreamhouse package and import the sample data.",
+   "I can explain no-code (declarative) versus programmatic development.",
+   "I can add a custom field to Contact through Setup and the Object Manager.",
+   "I know the challenge: Currency field, label Loan Amount, name Loan_Amount on Contact."
+  ],
+  "quiz": [
+   {
+    "question": "Which statement best describes the Salesforce platform?",
+    "options": [
+     "Only CRM software that stores customer data",
+     "A foundation to customize and build whatever makes your company unique, on top of standard functionality",
+     "A tool that only works with code",
+     "A spreadsheet application"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Salesforce is more than CRM. Standard features are like a model house, and the platform lets you customize and build what is unique to your company."
+   },
+   {
+    "question": "In the Salesforce database, what is a record?",
+    "options": [
+     "A column in an object table",
+     "A row in an object table",
+     "A specific instance of Salesforce",
+     "A set of objects supporting a business process"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Records are rows in object tables. Columns are fields, an org is an instance of Salesforce, and an app is a set of objects and functionality."
+   },
+   {
+    "question": "What is a field in Salesforce?",
+    "options": [
+     "A row in an object table",
+     "A column in an object table",
+     "A Salesforce instance",
+     "A playground"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Fields are columns in object tables, such as Address and Price on Property."
+   },
+   {
+    "question": "What is an org?",
+    "options": [
+     "A table in the database",
+     "A specific instance of Salesforce",
+     "A type of field",
+     "A package"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Org is short for organization, a specific instance of Salesforce. A company can have one or more."
+   },
+   {
+    "question": "Which are true of a Trailhead Playground? Select all that apply.",
+    "options": [
+     "It is a special type of Developer Edition org",
+     "It is free",
+     "You can have up to 10 at a time",
+     "You can only have one"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Playgrounds are free, are a type of Developer Edition org, and you can have up to 10. Having only one is wrong."
+   },
+   {
+    "question": "What is no-code (declarative) development?",
+    "options": [
+     "Customizing using forms and drag-and-drop tools without writing code",
+     "Building with Lightning components",
+     "Writing Apex only",
+     "Installing packages only"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "No-code development uses forms and drag-and-drop tools. Lightning components are programmatic development."
+   },
+   {
+    "question": "How do you add the Dreamhouse app to your playground?",
+    "options": [
+     "Create a custom object manually",
+     "Install a package using the package ID in the Playground Starter app's Install a Package tab",
+     "Use the App Launcher to download it from the web",
+     "Import a CSV in Setup"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "You paste the package ID `04tKY000000LOv6YAG` into the Install a Package tab, then import sample data from the Dreamhouse Settings tab."
+   },
+   {
+    "question": "When D'Angelo creates the Prequalified? field, which data type does he choose?",
+    "options": [
+     "Text",
+     "Currency",
+     "Checkbox",
+     "Date"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Prequalified? is a yes/no flag, so Checkbox is chosen. Currency is used in the challenge for Loan Amount."
+   },
+   {
+    "question": "After you create a custom field, what else does the platform do for you automatically? Select all that apply.",
+    "options": [
+     "Adds it to the user interface",
+     "Makes it usable in reports and dashboards",
+     "Makes it ready in the Salesforce mobile app",
+     "Writes Apex tests for it"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The field appears in the UI, reports and dashboards, and the mobile app. No Apex tests are generated."
+   },
+   {
+    "question": "Where do you start creating a custom field on the Contact object?",
+    "options": [
+     "Setup, then Object Manager, then Contact, then Fields & Relationships, then New",
+     "App Launcher, then Reports",
+     "Dreamhouse Settings tab, then Import Data",
+     "Profile, then Playgrounds"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Fields are created from Setup > Object Manager > Contact > Fields & Relationships > New."
+   },
+   {
+    "question": "In the hands-on challenge, what field should you create?",
+    "options": [
+     "Checkbox named Prequalified",
+     "Currency field with label Loan Amount and name Loan_Amount on Contact",
+     "Text field named Loan on Property",
+     "Currency field on Account"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The challenge requires a Currency field on the Contact object with label Loan Amount and field name Loan_Amount."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

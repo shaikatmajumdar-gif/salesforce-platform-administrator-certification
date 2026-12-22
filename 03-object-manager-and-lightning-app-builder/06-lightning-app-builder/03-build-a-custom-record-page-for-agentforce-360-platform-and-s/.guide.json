@@ -1,0 +1,239 @@
+{
+ "guide": {
+  "overview": "This unit shows how to use the Lightning App Builder to build a custom record page for an object (an Opportunity page in the walkthrough) that works in Lightning Experience on desktop and in the Salesforce mobile app. You pick a template, drag in components such as the Highlights Panel, Path, Chatter and Tabs, configure the tabs, then activate the page for your users. Activation can be the org default, an app default, an app/record type/profile assignment, or a form factor assignment. The hands-on challenge has you build a New Account Page (API name `New_Account_Page`) and make it the org default for desktop and phone.",
+  "key_learnings": [
+   {
+    "heading": "Customizing record pages",
+    "points": [
+     "Use the Lightning App Builder to add, remove, or reorder components on a record page, giving users a customized view of each object's records.",
+     "You can assign a customized record page to specific Lightning apps, so users see a page tailored to the app they are working in.",
+     "You can create a custom record page from scratch using a template, clone another custom record page, or edit an existing page.",
+     "Unlike the Home page, custom record pages are supported in Lightning Experience on desktop and also in the Salesforce mobile app."
+    ]
+   },
+   {
+    "heading": "Creating a custom record page (Opportunity walkthrough)",
+    "points": [
+     "From Setup, enter App Builder in Quick Find and select Lightning App Builder, then click New, select Record Page, and step through the wizard.",
+     "Label the page New Opportunity Page and choose Opportunity as the object. Typing in the Object field filters the list.",
+     "Choose the Header, Subheader, Right Sidebar template. The components pane shows the standard components available for the object plus any custom components installed in your org.",
+     "From the settings menu, select Always show icons. The palette icons show which form factors each component supports. For example, Chatter Feed shows on desktop and in the mobile app, but Chatter Publisher is desktop only.",
+     "Drag the Highlights Panel into the top region. Click See How It Works in the properties pane to see where its content comes from.",
+     "Add the Path component under the highlights panel, a Chatter component in the lower right region, and a Tabs component in the lower left region.",
+     "The Tabs component comes with default tabs. Click Add Tab in the details pane to add more. A new tab defaults to Details, so change its label.",
+     "To rename a tab, click it, then choose Custom from the Tab Label dropdown (it may be at the top of the list) and enter a label such as Recent Items. Click Done.",
+     "Select the Details tab on the canvas and drag a Record Detail component into the green highlighted area under it. Add Related Lists to the Related tab, Activities to the Activity tab, and the Recent Items component to the Recent Items tab.",
+     "You cannot drag tabs on the canvas to reorder them. Select the Tabs component and change the order in the properties pane (here: Details, Activity, Recent Items, Related).",
+     "Click Save, then Activate."
+    ]
+   },
+   {
+    "heading": "Activating the page",
+    "points": [
+     "There are four activation options: make it the org default for the object; make it the default object record page for specific Lightning apps; assign it to a combination of Lightning apps, record types, and profiles; or assign it to a form factor such as desktop or phone.",
+     "Form factor assignment lets you build mobile-only pages with just what field users need and desktop-only pages for users at PCs or laptops.",
+     "In the walkthrough, use the App, Record Type, and Profile tab, click Assign to Apps, Record Types, and Profiles, and step through the wizard. Assign to the Sales app, the Desktop and phone form factor, the Master record type, and the System Administrator profile.",
+     "Review the assignments (the New Page column shows New Opportunity Page), then click Save.",
+     "To deactivate: click Activation, open the App, Record Type, and Profile tab, and click Remove Assignments."
+    ]
+   },
+   {
+    "heading": "Challenge summary",
+    "points": [
+     "Create a Record Page labeled New Account Page for Account, using the Header and Right Sidebar template, with API name `New_Account_Page`.",
+     "Add a Highlights Panel and a Tabs component. Add the Activity tab. Put Activities in the Activity tab, Record Detail in the Details tab, and Related Lists in the Related tab.",
+     "Activate the page, assign it as the org default, and make it available to both desktop and phone users."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Lightning App Builder",
+    "definition": "The point-and-click tool in Setup for building Lightning pages, including record pages, by dragging components onto a template."
+   },
+   {
+    "term": "Record page",
+    "definition": "A Lightning page that shows the details of a single record of an object. You can customize it for desktop and the Salesforce mobile app."
+   },
+   {
+    "term": "Template",
+    "definition": "The page layout structure with regions that you choose when creating a page, for example Header, Subheader, Right Sidebar."
+   },
+   {
+    "term": "Highlights Panel",
+    "definition": "A component placed at the top of a record page that shows key record information."
+   },
+   {
+    "term": "Path",
+    "definition": "A component that shows the stages of a process, such as opportunity stages, on the record page."
+   },
+   {
+    "term": "Tabs component",
+    "definition": "A component that organizes other components into tabs such as Details, Activity, and Related. Its tabs are added, labeled, and reordered in the properties pane."
+   },
+   {
+    "term": "Form factor",
+    "definition": "The type of device used to view a page, such as desktop or phone."
+   },
+   {
+    "term": "Activation",
+    "definition": "Making a page visible to users as the org default, an app default, or an assignment by app, record type, profile, or form factor."
+   },
+   {
+    "term": "Remove Assignments",
+    "definition": "The option on the App, Record Type, and Profile tab of Activation that deactivates a page's assignments."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can open Lightning App Builder from Setup and start a new Record Page.",
+   "I can choose an object and a template and name the page.",
+   "I can add Highlights Panel, Path, Chatter, and Tabs components.",
+   "I can add, relabel (Custom), and reorder tabs in the properties pane.",
+   "I know which components support which form factors (Always show icons).",
+   "I can list the four activation options.",
+   "I can assign a page to an app, record type, profile, and form factor.",
+   "I can deactivate a page with Remove Assignments.",
+   "I can complete the New Account Page challenge with API name `New_Account_Page` as the org default for desktop and phone."
+  ],
+  "quiz": [
+   {
+    "question": "Which tool do you use to create a custom record page for Lightning Experience and the Salesforce mobile app?",
+    "options": [
+     "Schema Builder",
+     "Lightning App Builder",
+     "Process Builder",
+     "Page Layout editor only"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Lightning App Builder is where you create record pages by choosing a template and adding components. The other options are not used for this."
+   },
+   {
+    "question": "Which of the following are valid activation options for a custom record page?",
+    "options": [
+     "Org default for the object",
+     "Default record page for specific Lightning apps",
+     "Combination of apps, record types, and profiles",
+     "Assignment to a form factor such as desktop or phone"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "All four are activation options listed in the unit."
+   },
+   {
+    "question": "How do you change the order of tabs in a Tabs component?",
+    "options": [
+     "Drag the tabs on the canvas",
+     "Change the order in the properties pane of the Tabs component",
+     "Clone the page",
+     "You cannot reorder tabs"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Tabs can't be dragged on the canvas. You adjust their order in the properties pane."
+   },
+   {
+    "question": "Which component is supported on desktop only, not in the Salesforce mobile app, according to the unit?",
+    "options": [
+     "Chatter Feed",
+     "Chatter Publisher",
+     "Highlights Panel",
+     "Tabs"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit says Chatter Feed shows on both desktop and mobile, but Chatter Publisher is supported on desktop only. The palette icons show form factor support."
+   },
+   {
+    "question": "How do you give a newly added tab a name other than the default Details label?",
+    "options": [
+     "Delete the Tabs component and recreate it",
+     "Select Custom in the Tab Label dropdown and enter a label",
+     "Rename the object",
+     "Edit the tab in Object Manager"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Select the tab, choose Custom from the Tab Label dropdown, and type a label such as Recent Items."
+   },
+   {
+    "question": "How do you deactivate a custom page that was assigned by app, record type, and profile?",
+    "options": [
+     "Delete the Lightning App",
+     "Click Activation, open the App, Record Type, and Profile tab, and click Remove Assignments",
+     "Change the template",
+     "Rename the page"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Remove Assignments on the App, Record Type, and Profile tab of Activation removes the page's assignments."
+   },
+   {
+    "question": "How do custom record pages differ from the Home page in terms of device support?",
+    "options": [
+     "Record pages work only on desktop",
+     "Record pages work on desktop and in the Salesforce mobile app",
+     "Home pages work in mobile but record pages do not",
+     "There is no difference"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit says that unlike the Home page, custom record pages are supported in Lightning Experience on desktop and in the Salesforce mobile app."
+   },
+   {
+    "question": "In the walkthrough, which values are used in the assignment wizard?",
+    "options": [
+     "Service app, Desktop only, Master record type, Standard User profile",
+     "Sales app, Desktop and phone, Master record type, System Administrator profile",
+     "Any app, Phone only, any record type, any profile",
+     "Sales app, Desktop only, Master record type, System Administrator profile"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The page is assigned to the Sales app, Desktop and phone form factor, Master record type, and System Administrator profile so you can view it on both desktop and phone."
+   },
+   {
+    "question": "In which ways can you start a custom record page?",
+    "options": [
+     "From scratch using a template",
+     "Clone another custom record page",
+     "Edit an existing page",
+     "Import from a CSV file"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "You can create it from scratch with a template, clone a custom page, or edit an existing page. CSV import isn't an option."
+   },
+   {
+    "question": "What does the challenge require for the New Account Page?",
+    "options": [
+     "Make it the org default and available to desktop and phone",
+     "Assign it only to the System Administrator profile on phone",
+     "Leave it inactive",
+     "Use the Header, Subheader, Right Sidebar template"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The challenge says to activate the page, assign it as the org default, and make it available to both desktop and phone. It uses the Header and Right Sidebar template."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

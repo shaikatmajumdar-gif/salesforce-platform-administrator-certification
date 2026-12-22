@@ -1,0 +1,194 @@
+{
+ "guide": {
+  "overview": "This unit explains how to keep Salesforce campaigns organized. You learn how the Parent Campaign field builds campaign hierarchies of up to five levels (three is common), which Campaign Results fields roll up the hierarchy, and how campaign record types let you track different details for different kinds of marketing efforts. The running example is Margaret at All-Seasons, who is launching a new wood-fired grill and wants to group her campaigns and see overall results.",
+  "key_learnings": [
+   {
+    "heading": "Organize campaigns with hierarchies",
+    "points": [
+     "A campaign hierarchy relates campaigns to each other by using the Parent Campaign field on the campaign record.",
+     "A hierarchy can have as many as five levels, but three levels works well for many companies.",
+     "To make a campaign a child of another: first create the parent campaign, then create the child campaign and enter the parent campaign name in its Parent Campaign field.",
+     "There is no separate hierarchy record, no Hierarchy button and no Setup step to build it. The relationship comes only from the Parent Campaign field."
+    ]
+   },
+   {
+    "heading": "Ways to structure a hierarchy",
+    "points": [
+     "By marketing strategy: the top level is an overall strategic focus (such as selling a new product or building brand awareness). The second level covers aspects of that focus (product launch, getting purchaser feedback, upselling previous customers). The third level holds individual efforts (an email, an online ad, an invitation to a demo, or the demo itself).",
+     "By time period: the top level is the entire year, the second level is each fiscal quarter, and the third level is the individual campaigns in each quarter.",
+     "By large event: the top level is the event (such as an annual conference), the second level is supporting efforts like registration and emails, and the third level is individual sessions at the conference."
+    ]
+   },
+   {
+    "heading": "What a hierarchy looks like and what rolls up",
+    "points": [
+     "Example: for the new wood-fired grill, the top level is a rollup of all product marketing efforts, the second level has big initiatives like the product launch and getting customer feedback, and the third level has individual programs such as emails and demos.",
+     "Fields from the Campaign Results section of a campaign record, such as responses and converted leads, roll up to parent campaigns throughout the hierarchy.",
+     "This lets Margaret see overall results for the whole product launch and for the whole new product strategy.",
+     "In the Product Launch campaign she can also see the opportunities and revenue of the email and demo campaigns beneath it."
+    ]
+   },
+   {
+    "heading": "Campaign record types",
+    "points": [
+     "Record types let you create customized campaign records for each type of campaign you run, so you can track different details for different kinds of marketing efforts.",
+     "Example: an email campaign record type can include a field for the email template used. A demo event record type can have custom fields such as venue (location), timing, equipment needed, and number of staff.",
+     "The more fields you track, the more detailed your results.",
+     "Resources for further reading: Salesforce Help topics on creating record types, considerations for creating and updating record types and picklists, and assigning page layouts to profiles or record types."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Campaign hierarchy",
+    "definition": "A set of campaigns related to each other through the Parent Campaign field, with up to five levels."
+   },
+   {
+    "term": "Parent Campaign field",
+    "definition": "The field on a campaign record where you enter the name of the campaign above it in the hierarchy."
+   },
+   {
+    "term": "Child campaign",
+    "definition": "A campaign that has another campaign entered in its Parent Campaign field."
+   },
+   {
+    "term": "Campaign Results",
+    "definition": "A section of the campaign record with fields such as responses and converted leads. These roll up to parent campaigns."
+   },
+   {
+    "term": "Campaign record type",
+    "definition": "A configuration that lets you track different fields and details for different kinds of campaigns, such as email or demo events."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain that the Parent Campaign field creates the hierarchy.",
+   "I know a hierarchy has up to five levels and three is common.",
+   "I can describe the three ways to structure a hierarchy: strategy, time period and event.",
+   "I know that Campaign Results fields such as responses and converted leads roll up to parent campaigns.",
+   "I can explain that record types track different details for different kinds of campaigns, with examples."
+  ],
+  "quiz": [
+   {
+    "question": "Name two campaign record fields that roll up to a parent campaign.",
+    "options": [
+     "Campaign member and engagement score",
+     "Number of opportunities and owner names",
+     "Hours of video and number of emails",
+     "Responses and converted leads"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Fields from the Campaign Results section, such as responses and converted leads, roll up to parent campaigns. The other pairs include items like owner names, engagement score and hours of video that are not rolled-up results fields."
+   },
+   {
+    "question": "What is the most common number of levels in a campaign hierarchy?",
+    "options": [
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A hierarchy can have up to five levels, but three levels works well for many companies. Five is the maximum, not the most common."
+   },
+   {
+    "question": "How do you create a campaign hierarchy?",
+    "options": [
+     "Click the Hierarchy option on the campaign record.",
+     "Enter a campaign name in the Parent Campaign field on a campaign record.",
+     "Create the hierarchy in Setup.",
+     "Create a hierarchy record and then add campaigns to the record."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "You build a hierarchy by creating the parent campaign, then entering its name in the Parent Campaign field of the child campaign. There is no hierarchy record, button or Setup step for this."
+   },
+   {
+    "question": "What can you do with campaign record types?",
+    "options": [
+     "Add marketing assets to campaigns.",
+     "Track campaign member responses.",
+     "Track different details for different kinds of campaigns.",
+     "Report on campaign expenses."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Record types let you customize campaign records for each kind of campaign, such as an email template field for emails and venue and staffing fields for demo events."
+   },
+   {
+    "question": "What is the maximum number of levels a campaign hierarchy can have?",
+    "options": [
+     "3",
+     "4",
+     "5",
+     "10"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "A hierarchy can have as many as five levels."
+   },
+   {
+    "question": "Which approach is a valid way to organize a campaign hierarchy?",
+    "options": [
+     "By marketing strategy",
+     "By time period such as year, quarter, and individual campaigns",
+     "By a large event such as an annual conference",
+     "All of the above"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "The unit describes all three: grouping by marketing strategy, by time period, and by large event."
+   },
+   {
+    "question": "In a time-period hierarchy, what does the second level typically represent?",
+    "options": [
+     "The entire year",
+     "Each fiscal quarter",
+     "Individual campaigns",
+     "Conference sessions"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The top level is the entire year, the second level is each fiscal quarter, and the third level is the individual campaigns per quarter."
+   },
+   {
+    "question": "Which steps make one campaign a child of another?",
+    "options": [
+     "Create the parent campaign.",
+     "Create the child campaign and enter the parent campaign name in the Parent Campaign field.",
+     "Create a hierarchy record in Setup.",
+     "Click Hierarchy on the parent campaign."
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "Creating the parent first and then naming it in the child's Parent Campaign field is the process. Setup hierarchy records and Hierarchy buttons are not part of it."
+   },
+   {
+    "question": "Margaret wants to track the venue and number of staff for demo events but an email template for email campaigns. What should she use?",
+    "options": [
+     "A separate campaign record type for each kind of campaign",
+     "A deeper hierarchy",
+     "Only one record type for all campaigns",
+     "Parent Campaign fields"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Record types let her give each kind of campaign its own fields, like Venue and Number of Staff for demo events. A hierarchy groups campaigns but does not change which fields they track."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

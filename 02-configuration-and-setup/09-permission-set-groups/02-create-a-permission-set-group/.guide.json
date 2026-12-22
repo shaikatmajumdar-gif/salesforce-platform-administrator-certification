@@ -1,0 +1,253 @@
+{
+ "guide": {
+  "overview": "This unit walks you through creating your first permission set group, `Sales Processing`, for a sales orders processing job function requested by VP of sales E.J. Agarwal. You build two task-based permission sets (`Sales Orders` and `Sales Contracts`), create two users, bundle the permission sets into a group, assign a user, and see that licensing rules still apply. You also learn how to analyze your existing profiles and permission sets so you can move from a profile-based model to one that uses permission set groups. The hands-on challenge asks you to add the Edit Activated Orders app permission to the `Sales Orders` permission set.",
+  "key_learnings": [
+   {
+    "heading": "Business requirements",
+    "points": [
+     "Some sales staff need to change orders (User Group 1). Others need to change both orders and contracts (User Group 2).",
+     "Create permission sets based on tasks, then group them in a permission set group that matches the job function.",
+     "Permission sets stay reusable. You can assign them individually or include them in other groups, so you avoid making a unique permission set for one person.",
+     "Permission set `Sales Orders`: activate, read, create, edit and delete orders.",
+     "Permission set `Sales Contracts`: read, create, edit and delete contracts."
+    ]
+   },
+   {
+    "heading": "Creating the permission sets",
+    "points": [
+     "In Setup, use Quick Find to open Permission Sets, click New, enter the Label, and keep License as None.",
+     "For `Sales Orders`, open App Permissions, click Edit, and enable Activate Orders in the Sales section. On save, a Permission Changes Confirmation shows that Read Order and Edit Order are also enabled, because activating orders depends on reading and editing them.",
+     "Then open Object Settings for Orders, click Edit, and enable Create and Delete.",
+     "For `Sales Contracts`, open Object Settings for Contracts, click Edit, and enable Read, Create, Edit and Delete."
+    ]
+   },
+   {
+    "heading": "Creating users",
+    "points": [
+     "Max Jackson: title Sales Contracts Manager, license Salesforce, profile Minimum Access - Salesforce.",
+     "Anuj Singh: title Sales Coordinator, license Force.com - Free, profile Force.com - Free User.",
+     "Any email address works. Username and Nickname populate automatically."
+    ]
+   },
+   {
+    "heading": "Creating the permission set group and assigning users",
+    "points": [
+     "In Setup, open Permission Set Groups, click New Permission Set Group, enter the label `Sales Processing`, and save.",
+     "Under Permission Sets, click Permission Sets in Group, then Add Permission Set. Select `Sales Orders` and `Sales Contracts`, click Add, then Done.",
+     "Confirm that the group status is Updated. Under Combined Permissions, Object Settings shows the access from both permission sets for Contracts and Orders.",
+     "To assign users, click Manage Assignments, then Add Assignments. Select the user, click Next, then Assign.",
+     "Max Jackson is assigned successfully. Anuj Singh causes an error, because his Force.com - Free license does not permit the permissions. Licensing requirements are the same for permission set groups as for permission sets."
+    ]
+   },
+   {
+    "heading": "Analyzing your existing permissions structure",
+    "points": [
+     "Follow the principle of least privilege: users get the least permissions needed for their job.",
+     "Profiles provide default settings such as default record type and IP range. Each user has only one profile. Salesforce recommends the Minimum Access - Salesforce profile as a best practice.",
+     "Permission sets are collections of settings and permissions that allow additional tasks the profile does not enable.",
+     "Permission set groups bundle permission sets. Users receive the combined permissions of all permission sets in the group. Groups correspond to job functions.",
+     "Analysis steps: list the tasks in the job function, decide whether to modify existing permission sets or create new ones, then check which users perform that function and assign them.",
+     "If a user should not have a permission, ask whether the group needs it. If it does, consider assigning the user to a different group that suits them better.",
+     "When you create a new permission set, consider whether other job functions and groups could reuse it.",
+     "If a job function changes, update the group by adding a permission set or by adding a permission to an existing permission set in the group."
+    ]
+   },
+   {
+    "heading": "Tools to help",
+    "points": [
+     "The User Access and Permissions Assistant app on AgentExchange helps you see a user's permissions and convert some profiles to permission sets.",
+     "Click View Summary on a permission set or group detail page to see enabled object, user, field and custom permissions. It also shows which groups include a permission set, and the reverse.",
+     "After analysis, migrate your profile-based model to the permission set and permission set group model."
+    ]
+   },
+   {
+    "heading": "Hands-on challenge",
+    "points": [
+     "Permission set: `Sales Orders`. App: Sales. App permission: Edit Activated Orders."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Permission set",
+    "definition": "A collection of settings and permissions that grants users access to extra tasks beyond their profile."
+   },
+   {
+    "term": "Permission set group",
+    "definition": "A bundle of permission sets. Users assigned to it receive the combined permissions of all its permission sets, and it corresponds to a job function."
+   },
+   {
+    "term": "Profile",
+    "definition": "Provides a user's default settings, such as default record type and IP range. Each user has exactly one."
+   },
+   {
+    "term": "Minimum Access - Salesforce",
+    "definition": "The profile Salesforce recommends as a best practice to assign to users, with additional access granted through permission sets."
+   },
+   {
+    "term": "Principle of least privilege",
+    "definition": "Users should have only the permissions necessary to do their job."
+   },
+   {
+    "term": "Combined Permissions",
+    "definition": "The section of a permission set group that shows the merged access from all permission sets in the group."
+   },
+   {
+    "term": "User Access and Permissions Assistant",
+    "definition": "An AgentExchange app that shows user permissions and can convert some profiles to permission sets."
+   },
+   {
+    "term": "View Summary",
+    "definition": "A button on permission set and group detail pages that shows enabled permissions and related groups or sets."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain why permission sets are task-based and reusable.",
+   "I can create the `Sales Orders` and `Sales Contracts` permission sets with the right permissions.",
+   "I know why enabling Activate Orders also enables Read and Edit Order.",
+   "I can create a permission set group, add permission sets to it, and confirm the Updated status.",
+   "I can assign users with Manage Assignments and explain why a license mismatch causes an error.",
+   "I can describe the roles of profiles, permission sets and permission set groups.",
+   "I can state the principle of least privilege and the steps to analyze existing permissions.",
+   "I know what the User Access and Permissions Assistant and View Summary do.",
+   "I know the challenge: enable Edit Activated Orders in `Sales Orders`."
+  ],
+  "quiz": [
+   {
+    "question": "What happens when you enable Activate Orders in the `Sales Orders` permission set?",
+    "options": [
+     "Only Activate Orders is enabled",
+     "Read Order and Edit Order are also enabled, because activation depends on them",
+     "Create Order and Delete Order are also enabled",
+     "The save fails until you enable Read Order manually"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A Permission Changes Confirmation shows that Read Order and Edit Order are enabled too, since order activation depends on reading and editing orders. Create and Delete are not included and had to be enabled separately in Object Settings."
+   },
+   {
+    "question": "Why did adding Anuj Singh to the `Sales Processing` group produce an error?",
+    "options": [
+     "The group was still in Outdated status",
+     "Anuj has the wrong title",
+     "His Force.com - Free license does not permit the permissions in the group",
+     "Only one user can be assigned to a group"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Licensing rules are the same as for permission sets. A user can't be assigned a group whose permissions their license doesn't allow. Title and the number of assignees are not the cause."
+   },
+   {
+    "question": "How many profiles can each user have?",
+    "options": [
+     "One",
+     "Two",
+     "Unlimited",
+     "One per permission set"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Each user has only one profile. Permission sets and groups add further access."
+   },
+   {
+    "question": "Which statements about permission set groups are true?",
+    "options": [
+     "They correspond to job functions",
+     "Users receive the combined permissions of all permission sets in the group",
+     "Permission sets in a group cannot be assigned to users individually",
+     "They can be updated if a job function changes"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "Groups map to job functions, combine permissions, and are easy to adjust by adding permission sets or permissions. Permission sets stay reusable and can still be assigned individually or used in other groups."
+   },
+   {
+    "question": "Which profile does Salesforce recommend as a best practice to assign to users?",
+    "options": [
+     "Standard User",
+     "Minimum Access - Salesforce",
+     "System Administrator",
+     "Force.com - Free User"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Minimum Access - Salesforce is recommended, and access is then granted through permission sets and groups."
+   },
+   {
+    "question": "After creating the group, which status should you confirm before checking Combined Permissions?",
+    "options": [
+     "Active",
+     "Updated",
+     "Assigned",
+     "Muted"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The group status should be Updated, which shows the combined permissions have been calculated."
+   },
+   {
+    "question": "Which permission set contains Create and Delete on Orders in this unit?",
+    "options": [
+     "`Sales Contracts`",
+     "`Sales Processing`",
+     "`Sales Orders`",
+     "Minimum Access - Salesforce"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "`Sales Orders` holds the order permissions. `Sales Contracts` holds contract permissions, and `Sales Processing` is the group that contains both."
+   },
+   {
+    "question": "A user in the `Sales Processing` group should not have Activate Orders. What does the unit suggest?",
+    "options": [
+     "Ignore it",
+     "Check whether the group needs the permission. If it does, see whether the user fits a different, better-suited group",
+     "Delete the user",
+     "Change the user's license to Salesforce Platform"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Permissions in the group must align with the job function's tasks. Review the function's goals, and consider a different group for the user if needed."
+   },
+   {
+    "question": "What does View Summary on a permission set or group show?",
+    "options": [
+     "Login history",
+     "Enabled object, user, field and custom permissions, and which groups include the permission set and vice versa",
+     "Only the assigned users",
+     "Only the license type"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The summaries show enabled permissions and the relationships between groups and permission sets."
+   },
+   {
+    "question": "What is the app permission requirement of the hands-on challenge?",
+    "options": [
+     "Enable Edit Activated Orders in the Sales app permissions of `Sales Orders`",
+     "Delete the `Sales Contracts` set",
+     "Assign Anuj Singh to the group",
+     "Create a new profile"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The challenge checks that the `Sales Orders` permission set has the Edit Activated Orders app permission in the Sales section."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

@@ -1,0 +1,252 @@
+{
+ "guide": {
+  "overview": "This unit shows how to narrow report results with filters in the Lightning Experience report builder. You learn the five filter types (standard filters, field filters, filter logic, cross filters and row limits), how to build each one using the Ursa Major Solar examples (Lance and Erin), and how to lock a filter so people can't change it on the report run page. The unit ends with a hands-on challenge: a Cases report that combines field filters with filter logic.",
+  "key_learnings": [
+   {
+    "heading": "Filter types in the report builder",
+    "points": [
+     "Standard Filter: most objects include them. The common ones are Show Me (groupings such as My accounts or All accounts) and a date field filter (a field such as Created Date or Last Activity plus a range such as All Time or Last Month).",
+     "Field Filter: you set a field, an operator and a value. Add one by using the search bar on the Filters tab or by dragging a field from the Fields list. Field filters are also used in list views, workflow rules and other areas.",
+     "Filter Logic: Boolean conditions that control how field filters are evaluated. You must add at least 1 field filter first. It applies to field filters only, not to standard filters.",
+     "Cross Filter: filters a report by a child object using WITH or WITHOUT conditions. You can add subfilters on fields of the child object.",
+     "Row Limit: for ungrouped (tabular) reports. You choose the maximum number of rows, a sort field and a sort order. A tabular report can be the source report for a dashboard table or chart component only if it limits the rows it returns."
+    ]
+   },
+   {
+    "heading": "Adding a field filter (Direct Customer Accounts example)",
+    "points": [
+     "Open the report from Reports, click Edit, then click Filters.",
+     "Click the Show Me standard filter, choose My accounts and click Apply.",
+     "On the Filters tab, click Add filter and choose the Type field. Set the operator to equals, set the value to Customer - Direct and click Apply. Then click Save & Run.",
+     "Depending on your practice org, the report may show no data at runtime.",
+     "Be careful with the not equals operator. It can make a report run slowly or time out. See the Filter Operators Reference for the full list of operators."
+    ]
+   },
+   {
+    "heading": "Cross filters",
+    "points": [
+     "Cross filters extend a report to objects related to the objects in the report type. They need no code or formulas.",
+     "The most common use case is exception reporting. Examples: Accounts with early-stage Opportunities, stale Opportunities (no activities in the past 90 days) and orphan Contacts (Contacts without Accounts).",
+     "To build one: on the Filters tab, click the More Actions arrow and select Add Cross Filter. Choose the parent object in Show Me. The parent you choose determines which child objects are listed.",
+     "Choose the operator with (or without) and pick the secondary (child) object, such as Opportunities. Click Apply.",
+     "Use Add Opportunities Filter to add a subfilter. The child object determines which fields are available. The example was Stage equals Prospecting, Qualification, Needs Analysis and Value Proposition.",
+     "You can add more subfilters to narrow the list further."
+    ]
+   },
+   {
+    "heading": "Filter logic",
+    "points": [
+     "Without filter logic, multiple field filters are combined with AND by default, for example 1 AND 2.",
+     "To change this, click the More Actions arrow in the Filters pane and select Add Filter Logic. Edit the expression, for example 1 OR 2, then click Apply.",
+     "Example: Amount greater than 100000 (1) OR Probability (%) greater than 50 (2). Set Close Date to All Time to see data.",
+     "Probability is also a standard filter on Opportunity reports. Filter logic can't apply to standard filters, so you add a separate field filter on Probability (%).",
+     "Adding filter 3, Stage contains Closed, and using (1 OR 2) AND NOT 3 excludes closed-stage opportunities. The number after NOT is the filter number to exclude.",
+     "Supported operations are AND (both values), OR (either value) and NOT (excludes records matching the filter). Parentheses group conditions. You can also exclude values with not equal to or does not contain in the filter definition."
+    ]
+   },
+   {
+    "heading": "Locking filters on the report run page",
+    "points": [
+     "Filters set in the report builder become selectable on the report run page, so a viewer can choose different filter values.",
+     "To stop that, select the Locked checkbox on the filter and click Apply. Example: a Lead Source filter set to Contains Partner, locked so the indirect sales team sees only partner opportunities.",
+     "Save the report before sharing it with the locked filter applied. On the run page, the Filter icon then shows the filter as set and locked."
+    ]
+   },
+   {
+    "heading": "Challenge summary",
+    "points": [
+     "Create a Cases report and set the Units standard filter to Days.",
+     "Add field filters on Industry, Status and Type: Industry equals Energy (1), Industry equals Electronics (2), Status not equal to Escalated (3) and Type equals Structural (4).",
+     "Set the filter logic to (1 OR 2) AND 3 AND NOT 4.",
+     "Name the report Cases by Status and save it in the Public Reports folder."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Standard filter",
+    "definition": "A built-in filter on an object, usually Show Me and a date field with a date range. Filter logic doesn't apply to it."
+   },
+   {
+    "term": "Field filter",
+    "definition": "A filter defined by a field, an operator and a value. Filter logic can be applied to it."
+   },
+   {
+    "term": "Filter logic",
+    "definition": "Boolean expression (AND, OR, NOT, parentheses) that controls how field filters are combined."
+   },
+   {
+    "term": "Cross filter",
+    "definition": "A filter that includes or excludes records based on related child records, using WITH or WITHOUT. It can have subfilters on the child object."
+   },
+   {
+    "term": "Subfilter",
+    "definition": "A filter on fields of the child object in a cross filter."
+   },
+   {
+    "term": "Row limit",
+    "definition": "Setting on tabular reports for the maximum rows shown, plus a sort field and order."
+   },
+   {
+    "term": "Locked filter",
+    "definition": "A filter whose value can't be changed by people viewing the report on the run page."
+   },
+   {
+    "term": "Exception reporting",
+    "definition": "Finding records that lack something, such as stale opportunities or contacts without accounts. Cross filters are commonly used for it."
+   }
+  ],
+  "code_examples": [
+   {
+    "title": "Filter logic examples",
+    "language": "text",
+    "code": "Filters:\n1. Amount greater than 100000\n2. Probability (%) greater than 50\n3. Stage contains Closed\n\nDefault:          1 AND 2\nEither/or:        1 OR 2\nExclude closed:   (1 OR 2) AND NOT 3\n\nChallenge:        (1 OR 2) AND 3 AND NOT 4"
+   }
+  ],
+  "revision_checklist": [
+   "Name the five filter types and what each does.",
+   "Know that filter logic works only on field filters and needs at least 1 field filter.",
+   "Know the default combination (AND) and how to write OR and NOT with parentheses.",
+   "Know the steps to add a cross filter and subfilter, and that the child object determines the subfilter fields.",
+   "Remember the not equals performance warning.",
+   "Know how to lock a filter and that you save the report before sharing it.",
+   "Recall the challenge: Cases report, Units = Days, logic (1 OR 2) AND 3 AND NOT 4, name Cases by Status, folder Public Reports."
+  ],
+  "quiz": [
+   {
+    "question": "Which filter type can NOT be used in filter logic?",
+    "options": [
+     "Field filter",
+     "Standard filter",
+     "Both field and standard filters",
+     "Cross filter subfilters only"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Filter logic applies to field filters, not standard filters. That's why Probability needs a separate field filter in the Opportunity example."
+   },
+   {
+    "question": "Which operator can cause a report to run slowly or time out?",
+    "options": [
+     "equals",
+     "contains",
+     "not equals",
+     "greater than"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The unit warns that not equals can hurt performance or cause timeouts."
+   },
+   {
+    "question": "What do cross filters use to filter a report by a child object?",
+    "options": [
+     "GROUP BY and HAVING",
+     "WITH or WITHOUT conditions",
+     "Formula fields",
+     "Apex triggers"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Cross filters use WITH or WITHOUT, such as Accounts with Opportunities. They need no code or formulas."
+   },
+   {
+    "question": "Which of these are common cross filter use cases (exception reporting)?",
+    "options": [
+     "Accounts with early-stage Opportunities",
+     "Opportunities without activities in the past 90 days",
+     "Contacts without Accounts",
+     "Changing a report's folder"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "These are the three examples in the unit. Changing a folder isn't a filtering use case."
+   },
+   {
+    "question": "You have filters 1 (Amount > 100000), 2 (Probability > 50) and 3 (Stage contains Closed). Which logic gives records meeting 1 or 2 but not closed stages?",
+    "options": [
+     "1 AND 2 AND 3",
+     "1 OR 2 OR 3",
+     "(1 OR 2) AND NOT 3",
+     "1 OR (2 AND 3)"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Parentheses group the OR. NOT 3 excludes records matching filter 3."
+   },
+   {
+    "question": "What must exist before you can add filter logic?",
+    "options": [
+     "A cross filter",
+     "At least 1 field filter",
+     "A row limit",
+     "A locked filter"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit states you must add at least 1 field filter before applying filter logic."
+   },
+   {
+    "question": "How do you prevent viewers from changing a filter value on the report run page?",
+    "options": [
+     "Select the Locked checkbox on the filter and save the report",
+     "Delete the filter",
+     "Move the report to a private folder",
+     "Use the NOT operator"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Locking the filter keeps its value fixed on the run page. Save the report before sharing it."
+   },
+   {
+    "question": "In a cross filter built from Show Me = Accounts with Opportunities, which fields are available for the subfilter?",
+    "options": [
+     "Account fields",
+     "Opportunity fields",
+     "User fields only",
+     "Report type fields"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The child object in the cross filter determines the available subfilter fields."
+   },
+   {
+    "question": "Row limit is available for which type of report?",
+    "options": [
+     "Matrix",
+     "Summary",
+     "Ungrouped (tabular)",
+     "Joined"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Row Limit applies to ungrouped (tabular) reports. Such a report can be a dashboard table or chart source if it limits the rows it returns."
+   },
+   {
+    "question": "In the challenge, what filter logic is required?",
+    "options": [
+     "1 OR 2 OR 3 OR 4",
+     "(1 OR 2) AND 3 AND NOT 4",
+     "1 AND 2 AND 3 AND 4",
+     "(1 AND 2) OR 3 OR 4"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The challenge needs Industry to be Energy or Electronics, Status not Escalated, and Type Structural excluded."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

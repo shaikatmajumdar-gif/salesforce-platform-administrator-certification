@@ -1,0 +1,256 @@
+{
+ "guide": {
+  "overview": "This unit introduces Agentforce, the Salesforce platform for building and deploying AI agents. You follow Linda Rosenberg, a Salesforce admin at Cloud Kicks, who wants to automate repetitive work and give customers faster, more personalized help. The unit explains what Agentforce is, its out-of-the-box actions, and its three main characteristics: Trusted, Contextual and Accurate, and Predictable. It also shows how a customer conversation improves with an AI agent.",
+  "key_learnings": [
+   {
+    "heading": "What Agentforce is",
+    "points": [
+     "Agentforce is a complete, extensible, and open platform for building and deploying AI agents using your existing workflows, data, and integrations.",
+     "AI agents are goal-oriented AI applications that perform tasks and business interactions.",
+     "Agentforce can initiate and complete a sequence of tasks, handle natural language conversations, and securely provide relevant answers drawn from business data.",
+     "It works on desktop and mobile, across a wide range of workflows and interactions.",
+     "You don't need to write code to set up an agent. You enable Agentforce and then create an agent."
+    ]
+   },
+   {
+    "heading": "Out-of-the-box agent actions and extensibility",
+    "points": [
+     "Summarize Salesforce records such as opportunities, accounts, and cases.",
+     "Draft or revise emails.",
+     "Find and update Salesforce records.",
+     "Aggregate Salesforce data.",
+     "Answer questions with information from your knowledge base.",
+     "You can extend an agent with your existing Salesforce Platform. For example, an existing flow that makes product recommendations can be added to an agent with a few clicks."
+    ]
+   },
+   {
+    "heading": "Trusted",
+    "points": [
+     "Trust is Salesforce's #1 value, and Agentforce is built with Trust at the core.",
+     "Agents respect Salesforce standard access controls, so they act securely.",
+     "Agentforce integrates with the Einstein Trust Layer, a secure AI architecture built into the Salesforce Platform.",
+     "Data grounding: the Trust Layer grounds and enriches generative prompts with trusted company data.",
+     "Zero-data retention: your data is never retained by third-party LLM providers.",
+     "AI monitoring: AI interactions are logged, giving visibility into each user interaction.",
+     "You can also configure guardrails that guide agent behavior and help it comply with business policies and industry regulations. The Trust Layer doesn't replace guardrails."
+    ]
+   },
+   {
+    "heading": "Contextual and Accurate",
+    "points": [
+     "Without context, AI models tend to give inaccurate, generic, or unhelpful responses.",
+     "Data 360 gives agents dynamic access to the data they need. It connects structured and unstructured data (CRM data, Slack data, knowledge articles, external data lakes) without copying data from existing warehouses.",
+     "Metadata gives agents the context of your business and the actions available to them. Every field, label, entry, and automation is tagged with metadata that Agentforce can read. This tells the agent how to use a flow or what data to pull in.",
+     "Using real-time data keeps agent interactions with employees and customers accurate."
+    ]
+   },
+   {
+    "heading": "Predictable",
+    "points": [
+     "LLMs are probabilistic, so their output can't be predicted with 100% certainty.",
+     "Businesses often need agents to follow business rules the same way every time.",
+     "Agentforce gives explicit control over agent behavior.",
+     "Agent Script is the language for building agents in Agentforce. It combines the flexibility of natural language with the reliability of programmatic expressions, so agents can follow a defined, predictable path when needed."
+    ]
+   },
+   {
+    "heading": "Cloud Kicks use case",
+    "points": [
+     "Without Agentforce, customer Alex waits on hold and gets delayed, incomplete answers about delivery, store locations, and running trails.",
+     "With Agentforce, the AI agent joins immediately, greets the customer, and answers each question with specific details and no pauses.",
+     "Linda's goals are to boost employee productivity by automating repetitive tasks and to give customers more personalized responses."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agentforce",
+    "definition": "A complete, extensible, and open platform for building and deploying AI agents using your existing workflows, data, and integrations."
+   },
+   {
+    "term": "AI agent",
+    "definition": "A goal-oriented AI application that performs tasks and business interactions."
+   },
+   {
+    "term": "Einstein Trust Layer",
+    "definition": "A secure AI architecture built into the Salesforce Platform that provides data grounding, zero-data retention, and AI monitoring."
+   },
+   {
+    "term": "Data grounding",
+    "definition": "Enriching generative prompts with trusted company data."
+   },
+   {
+    "term": "Zero-data retention",
+    "definition": "Third-party LLM providers do not retain your data."
+   },
+   {
+    "term": "Guardrails",
+    "definition": "Configurable controls that guide agent behavior and help ensure compliance with business policies and industry regulations."
+   },
+   {
+    "term": "Data 360",
+    "definition": "Gives agents dynamic access to structured and unstructured data without copying it from existing warehouses."
+   },
+   {
+    "term": "Metadata",
+    "definition": "Tags on every field, label, entry, and automation that let agents understand business context and available actions."
+   },
+   {
+    "term": "Agent Script",
+    "definition": "The language for building agents in Agentforce, combining natural language flexibility with programmatic reliability."
+   },
+   {
+    "term": "Probabilistic system",
+    "definition": "A system, such as an LLM, whose output can't be predicted with 100% certainty."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can define Agentforce and AI agents.",
+   "I can list out-of-the-box agent actions.",
+   "I can name the three Trust Layer features: data grounding, zero-data retention, and AI monitoring.",
+   "I know guardrails are configured separately from the Trust Layer.",
+   "I can explain how Data 360 and metadata make agents contextual and accurate.",
+   "I can explain why LLMs are unpredictable and how Agent Script helps.",
+   "I can describe how Agentforce improves the Cloud Kicks customer interaction."
+  ],
+  "quiz": [
+   {
+    "question": "What is Agentforce?",
+    "options": [
+     "A large language model",
+     "A complete, extensible, and open platform for building and deploying AI agents",
+     "A suite of Einstein bots",
+     "A Lightning web component"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Agentforce is a complete, extensible, and open platform for building and deploying AI agents. It is not an LLM, a bot suite, or a Lightning web component."
+   },
+   {
+    "question": "Which of these is a benefit of Agentforce being integrated with the Trust Layer?",
+    "options": [
+     "Third-party LLM providers never retain your data.",
+     "A human must review every interaction that an AI agent has with an end user.",
+     "AI interactions need to be manually entered in logs.",
+     "You don’t have to set up guardrails for your agent."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The Trust Layer provides zero-data retention. Interactions are logged automatically, not manually. Human review isn't required for every interaction, and guardrails are still configured separately."
+   },
+   {
+    "question": "Which are out-of-the-box actions an AI agent can take?",
+    "options": [
+     "Summarize records such as cases",
+     "Draft or revise emails",
+     "Answer questions from your knowledge base",
+     "Rewrite your org's Apex code automatically"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Summarizing records, drafting emails, and answering from knowledge are listed out-of-the-box actions. Rewriting Apex is not."
+   },
+   {
+    "question": "Do you need to write code to set up an AI agent in Salesforce?",
+    "options": [
+     "Yes, Apex is required",
+     "Yes, Java is required",
+     "No, you enable Agentforce and create an agent",
+     "No, but you must first copy all data to a warehouse"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The unit says you don't need code. You enable Agentforce and then create an agent."
+   },
+   {
+    "question": "Which Trust Layer capabilities are described in this unit?",
+    "options": [
+     "Data grounding",
+     "Zero-data retention",
+     "AI monitoring",
+     "Automatic deletion of all CRM records"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The Trust Layer provides data grounding, zero-data retention, and AI monitoring (logging). It does not delete CRM records."
+   },
+   {
+    "question": "What does Data 360 provide to agents?",
+    "options": [
+     "Dynamic access to structured and unstructured data without copying it from existing warehouses",
+     "A replacement for the Trust Layer",
+     "A way to avoid using metadata",
+     "A tool for building Lightning pages"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Data 360 gives agents dynamic access to the data they need, including CRM data, Slack data, knowledge articles, and external data lakes, without copying data."
+   },
+   {
+    "question": "Why does metadata matter for Agentforce?",
+    "options": [
+     "It encrypts prompts",
+     "It lets agents understand business context and the actions available, such as how to use a flow",
+     "It replaces access controls",
+     "It stores LLM training data"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Every field, label, entry, and automation is tagged with metadata that agents can read. This tells them how to use a flow and what data to pull in."
+   },
+   {
+    "question": "Why is predictability a challenge with generative AI, and how does Agentforce address it?",
+    "options": [
+     "LLMs are probabilistic; Agent Script provides defined, predictable paths",
+     "LLMs are deterministic; Agent Script adds randomness",
+     "Agents can't follow rules; you must use only prompts",
+     "Agentforce can't be controlled"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "LLM output can't be predicted with 100% certainty. Agent Script combines natural language flexibility with programmatic expressions so agents can follow defined paths."
+   },
+   {
+    "question": "Which statement about access controls is true?",
+    "options": [
+     "Agents ignore standard access controls",
+     "Agents respect Salesforce standard access controls",
+     "Only admins' agents respect them",
+     "Access controls apply only on mobile"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Agents respect Salesforce standard access controls so they take action securely."
+   },
+   {
+    "question": "Linda already has a flow that recommends products. How can she use it with an agent?",
+    "options": [
+     "Rebuild it in Apex",
+     "Add it to the agent with a few clicks",
+     "It can't be reused",
+     "Export it to a third-party LLM"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Agentforce is extensible, so existing Salesforce Platform features such as flows can be added to an agent with a few clicks."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

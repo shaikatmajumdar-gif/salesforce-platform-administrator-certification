@@ -1,0 +1,297 @@
+{
+ "guide": {
+  "overview": "This unit introduces the industry standards and protocols that underpin identity and access management in Salesforce: SAML, OAuth 2.0 and OpenID Connect. It explains how SAML relates to XML, the difference between an identity provider (IdP) and a service provider (SP), how Salesforce can act as either one, the steps of the SAML SSO flow, and a cheat sheet of easily confused identity terms. It takes about 15 minutes.",
+  "key_learnings": [
+   {
+    "heading": "Identity standards and protocols",
+    "points": [
+     "A standard is a set of widely agreed-upon practices that industry members follow. A standard can include a protocol that specifies how systems exchange information.",
+     "Industry standards let many companies' products, even competing ones, work together securely.",
+     "Salesforce and other identity vendors follow three protocols to implement identity solutions: SAML, OAuth 2.0 and OpenID Connect."
+    ]
+   },
+   {
+    "heading": "SAML and assertions",
+    "points": [
+     "Security Assertion Markup Language (SAML) is the protocol that enables single sign-on (SSO), so users move between Salesforce orgs and applications without logging in repeatedly.",
+     "Examples: clicking the App Launcher in Salesforce to go straight to a Gmail inbox, or a user already logged in to another app opening a Salesforce org without logging in again.",
+     "How it works: a user tries to access a service. The service provider asks the identity provider whether the user may access it. The identity provider checks its database and returns a response, the assertion, saying the user is authorized, plus information about the user.",
+     "The assertion is the information being sent. It can carry attributes such as first and last name, contact information and job title.",
+     "SAML happens in the background. Users just click an icon or link, and the destination may already know things about them."
+    ]
+   },
+   {
+    "heading": "SAML and XML",
+    "points": [
+     "SAML is an XML-based protocol: the packages of information exchanged are written in XML.",
+     "XML is meant to be (almost) human-readable, which helps when checking that things work. A sample assertion fragment shows details such as username, phone number and first name.",
+     "The receiving application can use this information to authorize the user and personalize the experience, and the user doesn't have to sign in again."
+    ]
+   },
+   {
+    "heading": "OAuth 2.0",
+    "points": [
+     "OAuth (Open Authorization) 2.0 is an open protocol that allows secure data sharing between applications. The user works in one app but sees data from another.",
+     "The apps perform a handshake behind the scenes and ask the user to authorize the data sharing.",
+     "Developers integrating their app with Salesforce use OAuth APIs.",
+     "Examples: a mobile app that pulls contacts from a Salesforce org, a Salesforce org that gets contacts from another service, or the Salesforce mobile app showing your org data."
+    ]
+   },
+   {
+    "heading": "OpenID Connect",
+    "points": [
+     "OpenID Connect adds an authentication layer on top of OAuth 2.0 to enable secure exchange of user information.",
+     "Like SAML, it sends identity information from one service to another, but it is built for today's world of social networks. A \"Log in with your Google account\" prompt is an example, and it is called social sign-on.",
+     "Google holds the credentials. When it verifies a user's identity for another service, Google acts as an identity provider.",
+     "Salesforce has built-in support for several social identity providers, including Google, Facebook and LinkedIn. Other providers, such as Amazon and PayPal, can be used if they implement OpenID Connect.",
+     "Benefits: users have fewer accounts, usernames and passwords. Developers can authenticate users without owning and managing password files, which makes it harder for hackers to compromise accounts."
+    ]
+   },
+   {
+    "heading": "Identity providers and service providers",
+    "points": [
+     "In SAML, the holder of the identity information is the identity provider (IdP). The desired service is the service provider (SP). The IdP authenticates the user, and the SP asks for the authenticated identity.",
+     "If a user logs in to Salesforce and then accesses Gmail, Salesforce is the IdP and Google is the SP.",
+     "Salesforce can be both an SP and an IdP.",
+     "Salesforce as a service provider: authenticated users flow from an external IdP into Salesforce. This is common because companies often already have an IdP, such as Microsoft ADFS, Ping Identity's PingFederate, open-source Shibboleth or ForgeRock's OpenAM. Users log in at the IdP and are redirected to Salesforce.",
+     "Salesforce as an identity provider: authenticated users flow from Salesforce to other clouds and apps, and Salesforce provides SSO to different service providers."
+    ]
+   },
+   {
+    "heading": "SAML flow for SSO",
+    "points": [
+     "1. The user tries to access Salesforce.",
+     "2. Salesforce recognizes the SSO request and generates a SAML request.",
+     "3. Salesforce redirects the SAML request back to the browser.",
+     "4. The browser redirects the SAML request to the external identity provider.",
+     "5. The IdP verifies the user's identity and packages the SAML assertion containing the authentication.",
+     "6. The IdP sends the assertion to the browser.",
+     "7. The browser redirects the assertion to Salesforce.",
+     "8. Salesforce verifies the assertion.",
+     "9. The user is signed in and can access Salesforce.",
+     "The unit says the detailed flow is for the curious and not in the test."
+    ]
+   },
+   {
+    "heading": "Identity terminology cheat sheet",
+    "points": [
+     "Authentication means who a person is. Authorization means what a person can do. Authentication is often used as shorthand for both.",
+     "Protocol is the set of rules that enable systems to exchange information. Standard is a specification, a set of industry practices vendors agree to support, and often contains a protocol. The two terms are often used interchangeably.",
+     "Username and password are what the user supplies to log in. Credentials are basically the same thing.",
+     "Single sign-on (SSO) lets a person log in once and access other apps and services without logging in again. Social sign-on lets a person log in to an app with credentials from a social account such as Google, without creating another account and password.",
+     "Identity provider is a trusted service that lets users access other websites and services without logging in again. Service provider is a website or service that hosts apps and accepts identity from an identity provider."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Standard",
+    "definition": "A specification, a set of widely agreed-upon industry practices that vendors agree to support. It often contains a protocol."
+   },
+   {
+    "term": "Protocol",
+    "definition": "A set of rules that specifies how systems exchange information."
+   },
+   {
+    "term": "SAML",
+    "definition": "Security Assertion Markup Language, an XML-based protocol that enables single sign-on by passing assertions between an identity provider and a service provider."
+   },
+   {
+    "term": "SAML assertion",
+    "definition": "The response from the identity provider that says a user is authorized. It can include user attributes such as name, contact information and job title."
+   },
+   {
+    "term": "XML",
+    "definition": "The markup format in which SAML information is written, and which is (almost) human-readable."
+   },
+   {
+    "term": "OAuth 2.0",
+    "definition": "An open protocol that allows secure data sharing between applications, with user authorization."
+   },
+   {
+    "term": "OpenID Connect",
+    "definition": "A protocol that adds an authentication layer on top of OAuth 2.0. It is used for social sign-on."
+   },
+   {
+    "term": "Identity provider (IdP)",
+    "definition": "The trusted service that holds identity information and authenticates the user."
+   },
+   {
+    "term": "Service provider (SP)",
+    "definition": "The website or service that hosts apps and accepts identity from an identity provider."
+   },
+   {
+    "term": "Single sign-on (SSO)",
+    "definition": "Logging in once to access other apps and services without logging in again."
+   },
+   {
+    "term": "Social sign-on",
+    "definition": "Logging in to an app with credentials from a social account such as Google."
+   },
+   {
+    "term": "Authentication",
+    "definition": "Establishing who a person is."
+   },
+   {
+    "term": "Authorization",
+    "definition": "Determining what a person can do."
+   },
+   {
+    "term": "Credentials",
+    "definition": "The username and password a user supplies to log in."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can name the three identity protocols: SAML, OAuth 2.0 and OpenID Connect.",
+   "I can explain what a standard is and what a protocol is.",
+   "I can describe what a SAML assertion is and what it can carry.",
+   "I can explain that SAML is XML-based.",
+   "I can say what OAuth 2.0 is used for and give an example.",
+   "I can explain how OpenID Connect relates to OAuth 2.0 and social sign-on.",
+   "I can distinguish an identity provider from a service provider.",
+   "I can describe when Salesforce is an SP and when it is an IdP.",
+   "I can list the nine steps of the SAML SSO flow.",
+   "I can distinguish authentication from authorization, and SSO from social sign-on."
+  ],
+  "quiz": [
+   {
+    "question": "Which protocol allows secure data sharing between applications?",
+    "options": [
+     "OAuth",
+     "SAML",
+     "XML",
+     "OpenID Connect"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "OAuth 2.0 is the open protocol for secure data sharing between applications. SAML is for SSO and exchanges identity assertions. XML is a markup format, not an identity protocol. OpenID Connect adds authentication on top of OAuth."
+   },
+   {
+    "question": "Which of the following is true when Salesforce acts as an identity provider to an external application?",
+    "options": [
+     "A user authenticated in an external application can flow through to Salesforce.",
+     "A user logged in to Salesforce can flow through to the external application.",
+     "Salesforce is using the IdP from an external org to authenticate to a Salesforce org.",
+     "None of these. Salesforce can only act as a service provider."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "When Salesforce is the IdP, authenticated Salesforce users flow to other apps, which are the service providers. The first option describes Salesforce as an SP. Salesforce can act as both an IdP and an SP, so the last option is wrong."
+   },
+   {
+    "question": "Which three protocols do Salesforce and other identity vendors follow to implement identity solutions?",
+    "options": [
+     "SAML, OAuth 2.0, OpenID Connect",
+     "SAML, XML, HTML",
+     "OAuth 2.0, SOAP, REST",
+     "OpenID Connect, LDAP, Kerberos"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit names SAML, OAuth 2.0 and OpenID Connect. XML is the format SAML uses, not an identity protocol."
+   },
+   {
+    "question": "How is SAML related to XML?",
+    "options": [
+     "SAML is an XML-based protocol, so the information exchanged is written in XML.",
+     "SAML replaces XML.",
+     "XML is built on top of SAML.",
+     "They are unrelated."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "SAML assertions are written in XML, which is (almost) human-readable and so helps in checking that things work."
+   },
+   {
+    "question": "A user is logged in to Salesforce and clicks the App Launcher to open Gmail. What is Salesforce's role?",
+    "options": [
+     "Service provider",
+     "Identity provider",
+     "OAuth client only",
+     "Social sign-on provider only"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Salesforce holds and authenticates the identity, so it is the IdP. Google is the service provider."
+   },
+   {
+    "question": "Which are examples of identity providers that can be used when Salesforce is the service provider?",
+    "options": [
+     "Microsoft ADFS",
+     "PingFederate",
+     "Shibboleth",
+     "OpenAM"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "The unit lists Microsoft's ADFS, Ping Identity's PingFederate, open-source Shibboleth and ForgeRock's OpenAM as IdPs that can authenticate users into Salesforce."
+   },
+   {
+    "question": "An app shows a \"Log in with your Google account\" prompt. Which protocol does it use?",
+    "options": [
+     "OpenID Connect",
+     "SAML only",
+     "XML",
+     "A Salesforce-only proprietary protocol"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "OpenID Connect provides social sign-on, built on OAuth 2.0. Google holds the credentials and acts as the identity provider."
+   },
+   {
+    "question": "Which statement correctly distinguishes authentication from authorization?",
+    "options": [
+     "Authentication is who a person is, and authorization is what they can do.",
+     "Authentication is what a person can do, and authorization is who they are.",
+     "They are the same and never differ.",
+     "Authentication is the protocol, and authorization is the standard."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Authentication verifies identity. Authorization determines permitted actions. Authentication is often used as shorthand for both, but the terms are distinct."
+   },
+   {
+    "question": "In the SAML SSO flow with an external IdP, what does the browser do with the assertion?",
+    "options": [
+     "It redirects the assertion to Salesforce, which verifies it.",
+     "It discards it and asks for a password.",
+     "It sends it back to the IdP.",
+     "It stores it as an OAuth token."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The IdP sends the assertion to the browser, the browser redirects it to Salesforce, and Salesforce verifies it before the user is signed in."
+   },
+   {
+    "question": "Which are benefits of OpenID Connect?",
+    "options": [
+     "Users have fewer separate accounts and passwords.",
+     "Developers can authenticate users without owning and managing password files.",
+     "It makes it harder for hackers to compromise user accounts.",
+     "It requires every app to store its own passwords."
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "OpenID Connect reduces the number of accounts and passwords, and developers don't have to manage password files. The last option is the opposite of the benefit."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

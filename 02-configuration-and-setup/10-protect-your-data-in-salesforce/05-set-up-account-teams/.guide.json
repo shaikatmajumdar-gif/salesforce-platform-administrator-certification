@@ -1,0 +1,202 @@
+{
+ "guide": {
+  "overview": "This unit walks you through setting up account teams in a Salesforce org for AW Computing. Selling is collaborative, so sales reps, sales engineers, customer support reps, and consulting reps all need access to the opportunities, cases, and contacts tied to the accounts they work on. You enable account teams, add two new team roles (Customer Support Rep and Sales Engineer), build a default account team in your own user settings, and then apply that default team to the Edge Communications account. The unit takes about 10 minutes and ends with a hands-on challenge worth 100 points. The wrap-up recaps the wider project: login hours and IP ranges, profiles and object access, the role hierarchy, and sharing rules.",
+  "key_learnings": [
+   {
+    "heading": "Why account teams",
+    "points": [
+     "Selling at AW Computing is collaborative. Customer support reps work on customer accounts alongside sales reps.",
+     "Account teams give sales reps, engineers, customer support reps, and consulting reps access to the opportunities and cases related to the accounts they work on."
+    ]
+   },
+   {
+    "heading": "Enable account teams",
+    "points": [
+     "From Setup, enter `Account Teams` in the Quick Find box and select Account Teams.",
+     "Click Enable Account Teams, select the Account Teams Enabled checkbox, and click Save.",
+     "Select the Account Layout checkbox to add the Account Team related list to the account page layout.",
+     "Select the Add to users' customized related lists checkbox and click Save."
+    ]
+   },
+   {
+    "heading": "Add new team roles",
+    "points": [
+     "On the Account Teams setup page, click Team Roles and then New.",
+     "Enter the picklist values, each on a separate line: `Customer Support Rep` and `Sales Engineer`.",
+     "Click Save."
+    ]
+   },
+   {
+    "heading": "Create a default account team",
+    "points": [
+     "Click your user icon/picture in the upper right, then click Settings.",
+     "On the left sidebar, click Advanced User Details.",
+     "In the Default Account Team related list, click Add.",
+     "Add one member with Account Access, Opportunity Access, and Case Access all set to Read/Write and Team Role set to Customer Support Rep.",
+     "Add a second member with the same Read/Write access levels and Team Role set to Sales Engineer.",
+     "Click Save."
+    ]
+   },
+   {
+    "heading": "Add the default team to an account",
+    "points": [
+     "Click the App Launcher and select Sales, then open the Accounts tab.",
+     "From the List Views picklist, select All Accounts and click Edge Communications.",
+     "In the Account Team related list, click Add Default Team.",
+     "Check the Account Team related list again to confirm the team was added.",
+     "If the Account Team related list is missing, go to Setup > Edit Object > Page Layouts > Account (Marketing) layout > Related Lists. Drag the Account Team component onto the layout and save."
+    ]
+   },
+   {
+    "heading": "Project wrap-up",
+    "points": [
+     "Across the whole project you restricted login hours and IP ranges, created profiles and set up object access, built a role hierarchy, and created sharing rules so users can collaborate on records.",
+     "You complete the project in your own hands-on org. The challenge is worth 100 points."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Account Team",
+    "definition": "A group of users who work together on an account. Each member has a team role and access levels to the account and its related opportunities and cases."
+   },
+   {
+    "term": "Default Account Team",
+    "definition": "A team a user defines in Advanced User Details. It can be added to accounts in one step with the Add Default Team button."
+   },
+   {
+    "term": "Team Role",
+    "definition": "A picklist value describing a member's function on an account team, such as `Customer Support Rep` or `Sales Engineer`."
+   },
+   {
+    "term": "Advanced User Details",
+    "definition": "The page reached through your user Settings. It holds the Default Account Team related list."
+   },
+   {
+    "term": "Account Layout checkbox",
+    "definition": "A setting that adds the Account Team related list to the account page layout."
+   },
+   {
+    "term": "Add Default Team",
+    "definition": "A button in the Account Team related list that copies your default team onto the account."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can enable account teams and select the Account Layout and Add to users' customized related lists checkboxes.",
+   "I can add the Customer Support Rep and Sales Engineer team roles.",
+   "I can create a default account team in Advanced User Details with Read/Write access.",
+   "I can add the default team to Edge Communications with Add Default Team.",
+   "I know how to add the Account Team related list to the page layout if it is missing."
+  ],
+  "quiz": [
+   {
+    "question": "Where do you go in Setup to turn on account teams?",
+    "options": [
+     "Quick Find > Account Teams > Enable Account Teams",
+     "Quick Find > Sharing Settings",
+     "Quick Find > Role Hierarchy",
+     "Quick Find > Profiles"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Enter Account Teams in Quick Find, select it, click Enable Account Teams, and select the Account Teams Enabled checkbox. The other pages cover other security features."
+   },
+   {
+    "question": "Which team roles do you add in this unit?",
+    "options": [
+     "Customer Support Rep and Sales Engineer",
+     "Sales Manager and Executive",
+     "Consulting Lead and Admin",
+     "Account Owner and Partner"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "You add the picklist values Customer Support Rep and Sales Engineer, one per line, under Team Roles."
+   },
+   {
+    "question": "Which checkbox adds the Account Team related list to the account page layout?",
+    "options": [
+     "Account Layout",
+     "Account Teams Enabled",
+     "Add Default Team",
+     "Team Roles"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The Account Layout checkbox adds the related list to the page layout. Account Teams Enabled only turns the feature on."
+   },
+   {
+    "question": "Where do you create your default account team?",
+    "options": [
+     "User Settings > Advanced User Details > Default Account Team",
+     "Setup > Profiles",
+     "Setup > Sharing Rules",
+     "The Edge Communications account record"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The Default Account Team related list sits in Advanced User Details, reached from your user icon, then Settings."
+   },
+   {
+    "question": "What access levels are given to the default team members in this unit?",
+    "options": [
+     "Read/Write for Account, Opportunity, and Case",
+     "Read Only for all three",
+     "Private for all three",
+     "Read/Write for Account only"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Both team members get Read/Write on Account, Opportunity, and Case access."
+   },
+   {
+    "question": "Which account do you add the default team to?",
+    "options": [
+     "Edge Communications",
+     "Burlington Textiles",
+     "GenePoint",
+     "United Oil & Gas"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The steps have you open Edge Communications from the All Accounts list view and click Add Default Team."
+   },
+   {
+    "question": "The Account Team related list does not appear on the account. What should you do?",
+    "options": [
+     "Edit the Account (Marketing) page layout and drag the Account Team component onto it, then save",
+     "Create a new sharing rule",
+     "Reset the user's password",
+     "Disable account teams and enable them again"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Go to Setup > Edit Object > Page Layouts > Account (Marketing) layout > Related Lists, then add the Account Team component and save."
+   },
+   {
+    "question": "Which statements about the setup process are true? (Select all that apply.)",
+    "options": [
+     "Team roles are entered as picklist values, each on a separate line",
+     "The default team is added to an account with the Add Default Team button",
+     "Account teams work without enabling them first",
+     "The default team is configured from the App Launcher"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "Roles go in one per line, and Add Default Team applies the default team to the account. Account teams must be enabled first. The default team is set up in Advanced User Details, not the App Launcher."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

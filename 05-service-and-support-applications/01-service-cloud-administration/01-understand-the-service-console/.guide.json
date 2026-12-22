@@ -1,0 +1,305 @@
+{
+ "guide": {
+  "overview": "This unit introduces the Service Console, the unified, agentic workspace in Service Cloud where service reps and AI agents collaborate. It brings customer history, assets, and prior conversations into one screen, so reps don't have to switch between many browser tabs. It also integrates AI agents, Omni-Channel routing, and Slack swarming. You tour the main parts of the console (Navigation Bar, Split View, Record Pages, Utility Bar, Agentforce integrations). Then you learn how to create and update cases, and how admins build or customize a console app in App Manager in Setup. The unit takes about 20 minutes. The hands-on challenge is worth 100 points and is done in a Trailhead Playground.",
+  "key_learnings": [
+   {
+    "heading": "What the Service Console is and why it matters",
+    "points": [
+     "The Service Console is a unified workspace that brings all customer information (history, assets, prior conversations) into one view.",
+     "For reps it surfaces and summarizes customer details on one screen. For admins it is a flexible, customizable canvas that fits team workflows, such as high-volume phone support or complex field service dispatching.",
+     "Legacy tools made reps toggle between dozens of browser tabs. The console brings the work to the rep and integrates AI agents, Omni-Channel routing, and Slack swarming into the layout.",
+     "Open it by selecting Service Console in the App Launcher. The interface is designed to minimize clicks and scrolling. Your actual console may differ depending on enabled features and setup.",
+     "Recommended prerequisites: Service Cloud: Quick Look and Service Cloud Basics."
+    ]
+   },
+   {
+    "heading": "Navigation Bar and tabs",
+    "points": [
+     "The Navigation Bar at the top lets you work with multiple records at once, unlike standard apps.",
+     "The Object Menu (the dropdown next to the tab name) switches between cases, accounts, contacts, and reports.",
+     "A record you click opens as a primary tab. Related records, such as a contact, open as subtabs under it. This tab-focused navigation keeps you from losing your place when multitasking."
+    ]
+   },
+   {
+    "heading": "Split View",
+    "points": [
+     "Split View is on the far left of the console. It keeps a list of cases open in a collapsible sidebar while you work on a record in the main pane.",
+     "It replaces the old habit of clicking Back to List, selecting a record, and waiting for it to load.",
+     "Reps can click through the queue one record at a time and update records without navigating away."
+    ]
+   },
+   {
+    "heading": "Record Pages (360-degree view)",
+    "points": [
+     "The center of the screen is the workspace and a 360-degree view of a record.",
+     "Highlights Panel: a customizable banner at the top that shows the most critical data at a glance, such as Priority, Status, and Case Origin.",
+     "Feed: a timeline of every interaction (emails, calls, portal messages, internal notes). AI Work Summaries can generate a recap of a long thread.",
+     "Related Record Components: sidebars that show related data without leaving the page. For example, the Contact Details component shows the customer's phone and email on the case page.",
+     "Knowledge Component: an intelligent sidebar that suggests articles based on the case subject. You can attach an article to the case or email it to the customer with one click."
+    ]
+   },
+   {
+    "heading": "Utility Bar",
+    "points": [
+     "The Utility Bar runs along the bottom of the screen. Its tools are always on and customizable, whichever tab you are viewing.",
+     "History: lets you jump back to the last 10 records you visited.",
+     "Macros: perform repetitive tasks, such as sending a standard Reset Password email and updating the case status, with a single click.",
+     "Omni-Channel: routes work (cases, chats, calls) to you based on your availability and skills, so the right work reaches the right rep."
+    ]
+   },
+   {
+    "heading": "Agentforce integrations",
+    "points": [
+     "Service Assistant: often in the sidebar or utility bar. It proactively surfaces data and drafts responses, acting as an AI sidekick for data entry and drafting.",
+     "Slack Swarming: click Begin Swarm from the case to open a dedicated Slack channel linked to the record and bring in experts in real time.",
+     "When the issue is resolved, the whole Slack conversation is captured back into the Feed automatically."
+    ]
+   },
+   {
+    "heading": "Creating a case",
+    "points": [
+     "Open Service Console from the App Launcher. Click the dropdown arrow on the Cases tab in the navigation bar and select Cases. Then use the dropdown next to the list view and select New.",
+     "Contact Name: search for the customer. For a new customer, choose + New Contact from the dropdown to create the profile on the fly. Selecting the contact often auto-fills the Account Name.",
+     "Set Status (for example New) and Priority (for example Low).",
+     "Case Origin: choose Phone, Email, Web, or another relevant channel. This helps admins track which channels are busiest.",
+     "Subject: a concise summary, such as Design issue with mechanical door.",
+     "Description: specific, detailed notes about the issue. This data feeds the AI agent, which uses it to recommend knowledge articles and next best actions.",
+     "Click Save. The new case opens. Admin-configured Omni-Channel or AI workflows route it to the right experts, AI agents, or queues. Automatic responses, escalations, and SLA milestones are triggered too."
+    ]
+   },
+   {
+    "heading": "Updating cases",
+    "points": [
+     "Find cases with search or Split View, then use the Feed to log calls, send emails, or start a Slack swarm.",
+     "To change fields such as Priority or Status, click the pencil icon next to the field.",
+     "When the issue is resolved, set Status to Closed. This triggers an automatic AI Work Summary."
+    ]
+   },
+   {
+    "heading": "Creating or customizing a console",
+    "points": [
+     "Build and customize console apps from App Manager in Setup. Click the gear icon, select Setup, then search for App Manager in Quick Find.",
+     "App Manager lists all apps in the org. For the Service Console, use the dropdown and click Edit.",
+     "There you refine navigation rules and add productivity features. To offer Slack swarming or AI case summaries, turn those features on. Then edit the console app and drag the components into the utility bar or page layout.",
+     "You can customize at any time, for example to toggle new features or adjust the layout as the team grows. A clean, focused design means reps spend less time clicking and more time solving."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Service Console",
+    "definition": "A unified, customizable Service Cloud workspace that puts all customer information, AI agents, Omni-Channel routing, and Slack swarming on one screen."
+   },
+   {
+    "term": "Navigation Bar",
+    "definition": "The top bar of the console. It lets you work with multiple records at once, using the Object Menu and primary tabs with subtabs."
+   },
+   {
+    "term": "Object Menu",
+    "definition": "The dropdown next to the tab name in the Navigation Bar. It switches between cases, accounts, contacts, and reports."
+   },
+   {
+    "term": "Primary tab and subtab",
+    "definition": "A record you open appears as a primary tab. Related records, such as a contact, open as subtabs under it."
+   },
+   {
+    "term": "Split View",
+    "definition": "A collapsible left sidebar that keeps a list of records, such as cases, open while you work on a record in the main pane."
+   },
+   {
+    "term": "Highlights Panel",
+    "definition": "A customizable banner at the top of a record page that shows key data such as Priority, Status, and Case Origin."
+   },
+   {
+    "term": "Feed",
+    "definition": "A timeline of every interaction on a record (emails, calls, portal messages, internal notes, and captured Slack swarm conversations)."
+   },
+   {
+    "term": "Work Summary",
+    "definition": "An AI-generated recap of a long thread. One is also triggered automatically when a case Status is set to Closed."
+   },
+   {
+    "term": "Knowledge Component",
+    "definition": "A sidebar that suggests help articles based on the case subject, which you can attach to the case or email to the customer."
+   },
+   {
+    "term": "Utility Bar",
+    "definition": "The bar along the bottom of the console with always-on, customizable tools such as History, Macros, and Omni-Channel."
+   },
+   {
+    "term": "History",
+    "definition": "A utility that lets you jump back to the last 10 records you visited."
+   },
+   {
+    "term": "Macros",
+    "definition": "A utility that performs repetitive tasks, such as sending a standard email and updating the case status, with one click."
+   },
+   {
+    "term": "Omni-Channel",
+    "definition": "The routing engine that pushes cases, chats, and calls to reps based on their availability and skills."
+   },
+   {
+    "term": "Service Assistant",
+    "definition": "An AI sidekick, often in the sidebar or utility bar, that proactively surfaces data and drafts responses."
+   },
+   {
+    "term": "Slack Swarming",
+    "definition": "Clicking Begin Swarm on a case opens a dedicated Slack channel linked to the record so experts can collaborate. The conversation is captured back into the Feed."
+   },
+   {
+    "term": "App Manager",
+    "definition": "The Setup page that lists all apps in the org. Admins use it to create or edit console apps."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Describe the Service Console and its key benefit: one unified workspace with no tab toggling.",
+   "Name the five tour areas: Navigation Bar, Split View, Record Pages, Utility Bar, Agentforce integrations.",
+   "Explain primary tabs, subtabs, and the Object Menu.",
+   "Explain what Split View does and why it saves time.",
+   "List the Record Page parts: Highlights Panel, Feed, Related Record Components, Knowledge Component.",
+   "Recall Utility Bar tools: History (last 10 records), Macros, Omni-Channel.",
+   "Explain Service Assistant and Slack Swarming (Begin Swarm, conversation captured in Feed).",
+   "Walk through creating a case: Contact Name, Status, Priority, Case Origin, Subject, Description, Save.",
+   "Know that Description holds detailed notes that feed AI recommendations.",
+   "Know how to update a case (pencil icon) and that Closed triggers an AI Work Summary.",
+   "Know that you customize a console from App Manager in Setup, using Edit on the app."
+  ],
+  "quiz": [
+   {
+    "question": "Which part of the console lets service reps see a list of cases in a collapsible sidebar while working on a record in the main pane?",
+    "options": [
+     "The Highlights Panel",
+     "The Split View",
+     "The Utility Bar",
+     "The Feed"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Split View keeps the list of cases open in a collapsible sidebar on the left while you work on a record in the main pane. The Highlights Panel shows key fields. The Utility Bar holds always-on tools along the bottom. The Feed is a timeline of interactions."
+   },
+   {
+    "question": "When creating a case, where should the service rep add specific notes about the customer's issue?",
+    "options": [
+     "The Contact Name field",
+     "The Case Origin field",
+     "The Subject field",
+     "The Description field"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "The Description field holds specific, detailed notes, and that data feeds the AI agent's recommendations. Contact Name identifies the customer, Case Origin records the channel, and Subject is only a concise summary."
+   },
+   {
+    "question": "Which Utility Bar tool lets you jump back to the last 10 records you visited?",
+    "options": [
+     "Macros",
+     "Omni-Channel",
+     "History",
+     "Service Assistant"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "History is the 'time machine' that returns you to your last 10 visited records. Macros automate repetitive tasks, Omni-Channel routes work, and Service Assistant drafts responses and surfaces data."
+   },
+   {
+    "question": "A rep repeatedly sends a standard Reset Password email and then updates the case status. Which console tool lets them do both with a single click?",
+    "options": [
+     "Macros",
+     "Split View",
+     "Knowledge Component",
+     "Highlights Panel"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Macros perform repetitive multi-step tasks with one click. The other options display information or suggest articles. They don't automate actions."
+   },
+   {
+    "question": "How does Omni-Channel decide which rep receives incoming cases, chats, and calls?",
+    "options": [
+     "Alphabetically by rep name",
+     "Based on the rep's availability and skills",
+     "Based on the Case Origin only",
+     "Randomly across all users"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Omni-Channel pushes work to reps based on their availability and skills so the right work goes to the right rep."
+   },
+   {
+    "question": "A rep is stuck on a case and wants expert help in real time. What should they do?",
+    "options": [
+     "Click Begin Swarm on the case to open a linked Slack channel",
+     "Close the case and create a new one",
+     "Use Back to List and email a manager",
+     "Edit the console app in App Manager"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Begin Swarm opens a dedicated Slack channel linked to the record and brings in experts. When the issue is resolved, the conversation is captured back into the Feed automatically."
+   },
+   {
+    "question": "Where do admins go to create or edit a console app?",
+    "options": [
+     "The Utility Bar",
+     "App Manager in Setup",
+     "The Feed",
+     "The Object Menu"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Console apps are built and customized in App Manager in Setup. For the Service Console, use the dropdown and click Edit."
+   },
+   {
+    "question": "In the console, a rep opens a case and then a related contact from it. How do these records appear?",
+    "options": [
+     "The case is a subtab and the contact is a primary tab",
+     "Both open as primary tabs in separate browser windows",
+     "The case opens as a primary tab and the contact opens as a subtab under it",
+     "The contact replaces the case in the same tab"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Records you click open as primary tabs, and related records such as a contact open as subtabs underneath. This keeps you from losing your place when multitasking."
+   },
+   {
+    "question": "Which of the following does the Highlights Panel show at a glance? (Select all that apply.)",
+    "options": [
+     "Priority",
+     "Status",
+     "Case Origin",
+     "Last 10 visited records"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The Highlights Panel shows critical data such as Priority, Status, and Case Origin. The last 10 visited records are in the History utility, not the Highlights Panel."
+   },
+   {
+    "question": "What happens when a rep updates a case's Status to Closed after resolving the issue?",
+    "options": [
+     "An automatic AI Work Summary is triggered",
+     "The case is deleted",
+     "The Slack channel is deleted",
+     "The Split View is turned off"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Setting Status to Closed triggers an automatic AI Work Summary. Closing a case doesn't delete it or affect Split View."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

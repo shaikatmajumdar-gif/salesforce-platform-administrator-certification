@@ -1,0 +1,235 @@
+{
+ "guide": {
+  "overview": "This unit is a hands-on project in which you prepare a CSV file of leads and import it into your Salesforce org with the Data Import Wizard. You clean the data (consistent city, state and Rating values), save it as `Lead Import.csv` with commas as separators, and launch the wizard from Setup. You then choose Leads, set the match and source options, map two columns, and start the import. The unit's final step is a challenge worth 100 points that checks the imported data. The unit sets up the next project step, which goes the other way and exports data.",
+  "key_learnings": [
+   {
+    "heading": "Why use import tools",
+    "points": [
+     "Entering or updating many records one by one is slow and error-prone. Import tools let you load or update many records at once, faster and with fewer typos.",
+     "The Data Import Wizard is one of the admin's data tools. It gives a unified interface for importing accounts and contacts, leads, solutions, and custom objects."
+    ]
+   },
+   {
+    "heading": "Prepare a file for import",
+    "points": [
+     "Check data before importing so it meets system and custom data validation requirements.",
+     "Remove duplicate records, blanks, and empty spaces.",
+     "Rename column heads to match Salesforce field names if needed.",
+     "Apply consistent standards for data formats, for example USA vs. US vs. United States. A spell check also helps.",
+     "In this project's leads file, replace SF with San Francisco and replace Calif or Cali with CA.",
+     "Replace inconsistent Rating values with the existing picklist values Cold, Warm, or Hot.",
+     "Some computers turn commas into semicolons, which causes import problems. Make sure commas are used throughout the file."
+    ]
+   },
+   {
+    "heading": "Save the file as CSV",
+    "points": [
+     "Use File > Save As, and save to the Desktop.",
+     "Name the file `Lead Import`.",
+     "In the Save as type picklist, choose CSV, click Save, then close the file.",
+     "On macOS with Apple Numbers, the CSV must use commas, not semicolons. Go to System Settings > Language & Region and set Number format to 1,234,567.89. You can change it back after the badge."
+    ]
+   },
+   {
+    "heading": "Launch the Data Import Wizard",
+    "points": [
+     "Click the setup gear, select Setup, enter `Data Import Wizard` in Quick Find, and select it.",
+     "Click Launch Wizard. On the Standard Objects tab, under What kind of data are you importing?, click Leads.",
+     "Set Match Lead by to `Email`. Set Assign New Leads to this Source to `Web`.",
+     "Under Where is your data located?, click CSV. Click Choose File (Chrome) or Browse (Firefox or Internet Explorer), then select `Lead Import.csv` and click Open.",
+     "If you can't see the file, select All Files in the dropdown above the Open button.",
+     "Click Next."
+    ]
+   },
+   {
+    "heading": "Edit field mapping and start the import",
+    "points": [
+     "Map the `Address Line 1` column to the `Street` field. In the Edit column click Map, select the field, and click Map.",
+     "Map the `Owner` column to the `Lead Owner` field in the same way.",
+     "If you don't see the Map button, zoom out in your browser.",
+     "Once all fields are mapped, click Next, then Start Import, then OK.",
+     "You see the details of the bulk data load job and get an email when the import is complete."
+    ]
+   },
+   {
+    "heading": "Troubleshooting",
+    "points": [
+     "If you have verification issues, make sure the importing user has English as the language and English (United States) as the location."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Data Import Wizard",
+    "definition": "A Setup tool with a unified interface for importing accounts and contacts, leads, solutions, and custom objects."
+   },
+   {
+    "term": "CSV",
+    "definition": "Comma-separated values file format. It is the file type used for the import, and it must use commas, not semicolons."
+   },
+   {
+    "term": "Match Lead by",
+    "definition": "A wizard option that decides how incoming rows are matched to existing leads to avoid duplicates. This project uses `Email`."
+   },
+   {
+    "term": "Field mapping",
+    "definition": "Linking each column in the CSV to a Salesforce field, for example `Address Line 1` to `Street`."
+   },
+   {
+    "term": "Lead Source",
+    "definition": "The source assigned to new leads in the wizard. This project uses `Web`."
+   },
+   {
+    "term": "Rating",
+    "definition": "A lead field with picklist values Cold, Warm, and Hot."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can list the checks to run on data before importing it.",
+   "I know which values to fix in the leads file: SF, Calif or Cali, and Rating.",
+   "I can save a file as CSV named Lead Import using commas.",
+   "I can find and launch the Data Import Wizard from Setup.",
+   "I know the Match Lead by and lead source settings used.",
+   "I can map Address Line 1 to Street and Owner to Lead Owner.",
+   "I know to click Next, Start Import, then OK, and to expect a completion email.",
+   "I know the troubleshooting tip about English and English (United States) settings."
+  ],
+  "quiz": [
+   {
+    "question": "Which tasks should you do to clean a file before importing it? Select all that apply.",
+    "options": [
+     "Remove duplicate records, blanks, and empty spaces",
+     "Rename column heads to match Salesforce field names if needed",
+     "Apply consistent data formats, such as USA vs. US",
+     "Add extra semicolons between values"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Clean, consistent data matches the validation requirements and field names. Semicolons break CSV parsing, because commas are required."
+   },
+   {
+    "question": "What should you replace inconsistent Rating values with?",
+    "options": [
+     "Any free-text value",
+     "Hot, Warm, or Cold picklist values already in Salesforce",
+     "Numbers from 1 to 5",
+     "Leave them blank"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Rating is a picklist, so the file must use the existing values Cold, Warm, and Hot."
+   },
+   {
+    "question": "What file format and name should the leads file be saved as?",
+    "options": [
+     "XLSX named Leads",
+     "CSV named Lead Import",
+     "PDF named Lead Import",
+     "CSV using semicolons"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The project asks for a CSV file named `Lead Import`, and the CSV must be comma-separated."
+   },
+   {
+    "question": "A Mac user's CSV from Apple Numbers fails to import. What is the likely fix?",
+    "options": [
+     "Change the Number format in Language & Region to 1,234,567.89 so the CSV uses commas",
+     "Rename the file",
+     "Use the Data Loader instead",
+     "Delete the Rating column"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Apple Numbers can export with semicolons depending on the number format. Setting 1,234,567.89 makes it use commas."
+   },
+   {
+    "question": "Where do you find the Data Import Wizard?",
+    "options": [
+     "Setup > Quick Find > Data Import Wizard",
+     "App Launcher > Reports",
+     "Developer Console",
+     "Object Manager > Lead > Fields"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Open Setup from the gear icon, enter Data Import Wizard in Quick Find, and select it."
+   },
+   {
+    "question": "Which settings does the project use on the first wizard screen?",
+    "options": [
+     "Match Lead by Email; Assign New Leads to this Source: Web",
+     "Match Lead by Name; Source: Phone",
+     "Match Lead by Id; Source: Partner",
+     "No matching; Source: Other"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The project sets Match Lead by to Email and the lead source to Web."
+   },
+   {
+    "question": "Which standard objects can the Data Import Wizard import?",
+    "options": [
+     "Accounts and contacts, leads, solutions, and custom objects",
+     "Only leads",
+     "Only custom objects",
+     "Cases and opportunities only"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit describes the wizard as a unified interface for accounts and contacts, leads, solutions, and custom objects."
+   },
+   {
+    "question": "Which two manual mappings are made in this project?",
+    "options": [
+     "Address Line 1 to Street, and Owner to Lead Owner",
+     "Email to Phone, and Rating to Status",
+     "Company to Name, and City to State",
+     "Owner to Street, and Address Line 1 to Lead Owner"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The columns `Address Line 1` and `Owner` are not auto-matched, so you map them to `Street` and `Lead Owner`."
+   },
+   {
+    "question": "You can't see the Lead Import.csv file in the file dialog. What should you try?",
+    "options": [
+     "Select All Files in the dropdown above the Open button",
+     "Rename it to .xlsx",
+     "Restart the org",
+     "Use a different object"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The file dialog may be filtering file types. Selecting All Files shows the CSV."
+   },
+   {
+    "question": "After you click Start Import and OK, what do you see?",
+    "options": [
+     "Details of the bulk data load job and an email when the import is complete",
+     "Nothing until you refresh",
+     "A prompt to run Data Loader",
+     "An automatic export"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The import runs as a bulk data load job, and you get an email when it completes."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

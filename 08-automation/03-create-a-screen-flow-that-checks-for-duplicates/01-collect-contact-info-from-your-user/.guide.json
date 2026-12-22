@@ -1,0 +1,244 @@
+{
+ "guide": {
+  "overview": "This unit starts building a screen flow in Flow Builder that helps prevent duplicate contacts. You create a screen flow named New Contact, add a record variable for a Contact, and build a screen with Name, Choice Lookup (parent Account), and Email components. Each component stores its output in the record variable. When you run the flow, it shows the screen and then restarts after Finish, because nothing follows the screen yet. Later steps in the project compare the email to existing contacts in the org. The overall project goal is a flow that captures user input, queries for a matching record, asks whether to update it, creates or updates the record, and links to the result.",
+  "key_learnings": [
+   {
+    "heading": "Project goal and why it matters",
+    "points": [
+     "The finished project is a screen flow that captures user input, queries the org for a matching record, asks whether to update the match or make no changes, creates or updates a record, and provides a link to the record.",
+     "Duplicate data harms org integrity, frustrates users, and hinders advanced technologies such as Data 360.",
+     "The flow lets users create new contacts, but offers to update an existing contact if one with the same email address already exists.",
+     "This unit covers only the first part: collecting the data on a screen and storing it in a variable."
+    ]
+   },
+   {
+    "heading": "Create the flow",
+    "points": [
+     "Open the App Launcher, search for `auto`, and select Automation.",
+     "In the Flows panel click New, then under Frequently Used select Screen Flow. The Flow Builder canvas opens.",
+     "Save the flow with Flow Label `New Contact` and Flow API Name `New_Contact`.",
+     "Before a screen is connected to Start, you may see an error that the flow cannot run because nothing is connected to the Start element. It is expected and fixed by adding the screen."
+    ]
+   },
+   {
+    "heading": "Create the Contact record variable",
+    "points": [
+     "In the Toolbox, on the Manager tab, click New Resource and choose Resource Type Variable.",
+     "Set API Name to `contact`, Data Type to Record, and Object to Contact.",
+     "A record variable stores all fields for one contact in a single place, which makes the data easier to use later."
+    ]
+   },
+   {
+    "heading": "Create the Screen element",
+    "points": [
+     "On the path after Start, click the add (+) icon and select Screen.",
+     "Set Label to `Contact Info`. The API Name is automatically set to `Contact_Info`.",
+     "After clicking Done the canvas shows Start, the Contact Info screen, and End. Save the flow."
+    ]
+   },
+   {
+    "heading": "Name component",
+    "points": [
+     "Click the Contact Info element to open the Edit Screen window (the screen canvas). Search the Components tab for `name` and click Name to add it.",
+     "Set API Name to `contactName`.",
+     "Under Advanced, select Manually assign variables, then in Store Output Values to Select Variables map First Name to `contact` > First Name and Last Name to `contact` > Last Name."
+    ]
+   },
+   {
+    "heading": "Choice Lookup component",
+    "points": [
+     "Add Choice Lookup below the Name component so the user can pick the contact's parent account.",
+     "Set Label to `Account` (API Name becomes `Account`), enable Require, and set Let Users Select Multiple Options to No.",
+     "Create a new choice resource: Resource Type Record Choice Set, API Name `AllAccounts`, Object Account, Condition Requirements None—Get All Account Records, Sort Order Ascending, Sort By Name.",
+     "Choice Label is Name, Data Type is Text, Choice Value is Id.",
+     "Under storing the chosen value, Field is Account ID and Variable is `contact` > Account ID (the second one listed).",
+     "Click Done to close the New Choice Resource window, then Done to close Edit Screen, and save."
+    ]
+   },
+   {
+    "heading": "Email component",
+    "points": [
+     "Add the Email component. Set API Name `contactEmail`, Label `Email`, and Required to True.",
+     "The field must be required because the flow later uses the email value to find duplicate contacts.",
+     "Under Advanced, select Manually assign variables and set Value to `contact` > Email. Click Done and save."
+    ]
+   },
+   {
+    "heading": "Run the flow",
+    "points": [
+     "Click Run in the toolbar, enter values, select an account, and click Finish.",
+     "Nothing else happens on Finish because no elements follow the screen; the flow simply runs again and shows the screen again.",
+     "So far the flow only collects input and stores it in flow variables. The next step is to compare the input with data in the org."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Screen flow",
+    "definition": "A flow type that requires user interaction, using screens to collect or display information."
+   },
+   {
+    "term": "Record variable",
+    "definition": "A flow variable of Data Type Record that holds all fields for one record of a specified object, such as `contact`."
+   },
+   {
+    "term": "Screen element",
+    "definition": "A flow element that displays screen components to request or show information to users."
+   },
+   {
+    "term": "Screen component",
+    "definition": "An item on a screen, such as Name, Email, or Choice Lookup, used to request or display information."
+   },
+   {
+    "term": "Choice Lookup",
+    "definition": "A screen component that lets a user select a record from a list of choices, such as accounts."
+   },
+   {
+    "term": "Record Choice Set",
+    "definition": "A choice resource that builds choices from the records of an object, with a label, value, sort, and filter."
+   },
+   {
+    "term": "Manually assign variables",
+    "definition": "An Advanced setting on a screen component that stores the component's output values in chosen flow variables."
+   },
+   {
+    "term": "Screen canvas",
+    "definition": "The Edit Screen window where you add and configure components on a screen."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can state the overall goal of the screen flow (capture, query, ask, create/update, link).",
+   "I can create a Screen Flow from Automation in the App Launcher.",
+   "I can create the `contact` record variable with Object Contact.",
+   "I can add a Screen element labeled Contact Info.",
+   "I can map the Name component to `contact` First Name and Last Name using Manually assign variables.",
+   "I can configure the Choice Lookup with the `AllAccounts` record choice set and store its value in `contact` > Account ID.",
+   "I can add a required Email component and map it to `contact` > Email.",
+   "I can explain why the flow restarts after Finish at this stage."
+  ],
+  "quiz": [
+   {
+    "question": "Which Resource Type and Data Type do you use to store all fields for one contact in the flow?",
+    "options": [
+     "Variable with Data Type Record and Object Contact",
+     "Variable with Data Type Text",
+     "Formula with Data Type Record",
+     "Constant with Object Contact"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "A record variable (Resource Type Variable, Data Type Record, Object Contact) holds all fields for one contact. Text holds a single string, and formulas and constants do not store user-entered record data."
+   },
+   {
+    "question": "What is the API Name of the record variable created in this unit?",
+    "options": [
+     "Contact_Info",
+     "contact",
+     "New_Contact",
+     "contactName"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The record variable is named `contact`. `Contact_Info` is the screen, `New_Contact` is the flow, and `contactName` is the Name component."
+   },
+   {
+    "question": "Why must the Email component be required?",
+    "options": [
+     "Flow Builder will not save without it",
+     "The flow later uses the email to find duplicate contacts",
+     "Required fields are shown first",
+     "Email is the only field a Contact needs"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The flow uses the email value to look for existing contacts, so it cannot be empty."
+   },
+   {
+    "question": "What happens when you click Finish while running the flow at the end of this unit?",
+    "options": [
+     "A contact is created",
+     "An existing contact is updated",
+     "The flow runs again and shows the screen",
+     "An error is thrown"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "No elements follow the screen yet, so nothing is saved and the flow simply restarts."
+   },
+   {
+    "question": "Which settings correctly configure the AllAccounts record choice set?",
+    "options": [
+     "Object Account, Condition Requirements None—Get All Account Records, Sort By Name Ascending",
+     "Object Contact, filter on Email",
+     "Object Account, only Closed accounts",
+     "Object User, Sort by Id"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The choice set uses Account as the object, gets all accounts with no condition, and sorts by Name ascending."
+   },
+   {
+    "question": "For the Choice Lookup, which values are used for the choice label and value?",
+    "options": [
+     "Label Id, Value Name",
+     "Label Name, Value Id",
+     "Label Name, Value Name",
+     "Label Email, Value Id"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The user sees the account Name as the label, while the Id is stored as the value so it can be saved in `contact` > Account ID."
+   },
+   {
+    "question": "How do you store the Name component's values in the `contact` variable?",
+    "options": [
+     "Advanced > Manually assign variables, mapping First Name and Last Name to contact fields",
+     "Automatic, no setup needed",
+     "Create an Assignment element",
+     "Use a Get Records element"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "In the component's Advanced section, select Manually assign variables and map First Name and Last Name to `contact` > First Name and Last Name."
+   },
+   {
+    "question": "Which are true of the Choice Lookup configuration in this unit? (Select all that apply.)",
+    "options": [
+     "It is required",
+     "Users can select multiple options",
+     "Its value is stored in `contact` > Account ID",
+     "It uses Resource Type Record Choice Set"
+    ],
+    "correct": [
+     0,
+     2,
+     3
+    ],
+    "explanation": "Require is enabled, a record choice set is used, and the value goes to Account ID on `contact`. Multiple selection is set to No."
+   },
+   {
+    "question": "Which Flow Label and API Name are used when saving the flow?",
+    "options": [
+     "New Contact / New_Contact",
+     "Contact Info / Contact_Info",
+     "Screen Flow / Screen_Flow",
+     "New Contact / contact"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The flow is saved as label `New Contact` with API Name `New_Contact`; Contact Info is the screen's label."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

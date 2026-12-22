@@ -1,0 +1,223 @@
+{
+ "guide": {
+  "overview": "In this unit, you extend the Found path of a screen flow. After the `Match Found?` decision finds an existing contact with the same email address, you add a screen named `Update or Leave`. The screen shows the existing and newly entered values and has a toggle for the user's choice. You then add a Decision element, `What Did User Choose`, that splits the Found path into two paths: update the existing contact, or do nothing. The flow then has three paths in total. Two of them still need elements that act on the data, which you build in the next unit.",
+  "key_learnings": [
+   {
+    "heading": "Why add a confirmation screen",
+    "points": [
+     "If the flow finds a matching contact, the user can update it. The user may not want to, because users sometimes enter data incorrectly.",
+     "The `Update or Leave` screen asks the user how to proceed before anything is changed."
+    ]
+   },
+   {
+    "heading": "Add the Screen element",
+    "points": [
+     "On the Found path after the `Match Found?` element, click the add (+) icon and select Screen.",
+     "Set Label to `Update or Leave`. The API Name is set automatically to `Update_or_Leave`."
+    ]
+   },
+   {
+    "heading": "Display Text component",
+    "points": [
+     "Purpose: tell the user the existing contact's values and compare them with the values entered on the previous screen.",
+     "In the Components tab, search for `display` and click Display Text to add it to the canvas.",
+     "Set API Name to `duplicateInfo`.",
+     "The text says a contact with that email already exists and asks whether to update it. It then lists Existing Name, New Name, Existing Account and New Account.",
+     "Existing values come from the record variable returned by the Get Records element, such as `{!Find_a_Match.FirstName}`, `{!Find_a_Match.LastName}` and `{!Find_a_Match.Account.Name}`.",
+     "User-entered values come from the `contact` variable, such as `{!contact.FirstName}`, `{!contact.LastName}` and `{!contact.Account.Name}`.",
+     "You can type the references or pick them with the Insert a resource field.",
+     "Click Done, then save the flow."
+    ]
+   },
+   {
+    "heading": "Toggle component",
+    "points": [
+     "Open the `Update or Leave` screen canvas by clicking the element, then click Toggle in the Components tab. It goes just below the Display Text component.",
+     "API Name is `update_toggle`.",
+     "Label is `Click to Update`.",
+     "Active Label is `Update existing contact`.",
+     "Inactive Label is `Leave existing contact unchanged`.",
+     "Click Done, then save the flow."
+    ]
+   },
+   {
+    "heading": "Decision element",
+    "points": [
+     "The Found path needs its own split: one path updates the existing contact and the other leaves it unchanged. The path taken depends on the user's choice.",
+     "After the `Update or Leave` element, click the add (+) icon and select Decision.",
+     "Decision Label is `What Did User Choose`. The API Name is `What_Did_User_Choose`.",
+     "Outcome Label is `Update Existing`. The API Name is `Update_Existing`.",
+     "Condition Requirements is All Conditions Are Met (AND).",
+     "The condition is Resource `Update or Leave > Click to Update > value`, Operator Equals, Value `True`.",
+     "Under Outcome Order, select Default Outcome and set its label to `Do Nothing`.",
+     "Save the flow.",
+     "The flow now ends in three paths, and two of them need elements that act on the data. You build those in the next unit."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Screen element",
+    "definition": "A flow element that shows components to the user and collects input."
+   },
+   {
+    "term": "Display Text component",
+    "definition": "A screen component that shows formatted text, which can include resource references."
+   },
+   {
+    "term": "Toggle component",
+    "definition": "A screen component with active and inactive labels. Its value is True when on and False when off."
+   },
+   {
+    "term": "Decision element",
+    "definition": "A flow element that routes the flow down different outcomes based on conditions."
+   },
+   {
+    "term": "Default Outcome",
+    "definition": "The path a Decision takes when no other outcome's conditions are met. Here it is labeled `Do Nothing`."
+   },
+   {
+    "term": "Insert a resource",
+    "definition": "A field in the text editor that lets you pick resources to insert as merge-field references."
+   }
+  ],
+  "code_examples": [
+   {
+    "title": "Display Text content for duplicateInfo",
+    "language": "text",
+    "code": "We found an existing contact that already has that email address. Do you want to update the existing contact?\nExisting Name: {!Find_a_Match.FirstName} {!Find_a_Match.LastName}\nNew Name: {!contact.FirstName} {!contact.LastName}\nExisting Account: {!Find_a_Match.Account.Name}\nNew Account:{!contact.Account.Name}"
+   }
+  ],
+  "revision_checklist": [
+   "Add the `Update or Leave` screen on the Found path after `Match Found?`.",
+   "Add Display Text with API Name `duplicateInfo`, using `Find_a_Match` for existing values and `contact` for new values.",
+   "Add the Toggle with API Name `update_toggle` and the correct label, active label and inactive label.",
+   "Add the `What Did User Choose` Decision after the screen.",
+   "Set the `Update Existing` outcome condition to the toggle's value Equals True.",
+   "Set the Default Outcome label to `Do Nothing`.",
+   "Save the flow after each step."
+  ],
+  "quiz": [
+   {
+    "question": "Where do you add the `Update or Leave` screen?",
+    "options": [
+     "On the Not Found path",
+     "On the Found path after the `Match Found?` element",
+     "Before the Get Records element",
+     "At the start of the flow"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The screen asks about an existing matching contact, so it goes on the Found path after `Match Found?`. The Not Found path has no existing contact to compare."
+   },
+   {
+    "question": "What is the API Name of the Display Text component?",
+    "options": [
+     "duplicateInfo",
+     "update_toggle",
+     "Update_or_Leave",
+     "Find_a_Match"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The Display Text component's API Name is `duplicateInfo`. `update_toggle` is the toggle, `Update_or_Leave` is the screen, and `Find_a_Match` is the Get Records element."
+   },
+   {
+    "question": "Which reference shows the existing contact's last name in the Display Text?",
+    "options": [
+     "{!contact.LastName}",
+     "{!Find_a_Match.LastName}",
+     "{!Update_or_Leave.LastName}",
+     "{!duplicateInfo.LastName}"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "`Find_a_Match` holds the record that was found. `contact` holds the values the user entered, which are the new values."
+   },
+   {
+    "question": "What is the Active Label of the toggle?",
+    "options": [
+     "Click to Update",
+     "Leave existing contact unchanged",
+     "Update existing contact",
+     "True"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The Active Label is `Update existing contact`. `Click to Update` is the toggle's Label, and `Leave existing contact unchanged` is the Inactive Label."
+   },
+   {
+    "question": "Which condition defines the `Update Existing` outcome?",
+    "options": [
+     "`update_toggle` Equals False",
+     "Click to Update > value Equals True",
+     "`duplicateInfo` Is Null False",
+     "`Match Found?` Equals True"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The outcome fires when the toggle's value (`Update or Leave > Click to Update > value`) equals True, meaning the user chose to update."
+   },
+   {
+    "question": "What is the Default Outcome labeled in the `What Did User Choose` decision?",
+    "options": [
+     "Leave",
+     "Do Nothing",
+     "Update Existing",
+     "Not Found"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Default Outcome is labeled `Do Nothing`. It runs when the toggle is off, so the existing contact stays unchanged."
+   },
+   {
+    "question": "Which are true about the Display Text component's purpose? Select all that apply.",
+    "options": [
+     "It shows the existing contact's values",
+     "It compares them with the values the user entered earlier",
+     "It updates the contact record",
+     "It lets the user choose whether to update"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "Display Text only presents information, namely the existing and new values. The toggle collects the choice, and a later element performs the update."
+   },
+   {
+    "question": "After this unit, how many paths does the flow end in?",
+    "options": [
+     "One",
+     "Two",
+     "Three",
+     "Four"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The flow ends in three paths: Not Found, Update Existing and Do Nothing."
+   },
+   {
+    "question": "Why is the Decision element needed after the screen?",
+    "options": [
+     "To display the toggle",
+     "To route the flow to update the contact or leave it, based on the user's choice",
+     "To save the flow",
+     "To find the matching contact"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The screen collects the toggle value. The Decision reads that value and sends the flow down the matching path."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

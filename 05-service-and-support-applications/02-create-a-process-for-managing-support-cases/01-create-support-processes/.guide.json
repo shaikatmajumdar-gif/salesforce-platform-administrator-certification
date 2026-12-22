@@ -1,0 +1,208 @@
+{
+ "guide": {
+  "overview": "This unit introduces a scenario at AW Computing. The new vice president of services, Noah Larkin, wants separate processes for handling product support cases and customer inquiries. Each process should track new, working and closed cases, and agents should specify the type of case or inquiry they log. In this unit you add Noah as a user, create two support processes (Product Support Process and Inquiry Process) based on the Master support process, and add values to the standard Case Type picklist. The project's learning objectives also cover record types, picklist values per record type, and an escalation rule that pushes unresolved cases to a new queue. Those parts come in later steps. This unit covers the user, the support processes and the Type picklist values.",
+  "key_learnings": [
+   {
+    "heading": "Project goals and scenario",
+    "points": [
+     "Objectives: create processes to streamline a support team's workflow, create record types for different kinds of support cases, define picklist values for each record type, and create an escalation rule that pushes unresolved cases to a new queue after a set time.",
+     "Noah Larkin, VP of Services at AW Computing, wants separate processes for product support cases and customer inquiries.",
+     "Both processes should track new, working and closed cases, and agents should specify the type of case or inquiry they are logging.",
+     "Support processes help users create, manage and resolve cases and inquiries more quickly."
+    ]
+   },
+   {
+    "heading": "Add Noah Larkin as a user",
+    "points": [
+     "From Setup, enter `Users` in Quick Find and select Users, then create a new user.",
+     "Fields: First Name Noah; Last Name Larkin; Email is your own email; Username is `nlarkin@` plus your initials and favorite color plus `.com` (for example `nlarkin@APyellow.com`); Nickname `nlarkin`.",
+     "Title: Vice President of Services. Company: AW Computing. Role: Customer Support, North America.",
+     "User License: Salesforce Platform. Profile: Standard Platform User. Click Save."
+    ]
+   },
+   {
+    "heading": "Create the support processes",
+    "points": [
+     "From Setup, enter `Support Processes` in Quick Find and select Support Processes.",
+     "Click New. Set Existing Support Process to Master, Support Process Name to `Product Support Process`, and Description to 'Process for logging product support cases'. Click Save.",
+     "Leave the Case Status section as is and click Save.",
+     "Create a second process the same way. Base it on Master, name it `Inquiry Process`, and use the description 'Process for logging customer inquiry cases'. Leave Case Status as is and click Save.",
+     "Support processes control which Case Status values are available. The Master process includes the default statuses, such as New, Working and Closed."
+    ]
+   },
+   {
+    "heading": "Add values to the Case Type picklist",
+    "points": [
+     "From Setup, click Object Manager and select Case.",
+     "Click Fields & Relationships, then click the standard `Type` field.",
+     "In the Case Type Picklist Values section, click New and enter the values, each on its own line: Product Specifications, Shipping, Warranty.",
+     "Click Save.",
+     "Next step in the project: create record types, which let you use the processes and picklist values for different kinds of cases."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Support process",
+    "definition": "A process that defines which Case Status picklist values are available to a type of case. It is applied through a case record type."
+   },
+   {
+    "term": "Master (support process)",
+    "definition": "The default support process that new support processes are based on in this project."
+   },
+   {
+    "term": "Record type",
+    "definition": "A way to offer different processes and picklist values to different users. In this project it separates product support cases from customer inquiries."
+   },
+   {
+    "term": "Case Type field",
+    "definition": "A standard picklist field on Case that classifies the kind of case. This unit adds Product Specifications, Shipping and Warranty."
+   },
+   {
+    "term": "Escalation rule",
+    "definition": "A rule that reassigns or pushes cases, for example to a new queue, if they stay unresolved after a specified time."
+   },
+   {
+    "term": "Standard Platform User",
+    "definition": "The profile given to Noah Larkin, used with the Salesforce Platform user license."
+   },
+   {
+    "term": "Object Manager",
+    "definition": "The Setup area where you manage an object's fields, record types and other customizations."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can state why Noah wants two separate processes.",
+   "I can add a user with the Salesforce Platform license and Standard Platform User profile.",
+   "I can create a support process based on Master from Setup.",
+   "I know both processes are named Product Support Process and Inquiry Process, and I left Case Status as is.",
+   "I can add picklist values to the Case Type field through Object Manager.",
+   "I can list the three Type values: Product Specifications, Shipping, Warranty.",
+   "I know that record types and the escalation rule come in later steps."
+  ],
+  "quiz": [
+   {
+    "question": "Which existing support process do you base the new Product Support Process and Inquiry Process on?",
+    "options": [
+     "Master",
+     "Standard",
+     "Escalation",
+     "Default Case Process"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Both new processes are created with Existing Support Process set to Master. The other options are not the choices used in the project."
+   },
+   {
+    "question": "Where in Setup do you create a support process?",
+    "options": [
+     "Support Processes (found via Quick Find)",
+     "Object Manager > Case > Page Layouts",
+     "Queues",
+     "Escalation Rules"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Enter Support Processes in Quick Find and select it, then click New. Page layouts, queues and escalation rules serve other purposes."
+   },
+   {
+    "question": "What did you do with the Case Status section when saving each new support process?",
+    "options": [
+     "Left it as is and clicked Save",
+     "Deleted all statuses",
+     "Added a Spam status",
+     "Reordered it alphabetically"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The project says to leave the Case Status section as is. The Master statuses already cover new, working and closed cases."
+   },
+   {
+    "question": "Which values are added to the standard Case Type field in this unit? Select all that apply.",
+    "options": [
+     "Product Specifications",
+     "Shipping",
+     "Warranty",
+     "Billing"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The three values are Product Specifications, Shipping and Warranty. Billing is not part of the project."
+   },
+   {
+    "question": "Which user license and profile does Noah Larkin get?",
+    "options": [
+     "Salesforce Platform license and Standard Platform User profile",
+     "Salesforce license and System Administrator profile",
+     "Customer Community license and Read Only profile",
+     "Salesforce Platform license and Standard User profile"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Noah is created with the Salesforce Platform license and the Standard Platform User profile."
+   },
+   {
+    "question": "What is Noah Larkin's role in the new user record?",
+    "options": [
+     "Customer Support, North America",
+     "Vice President, Sales",
+     "System Administrator",
+     "CEO"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "His Role is Customer Support, North America. His Title is Vice President of Services."
+   },
+   {
+    "question": "Where do you go to add picklist values to the standard Type field on Case?",
+    "options": [
+     "Setup > Object Manager > Case > Fields & Relationships > Type",
+     "Setup > Users > Type",
+     "Setup > Support Processes > Type",
+     "Setup > Queues > Case"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Standard field picklist values are managed from the object's Fields & Relationships in Object Manager. The Type field has a Case Type Picklist Values section with a New button."
+   },
+   {
+    "question": "Why does Noah want two separate processes?",
+    "options": [
+     "To handle product support cases and customer inquiries differently, each tracking new, working and closed cases",
+     "To remove the Case object",
+     "To give all agents administrator access",
+     "To replace the Type field with a text field"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "He wants separate processes for product support and customer inquiries, both tracking new, working and closed cases. Agents also specify the type of case through the Type picklist."
+   },
+   {
+    "question": "Which of these is a learning objective of the full project but is NOT completed in this unit?",
+    "options": [
+     "Creating an escalation rule that pushes unresolved cases to a new queue",
+     "Adding the Noah Larkin user",
+     "Creating the Inquiry Process",
+     "Adding Case Type picklist values"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "This unit covers the user, the two support processes and the Type values. Record types and the escalation rule come in later steps."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

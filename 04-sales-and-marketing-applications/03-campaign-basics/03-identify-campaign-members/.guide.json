@@ -1,0 +1,215 @@
+{
+ "guide": {
+  "overview": "This unit explains how to add prospects to Salesforce campaigns and how to track their responses. It covers who can be a campaign member (leads, contacts, accounts, and person accounts) and the many ways to add them. It also covers how campaign member statuses show how members respond, and why you should use one consistent set of statuses for each type of campaign. The example is Margaret, a marketer who wants her campaigns to be more effective and better organized.",
+  "key_learnings": [
+   {
+    "heading": "Who can be a campaign member",
+    "points": [
+     "Leads, contacts, accounts, and person accounts can all be added to a campaign as members.",
+     "Adding members lets you keep track of the prospects you target with each campaign."
+    ]
+   },
+   {
+    "heading": "Ways to add campaign members",
+    "points": [
+     "Add a lead, contact, account, or person account individually from their record detail page.",
+     "Click Manage Campaign Members in the dropdown menu on the Campaign Members related list to add one or more members.",
+     "Click Add Leads on a campaign's Campaign Member related list to add one or more leads.",
+     "Click Add Contacts in the Campaign Members related list on a campaign and search for the account name to add contacts from an account.",
+     "Add members from the Contacts related list on an account detail page.",
+     "Add members from a lead, contact, or person account list view.",
+     "Add members from lead or contact report results.",
+     "Use the Data Import Wizard to import new records, or to add existing leads, contacts, accounts, and person accounts, to a campaign."
+    ]
+   },
+   {
+    "heading": "Campaign member statuses",
+    "points": [
+     "Member statuses show how each member is progressing through the campaign and how they responded.",
+     "Create an appropriate set of statuses for each type of campaign. Email campaigns might use Sent, Responded, Purchased, and Did Not Purchase. Product demos might use Invited, Accepted, Declined, and Attended.",
+     "Best practice: limit yourself and your org to one set of member statuses for each type of campaign you run.",
+     "Consistent statuses make response-rate reporting easy. If different email campaigns use different statuses for 'sent', you can't easily build one report of all emails sent.",
+     "Decide on the set of statuses for each kind of campaign, then add those values when you create each campaign."
+    ]
+   },
+   {
+    "heading": "Tracking responses and adding statuses",
+    "points": [
+     "To have Salesforce automatically count the members who responded, select the Responded checkbox next to each status that counts as a response. You can select as many statuses as needed.",
+     "If you don't see the Campaign Member Statuses related list, ask your admin to add it to campaign detail pages.",
+     "To add a status: open the campaign record's Related tab, click New in the Campaign Member Statuses related list, enter a name, select Responded if the status means the prospect replied, and click Save."
+    ]
+   },
+   {
+    "heading": "Bigger picture",
+    "points": [
+     "Parent campaigns can hold high-level strategic initiatives, with child campaigns for each individual marketing effort.",
+     "Different record types and campaign member statuses can be used for email, demo, and customer feedback campaigns."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Campaign member",
+    "definition": "A lead, contact, account, or person account that has been added to a campaign."
+   },
+   {
+    "term": "Campaign member status",
+    "definition": "A value that shows how a campaign member is progressing or responding, such as Sent, Responded, or Attended."
+   },
+   {
+    "term": "Responded checkbox",
+    "definition": "An option on a campaign member status that makes Salesforce count members with that status as having responded to the campaign."
+   },
+   {
+    "term": "Campaign Member Statuses related list",
+    "definition": "The related list on a campaign's Related tab where you create and manage statuses. An admin may need to add it to the page layout."
+   },
+   {
+    "term": "Manage Campaign Members",
+    "definition": "A dropdown option on the Campaign Members related list for adding one or more members."
+   },
+   {
+    "term": "Data Import Wizard",
+    "definition": "A tool for importing, or adding existing, leads, contacts, accounts, and person accounts to a campaign."
+   },
+   {
+    "term": "Parent campaign",
+    "definition": "A campaign for a high-level strategic initiative. It can have child campaigns for individual marketing efforts."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can name the four record types that can be campaign members.",
+   "I can list several ways to add members to a campaign.",
+   "I can explain why one set of statuses per campaign type matters.",
+   "I can say what the Responded checkbox does and that several statuses can use it.",
+   "I can add a campaign member status from the Related tab.",
+   "I know to ask an admin if the Campaign Member Statuses related list is missing."
+  ],
+  "quiz": [
+   {
+    "question": "Who can be added to campaigns as members?",
+    "options": [
+     "Salesforce users",
+     "Person accounts only",
+     "Leads, contacts, accounts, and person accounts",
+     "Portal users"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Leads, contacts, accounts, and person accounts can all be campaign members. Salesforce users and portal users are not listed, and person accounts are only one of the four types."
+   },
+   {
+    "question": "What is the best practice for defining your campaign member statuses?",
+    "options": [
+     "Use only the statuses you know you will need.",
+     "Always add campaign member statuses before starting the campaign.",
+     "Use the same set of values for all campaigns of the same type.",
+     "Never add statuses to parent campaigns."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Using one consistent set of statuses for each campaign type makes reporting easy, for example one report of all emails sent. The other options are not the stated best practice."
+   },
+   {
+    "question": "How many campaign member statuses can count as a member response?",
+    "options": [
+     "As many as you need",
+     "1",
+     "2",
+     "5"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "You can select the Responded checkbox next to as many statuses as needed."
+   },
+   {
+    "question": "Where do you click to add one or more leads from within a campaign?",
+    "options": [
+     "Add Leads on the Campaign Member related list",
+     "Import Leads on the Account page",
+     "New on the Campaign Member Statuses related list",
+     "Clone on the campaign"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Add Leads on a campaign's Campaign Member related list adds leads. New on the Campaign Member Statuses related list creates statuses, not members."
+   },
+   {
+    "question": "Which of the following are valid ways to add campaign members? (Select all that apply.)",
+    "options": [
+     "From a lead, contact, or person account list view",
+     "From lead or contact report results",
+     "With the Data Import Wizard",
+     "From the Contacts related list on an account detail page"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "All four methods are listed in the unit."
+   },
+   {
+    "question": "What does selecting the Responded checkbox on a campaign member status do?",
+    "options": [
+     "Sends an email to the member",
+     "Makes Salesforce automatically count members with that status as responses",
+     "Deletes the status after use",
+     "Converts the lead to a contact"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Responded checkbox marks which statuses count as responses, so Salesforce can automatically track the number of members who responded."
+   },
+   {
+    "question": "You can't see the Campaign Member Statuses related list on a campaign. What should you do?",
+    "options": [
+     "Recreate the campaign",
+     "Ask your admin to add it to campaign detail pages",
+     "Use the Data Import Wizard",
+     "Add the statuses to the parent campaign"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The related list must be added to the campaign detail page layout, which is an admin task."
+   },
+   {
+    "question": "Why is it a problem if different email campaigns use different statuses to mean 'email sent'?",
+    "options": [
+     "Salesforce blocks the campaigns",
+     "Members can't be added",
+     "It's hard to build a single report of how many emails were sent across all campaigns",
+     "Parent campaigns stop working"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Inconsistent statuses make cross-campaign reporting on response rates and sends difficult."
+   },
+   {
+    "question": "How do you add a new campaign member status to a campaign?",
+    "options": [
+     "From the campaign's Related tab, click New in the Campaign Member Statuses related list, name the status, optionally select Responded, and save",
+     "Edit the lead record and add a status",
+     "Use the Data Import Wizard only",
+     "Edit the parent campaign's name"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Statuses are created in the Campaign Member Statuses related list on the campaign's Related tab."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

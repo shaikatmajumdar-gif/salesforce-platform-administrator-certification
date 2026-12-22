@@ -1,0 +1,244 @@
+{
+ "guide": {
+  "overview": "This unit walks you through building your first custom report in Salesforce Lightning Report Builder. You first adjust settings: you assign yourself the CEO role so all report data is visible, and you update the Close Date on all existing opportunities to today's date so the current fiscal quarter report returns data. Then you create an Opportunities report. You group it by Opportunity Owner, filter it to open opportunities closing in the current fiscal quarter, remove unneeded columns, and summarize Amount with a Sum. Finally, you save it as `Opportunities by Rep` in the Global Sales Reports folder. The unit ends with a challenge worth 100 points.",
+  "key_learnings": [
+   {
+    "heading": "Adjust Settings: assign the CEO role",
+    "points": [
+     "Before creating the first report, associate the role of CEO with your own user so all report data is viewable.",
+     "Path: gear icon > Setup > enter Users in Quick Find > Users > click Edit next to your name > set Role to CEO > Save."
+    ]
+   },
+   {
+    "heading": "Adjust Settings: update opportunity Close Dates",
+    "points": [
+     "All existing opportunities need their Close Date edited so the correct data appears when you run the current fiscal quarter report.",
+     "Path: App Launcher > Sales > Opportunities tab > Recently Viewed > All Opportunities list view.",
+     "Select the checkbox to the left of Opportunity Name to select all opportunities.",
+     "Hover over the Close Date of one opportunity and click the pencil icon. Type today's date, select the checkbox Update 31 selected items, click Apply, then click Save at the bottom of the screen.",
+     "If no checkboxes appear, opportunity record types may be applied in the org. Add a filter to the All Opportunities list view: Opportunity Record Type equals, with 0 options selected. Then click Done and Save."
+    ]
+   },
+   {
+    "heading": "Start a new report",
+    "points": [
+     "Click Reports > New Report. Under Recently Used on the left, click All.",
+     "In Search Report Types enter Opportunities, select Opportunities, and click Start Report."
+    ]
+   },
+   {
+    "heading": "Lightning Report Builder panes",
+    "points": [
+     "Fields pane (1): shows fields from the selected report type, organized by folder. Use Quick Find and field type filters. Drag fields into the Outline or double click them to add them.",
+     "Outline pane (2): add, remove and arrange columns by drag and drop. You can also add Bucket Columns and Summary Formula Columns here.",
+     "Filters pane (3): sets the view, time frame and custom filters to limit the data shown.",
+     "Preview (4): a dynamic preview where you can add, reorder and remove columns, summary fields, formulas, groupings and blocks. It shows only a limited number of records. Run the report to see all results."
+    ]
+   },
+   {
+    "heading": "Set grouping and filters",
+    "points": [
+     "Enable Update Preview Automatically in the upper-right of Report Builder.",
+     "In the Preview, click the arrow next to the Opportunity Owner column heading and select Group Rows by This Field.",
+     "In the Filters pane, ensure Close Date is set to Current FQ (current fiscal quarter).",
+     "Click Opportunity Status, select Open, and click Apply."
+    ]
+   },
+   {
+    "heading": "Remove columns and add a summary",
+    "points": [
+     "In the Outline pane, click the X next to these columns to remove them: Owner Role, Fiscal Period, Expected Revenue, Age, Created Date, Next Step, Lead Source, Type.",
+     "To add a summary field, click the arrow next to the Amount column heading, select Summarize, then click Sum."
+    ]
+   },
+   {
+    "heading": "Save the report",
+    "points": [
+     "Click Save & Run, then fill in the details. Report Name: `Opportunities by Rep`.",
+     "Click in the Report Unique Name box to auto-populate it. The unique name isn't checked in this project.",
+     "Report Description: What opportunities do reps have in the pipeline?",
+     "Click Select Folder, choose Global Sales Reports, click Select Folder, then click Save."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Lightning Report Builder",
+    "definition": "A visual editor for creating and editing reports, with Fields, Outline and Filters panes and a Preview."
+   },
+   {
+    "term": "Report type",
+    "definition": "Determines which records and fields are available in a report, for example Opportunities."
+   },
+   {
+    "term": "Summary report",
+    "definition": "A report whose rows are grouped by a field and that can show summaries, such as a sum, for each group."
+   },
+   {
+    "term": "Current FQ",
+    "definition": "A Close Date range value meaning the current fiscal quarter."
+   },
+   {
+    "term": "Bucket Column",
+    "definition": "A column, added in the Outline pane, that groups report values into categories you define."
+   },
+   {
+    "term": "Summary Formula Column",
+    "definition": "A formula column that can be added in the Outline pane to calculate over summarized data."
+   },
+   {
+    "term": "Update Preview Automatically",
+    "definition": "A Report Builder setting that refreshes the preview as you make changes."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Set your user Role to CEO in Setup > Users.",
+   "Update all opportunities' Close Date to today's date using list view inline editing and Update 31 selected items.",
+   "Create a new report with the Opportunities report type.",
+   "Name the four Report Builder areas: Fields, Outline, Filters and Preview.",
+   "Group rows by Opportunity Owner.",
+   "Filter Close Date to Current FQ and Opportunity Status to Open.",
+   "Remove the eight listed columns in the Outline pane.",
+   "Summarize Amount with Sum.",
+   "Save as Opportunities by Rep in Global Sales Reports with the description What opportunities do reps have in the pipeline?"
+  ],
+  "quiz": [
+   {
+    "question": "Why do you set your user's Role to CEO at the start of this project?",
+    "options": [
+     "So all report data is viewable",
+     "So you can create list views",
+     "So you can install Salesforce Starter",
+     "So the report unique name is validated"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Associating the CEO role with your user lets you see all report data. The other options aren't reasons given in the project."
+   },
+   {
+    "question": "Why do you change the Close Date of all existing opportunities to today's date?",
+    "options": [
+     "To delete old opportunities",
+     "So the correct data appears when you run the current fiscal quarter report",
+     "To change the owner of each opportunity",
+     "To make the Amount field editable"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The report filters on Close Date = Current FQ, so the opportunities need Close Dates in the current quarter to appear."
+   },
+   {
+    "question": "Which Report Builder pane lets you add, remove and arrange columns by drag and drop, and add Bucket Columns?",
+    "options": [
+     "Fields pane",
+     "Outline pane",
+     "Filters pane",
+     "Preview only"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Outline pane handles columns, bucket columns and summary formula columns. The Fields pane lists available fields, and the Filters pane limits data."
+   },
+   {
+    "question": "Which report type do you select for this report?",
+    "options": [
+     "Accounts",
+     "Leads",
+     "Opportunities",
+     "Campaigns"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "You search Report Types for Opportunities and select it before clicking Start Report."
+   },
+   {
+    "question": "Which statements about the Preview are true?",
+    "options": [
+     "It shows all records in the report",
+     "It shows only a limited number of records",
+     "You can add, reorder and remove columns and groupings in it",
+     "You must run the report to see all results"
+    ],
+    "correct": [
+     1,
+     2,
+     3
+    ],
+    "explanation": "The Preview is dynamic and editable but limited in rows. Run the report to see all results. It does not show every record."
+   },
+   {
+    "question": "How do you group the report by rep?",
+    "options": [
+     "Click the arrow next to Opportunity Owner and select Group Rows by This Field",
+     "Click the arrow next to Amount and select Summarize",
+     "Set Close Date to Current FQ",
+     "Remove the Owner Role column"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Grouping is done from the column heading menu for Opportunity Owner. Summarize adds a calculation, and the Close Date setting is a filter."
+   },
+   {
+    "question": "Which filter settings are used in this report?",
+    "options": [
+     "Close Date = Current FQ",
+     "Opportunity Status = Open",
+     "Opportunity Status = Closed Won",
+     "Close Date = All Time"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "The scope is Close Date set to Current FQ and Opportunity Status set to Open."
+   },
+   {
+    "question": "How do you add a total of the Amount column?",
+    "options": [
+     "Amount column arrow > Summarize > Sum",
+     "Amount column arrow > Remove column",
+     "Add a Bucket Column",
+     "Change Role to CEO"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Use the arrow on the Amount heading, choose Summarize, then Sum."
+   },
+   {
+    "question": "Where and under what name do you save the finished report?",
+    "options": [
+     "Private Reports folder as My Opps",
+     "Global Sales Reports folder as Opportunities by Rep",
+     "Public Reports folder as Pipeline",
+     "Global Sales Reports folder as Sales Dashboard"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The project saves the report as Opportunities by Rep in the Global Sales Reports folder."
+   },
+   {
+    "question": "You don't see checkboxes next to opportunities in the All Opportunities list view. What is the likely cause and fix?",
+    "options": [
+     "Opportunity record types are applied; add a filter Opportunity Record Type equals with 0 options selected, then Save",
+     "Your role is not CEO; delete the list view",
+     "The report type is wrong; restart the report",
+     "Close Date is empty; clear the filter"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The project notes that record types in the org can hide checkboxes. The fix is the Opportunity Record Type filter with 0 options selected, then Done and Save."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

@@ -1,0 +1,290 @@
+{
+ "guide": {
+  "overview": "This unit follows a lead record from creation to conversion in Salesforce Sales Cloud. It explains what a lead is, how a lead differs from an opportunity, and where leads come from. It covers the tools for managing leads: the lead record tabs, Lead Intelligence View and Sales Engagement. It then walks through the Cloud Kicks scenario, where you create the lead Aparna Bosu and convert her. Converting a lead creates an account, a contact and, optionally, an opportunity. The hands-on challenge has you create a lead for Chantal Smith, update her status, log a task, and convert her without creating an opportunity.",
+  "key_learnings": [
+   {
+    "heading": "Leads and the sales process",
+    "points": [
+     "A lead is a potential sales prospect, either a person or a company. The lead has shown interest in a product or service but is not yet a customer.",
+     "Leads sit at the early stage of the sales process. The focus there is gathering information, assessing interest and deciding whether a business relationship is possible.",
+     "Using leads lets you track, report on and target marketing campaigns to prospects. It also helps you concentrate on the deals most likely to close.",
+     "If a company has separate sales teams for prospects and for existing customers, using leads helps both teams work more efficiently.",
+     "Common sources of leads are customer references, website contact form submissions, information exchanges with partner companies, ads in search results and on social media, and direct contact at conferences or trade shows.",
+     "Lead assignment can be automatic, for example by geographic location or sales territory. Alternatively, all new leads can go to a queue. The Salesforce administrator sets up the assignment process."
+    ]
+   },
+   {
+    "heading": "Leads versus opportunities",
+    "points": [
+     "A lead is an early-stage prospect that still needs qualification.",
+     "An opportunity is a qualified lead that has moved through initial evaluation and is considered a viable business deal.",
+     "An opportunity holds more detailed sale information: expected revenue, sales stage, close date and probability of closing.",
+     "Qualifying a lead moves it to the next stage of the sales process, the opportunity."
+    ]
+   },
+   {
+    "heading": "Lead record tabs",
+    "points": [
+     "The Activity tab is where you log calls, emails and notes from conversations. You can also plan ahead there by creating Tasks or Events.",
+     "The Details tab lets you review, find and quickly update lead information.",
+     "The Chatter tab is for collaborating with your team: posting updates, sharing files and discussing lead activity in real time.",
+     "The Related tab shows related information such as campaigns or files associated with the lead."
+    ]
+   },
+   {
+    "heading": "Lead Intelligence View",
+    "points": [
+     "Lead Intelligence View is a place to review lead activities, take action and update records. To open it, go to the Lead home page and click Intelligence View. To go back, click List View.",
+     "You can filter leads, review aggregate activity statistics for the results, and take action, all from the Leads tab.",
+     "Click the side panel icon next to a record name to open detailed activity for that record.",
+     "Total leads is the number of leads that meet your filter criteria.",
+     "No activity means leads with no completed activities.",
+     "Idle means leads with past activity but none completed in the last 30 days.",
+     "No upcoming means leads with recently completed activity but no future activities scheduled.",
+     "Overdue means leads with overdue activities.",
+     "Due today means leads with activities due today.",
+     "Upcoming means leads with activities due in the next 30 days."
+    ]
+   },
+   {
+    "heading": "Sales Engagement",
+    "points": [
+     "Sales Engagement is a high-productivity workspace for inside sales teams to handle leads and opportunities faster.",
+     "Lightning Sales Console is a customizable interface that provides real-time insights, contextual data and streamlined workflows.",
+     "Work Queue is a dynamic list where you view, prioritize and manage tasks, leads, opportunities and other items based on predefined cadences.",
+     "Sales Dialer automates outbound calling, helps you connect with prospects, and tracks call outcomes.",
+     "Cadences let managers create custom sales processes that guide reps through working different types of leads.",
+     "Automation can drive productivity, for example automated actions, cadence screen flows and cadence autolaunched flows.",
+     "Buyer Assistant bots transform the web-to-lead experience by generating leads and delivering personalized conversations."
+    ]
+   },
+   {
+    "heading": "Creating leads",
+    "points": [
+     "To add a lead manually, open the App Launcher and select Sales. Then open the Leads tab, click New, fill in the fields and click Save.",
+     "The Cloud Kicks example uses First name Aparna, Last name Bosu, Company Get Cloudy West, Title Marketing Manager, an email address and Lead Status `Open - Not Contacted`.",
+     "Other ways to add leads are importing a file and an automatic process such as a Web-to-Lead form on your website."
+    ]
+   },
+   {
+    "heading": "Converting leads",
+    "points": [
+     "Convert a lead once it is qualified, for example after you speak with the prospect and they show real interest.",
+     "On conversion, Salesforce uses the lead's information to create a business account, a contact and an opportunity.",
+     "If person accounts are enabled and the lead has no company name, the lead converts into a person account and an opportunity.",
+     "To convert, open the lead on the Leads tab and click Convert at the top right.",
+     "In the Account section, create a new account from the Company name, or select an existing account if the lead works for one.",
+     "In the Contact section, create a contact from the lead name, or select the existing contact.",
+     "In the Opportunity section, enter a descriptive name, such as the account name plus a product summary like 'Get Cloudy West - 50 Custom Stratus X11 Sneakers'.",
+     "Check that the Record Owner and Converted Status are correct, then click Convert.",
+     "When an opportunity is created by lead conversion, Salesforce automatically appends the account name to the new opportunity name.",
+     "Flow Builder can be used to automate standardizing opportunity names."
+    ]
+   },
+   {
+    "heading": "Hands-on challenge summary",
+    "points": [
+     "Create a lead with First Name Chantal, Last Name Smith and Company Get Cloudy South.",
+     "Change the Lead Status to `Working - Contacted`.",
+     "Create a task with Subject `Call Ms. Smith` and any future Due Date.",
+     "Convert the lead with a new account named Get Cloudy South and a new contact Chantal Smith.",
+     "Select the 'Don't create an opportunity upon conversion' checkbox. The opportunity is created in the next unit."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Lead",
+    "definition": "A potential sales prospect, person or company, that has expressed interest but is not yet a customer."
+   },
+   {
+    "term": "Opportunity",
+    "definition": "A qualified lead that is considered a viable deal. It tracks expected revenue, sales stage, close date and probability of closing."
+   },
+   {
+    "term": "Lead conversion",
+    "definition": "The process of turning a qualified lead into an account, a contact and, optionally, an opportunity."
+   },
+   {
+    "term": "Person account",
+    "definition": "An account type for an individual consumer. A lead converts into one if person accounts are enabled and the lead has no company name."
+   },
+   {
+    "term": "Lead Intelligence View",
+    "definition": "A view on the Lead home page for filtering leads, seeing aggregate activity metrics and taking action."
+   },
+   {
+    "term": "Idle (lead metric)",
+    "definition": "Leads with past activity but no completed activities in the last 30 days."
+   },
+   {
+    "term": "Web-to-Lead",
+    "definition": "An automatic process in which a form on your website creates lead records."
+   },
+   {
+    "term": "Queue",
+    "definition": "A holding place where new leads can be assigned, instead of going straight to an individual."
+   },
+   {
+    "term": "Sales Engagement",
+    "definition": "A workspace for inside sales including Lightning Sales Console, Work Queue, Sales Dialer, cadences, automation and Buyer Assistant."
+   },
+   {
+    "term": "Cadence",
+    "definition": "A custom sales process created by managers that guides reps through working different types of leads."
+   },
+   {
+    "term": "Flow Builder",
+    "definition": "The Salesforce tool for building flows, which can be used to automate standardizing opportunity names."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can define a lead and say how it differs from an opportunity.",
+   "I can list common sources of leads and ways to create them.",
+   "I can explain how lead assignment works, by automatic rules or by queue.",
+   "I can name the four tabs on a lead record and what each one does.",
+   "I can describe the Lead Intelligence View activity metrics.",
+   "I can name the Sales Engagement components.",
+   "I can say what conversion creates and when a person account results.",
+   "I can walk through the Convert steps and explain when to select an existing account or contact.",
+   "I know the challenge requirements: lead status, task, account, contact and the no-opportunity checkbox."
+  ],
+  "quiz": [
+   {
+    "question": "Which best describes a lead in Salesforce?",
+    "options": [
+     "A closed-won deal with a signed contract",
+     "A potential prospect, person or company, who has shown interest but is not yet a customer",
+     "An existing customer's business account",
+     "A task scheduled on a future date"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A lead is an early-stage prospect that has expressed interest but is not yet a customer. Closed deals and existing accounts are further along."
+   },
+   {
+    "question": "Which information is typically found on an opportunity rather than on a lead?",
+    "options": [
+     "Expected revenue, sales stage, close date and probability of closing",
+     "Only the person's name and company",
+     "Only campaign history",
+     "Only Chatter posts"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Opportunities represent viable deals and hold detailed sale information such as expected revenue, stage, close date and probability."
+   },
+   {
+    "question": "What does Salesforce create when you convert a lead (assuming an opportunity is created)?",
+    "options": [
+     "Only a contact",
+     "A business account, a contact and an opportunity",
+     "Only an opportunity",
+     "A campaign and a task"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Conversion uses the lead information to create an account, a contact and an opportunity. Person accounts are an exception in specific cases."
+   },
+   {
+    "question": "Person accounts are enabled and a lead has no company name. What happens on conversion?",
+    "options": [
+     "Conversion is blocked",
+     "The lead becomes a person account and an opportunity",
+     "A business account and contact are created",
+     "Only a contact is created"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "With person accounts enabled and no company name, the lead converts into a person account and an opportunity."
+   },
+   {
+    "question": "Which are valid ways to add leads to Salesforce? Select all that apply.",
+    "options": [
+     "Creating one manually with New on the Leads tab",
+     "Importing a file",
+     "A Web-to-Lead form on your website",
+     "Converting an opportunity back into a lead"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Leads can be created manually, imported, or captured automatically through Web-to-Lead. Opportunities are not converted back into leads."
+   },
+   {
+    "question": "In Lead Intelligence View, what does the 'Idle' metric show?",
+    "options": [
+     "Leads with no completed activities ever",
+     "Leads with past activity but no completed activities in the last 30 days",
+     "Leads with activities due today",
+     "Leads with activities due in the next 30 days"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Idle means past activity exists but nothing has been completed in the last 30 days. 'No activity' means none ever completed, and 'Upcoming' means due in the next 30 days."
+   },
+   {
+    "question": "Which lead record tab lets you log calls and emails and create Tasks or Events?",
+    "options": [
+     "Details",
+     "Chatter",
+     "Activity",
+     "Related"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The Activity tab is for logging calls, emails and notes and for planning future Tasks or Events. Details holds field values, Chatter is for collaboration, and Related shows campaigns and files."
+   },
+   {
+    "question": "You convert a lead who works at a company already in Salesforce. What should you do in the Account section?",
+    "options": [
+     "Always create a duplicate account",
+     "Select the existing account instead of creating a new one",
+     "Delete the existing account first",
+     "Skip the Account section"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "If the lead works for an existing account, you select that account on the Convert page. The same applies to an existing contact."
+   },
+   {
+    "question": "In the hands-on challenge, how do you stop an opportunity being created when converting Chantal Smith?",
+    "options": [
+     "Leave the Opportunity Name blank",
+     "Select the 'Don't create an opportunity upon conversion' checkbox",
+     "Change the Lead Status to Open - Not Contacted",
+     "Delete the Get Cloudy South account"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The challenge says to select the 'Don't create an opportunity upon conversion' checkbox, because the opportunity is created in the next unit."
+   },
+   {
+    "question": "Which Sales Engagement component is described as a tool that automates outbound calling and tracks call outcomes?",
+    "options": [
+     "Work Queue",
+     "Sales Dialer",
+     "Cadences",
+     "Buyer Assistant"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Sales Dialer automates outbound calling and tracks call outcomes. Work Queue prioritizes work items, cadences guide sales processes, and Buyer Assistant generates leads through bots."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

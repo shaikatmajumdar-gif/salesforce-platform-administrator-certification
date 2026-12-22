@@ -1,0 +1,250 @@
+{
+ "guide": {
+  "overview": "This unit introduces Salesforce campaigns through the story of Jamie Ross, the Salesforce admin at All Seasons Outdoor Cooking. Jamie helps Margaret Carlson, the marketing manager, move off notes kept in her head and on spreadsheets. A campaign is like a folder or container for related marketing efforts. It groups marketing assets and interested customers so you can organize plans and look back at results. The unit covers why marketing teams use campaigns, what they can track, the optional Campaign Path and the Calendar view, and the steps to create a first campaign record. Estimated time is about 15 minutes.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives",
+    "points": [
+     "Describe what Salesforce campaigns are.",
+     "Explain why marketing teams use campaigns.",
+     "List three things campaigns can be used for."
+    ]
+   },
+   {
+    "heading": "The problem campaigns solve",
+    "points": [
+     "Margaret Carlson, the marketing manager at All Seasons Outdoor Cooking, tracked marketing initiatives in her head and on spreadsheets.",
+     "That approach is inefficient and does not scale as the company grows.",
+     "It also gives no clear insight into how effective marketing efforts are or where to improve.",
+     "Jamie Ross, the Salesforce admin, looks for a way to manage marketing work that is more efficient and scales with the business."
+    ]
+   },
+   {
+    "heading": "What is a Salesforce campaign?",
+    "points": [
+     "A campaign is a bit like a folder or container for related marketing efforts.",
+     "A campaign record groups marketing assets and interested customers together, so you can organize plans or look back at what you've accomplished.",
+     "Campaigns are described as one of the most underused features in the Salesforce toolbox.",
+     "Campaigns can track initiatives in detail. Examples are advertisements and solicitations, emails, and specialized marketing events such as demos and conferences.",
+     "By tracking the leads and contacts each initiative targets, and their responses, the marketer can tailor each campaign to the type of marketing effort it represents."
+    ]
+   },
+   {
+    "heading": "Why marketing teams use campaigns",
+    "points": [
+     "Marketers analyze how many leads their efforts generate.",
+     "They analyze how much pipeline they build.",
+     "They analyze how many deals they close as a result of marketing efforts.",
+     "In short, campaigns let you keep track of the status, details, and performance of marketing initiatives."
+    ]
+   },
+   {
+    "heading": "Related features",
+    "points": [
+     "Campaign hierarchy: grouping related campaigns together for greater visibility into their combined results. It is covered in more detail in the next module.",
+     "Campaign Path: an optional component that shows how a campaign is moving through the pipeline.",
+     "Calendar: lets you see all current and planned campaigns by month, day, or year."
+    ]
+   },
+   {
+    "heading": "Creating a campaign",
+    "points": [
+     "Prerequisite: the Marketing User checkbox must be selected in your user profile, and you need permission to create campaigns. Your admin can grant that permission.",
+     "To check, go to Setup, enter Users in Quick Find, click Users, then click your username. Look for the Marketing User checkbox on the user detail page. If it is unchecked, edit the record and select it.",
+     "Steps: from the Campaigns tab, click New.",
+     "Enter a name for the campaign.",
+     "Select a campaign type, such as advertisement, email, webinar, or conference.",
+     "Select a status.",
+     "Enter estimates for Budgeted Cost and Expected Revenue.",
+     "Enter a description.",
+     "Click Save."
+    ]
+   },
+   {
+    "heading": "Resources",
+    "points": [
+     "Salesforce Help: Get To Know Campaigns.",
+     "Salesforce Help: Work With Campaigns."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Campaign",
+    "definition": "A record that works like a folder or container for related marketing efforts, grouping marketing assets and interested customers."
+   },
+   {
+    "term": "Campaign hierarchy",
+    "definition": "A group of related campaigns organized together to give greater visibility into their combined results."
+   },
+   {
+    "term": "Campaign Path",
+    "definition": "An optional component that shows how a campaign is moving through the pipeline."
+   },
+   {
+    "term": "Calendar",
+    "definition": "A view that shows current and planned campaigns by month, day, or year."
+   },
+   {
+    "term": "Marketing User checkbox",
+    "definition": "A setting on the user record that must be selected, along with permission to create campaigns, before a user can create campaigns."
+   },
+   {
+    "term": "Budgeted Cost",
+    "definition": "A campaign field where you enter an estimate of what the campaign will cost."
+   },
+   {
+    "term": "Expected Revenue",
+    "definition": "A campaign field where you enter an estimate of the revenue the campaign is expected to bring in."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can describe a campaign as a folder or container for related marketing efforts.",
+   "I can explain why spreadsheets and notes don't scale for marketing management.",
+   "I can name three things campaigns track, such as ads, emails, and events like demos and conferences.",
+   "I know marketers use campaigns to analyze leads generated, pipeline built, and deals closed.",
+   "I can explain campaign hierarchy, Campaign Path, and the Calendar view.",
+   "I know the Marketing User checkbox and campaign permission are needed.",
+   "I can list the steps to create a campaign from the Campaigns tab."
+  ],
+  "quiz": [
+   {
+    "question": "What can you do with Salesforce campaigns?",
+    "options": [
+     "Conduct purchase transactions.",
+     "Group leads and contacts into categories.",
+     "Keep track of the status, details, and performance of all of your marketing initiatives.",
+     "Convince people to vote for a candidate."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Campaigns exist to track the status, details, and performance of marketing initiatives. Campaigns are not used to process purchases, and they are not for political persuasion. Grouping leads and contacts is only part of what a campaign does, not its overall purpose."
+   },
+   {
+    "question": "What’s one way to describe a Salesforce campaign?",
+    "options": [
+     "Online ad purchases over time.",
+     "A folder that helps organize marketing efforts.",
+     "A series of emails.",
+     "Sparkling wine from France."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit describes a campaign as a bit like a folder or container for related marketing efforts. A campaign is not limited to ads or emails, which are only examples of what it can track. Sparkling wine is a joke answer."
+   },
+   {
+    "question": "Which of the following are things Salesforce campaigns can be used to track? (Select all that apply.)",
+    "options": [
+     "Emails",
+     "Conferences and demos",
+     "Advertisements",
+     "Payroll processing"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The unit lists advertisements and solicitations, emails, and specialized events such as demos and conferences. Payroll processing has nothing to do with marketing campaigns."
+   },
+   {
+    "question": "Which results do marketers analyze using campaigns?",
+    "options": [
+     "Leads generated, pipeline built, and deals closed",
+     "Employee vacation days",
+     "Server uptime",
+     "Warehouse inventory levels"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Marketers use campaigns to see how many leads they generate, how much pipeline they build, and how many deals they close from marketing efforts."
+   },
+   {
+    "question": "What is Campaign Path?",
+    "options": [
+     "A required field on every campaign",
+     "An optional component that shows how a campaign is moving through the pipeline",
+     "A report type for opportunities",
+     "A permission set for marketing users"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Campaign Path is an optional component that shows how a campaign is moving through the pipeline. It is neither required nor a field, report type, or permission set."
+   },
+   {
+    "question": "What is a group of related campaigns, organized for greater visibility into their results, called?",
+    "options": [
+     "Campaign path",
+     "Campaign hierarchy",
+     "Campaign calendar",
+     "Campaign member"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A campaign hierarchy groups related campaigns together. The next module covers it in more detail."
+   },
+   {
+    "question": "Before you can create a campaign, what must be true of your user?",
+    "options": [
+     "You must be a System Administrator only",
+     "The Marketing User checkbox is selected and you have permission to create campaigns",
+     "You must own at least one opportunity",
+     "You must have a Chatter group"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Marketing User checkbox must be selected in your user profile, and you need permission to create campaigns. An admin can grant that permission, so you don't have to be an admin."
+   },
+   {
+    "question": "Where do you find the Marketing User checkbox?",
+    "options": [
+     "On the Campaigns tab",
+     "In Setup, under Users, on your user detail page",
+     "In the Calendar view",
+     "On the campaign record's Description field"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Go to Setup, enter Users in Quick Find, click Users, then click your username. The checkbox is on the user detail page."
+   },
+   {
+    "question": "Which tool lets Margaret see all current and planned campaigns by month, day, or year?",
+    "options": [
+     "Calendar",
+     "Campaign Path",
+     "Quick Find",
+     "Lead conversion"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit says the Calendar object shows current and planned campaigns by month, day, or year. Campaign Path shows how a campaign moves through the pipeline."
+   },
+   {
+    "question": "Which are steps for creating a campaign? (Select all that apply.)",
+    "options": [
+     "From the Campaigns tab, click New",
+     "Select a campaign type, such as webinar or conference",
+     "Enter estimates for Budgeted Cost and Expected Revenue",
+     "Convert the campaign to a lead"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Creating a campaign involves clicking New on the Campaigns tab, entering a name, then choosing a type and status, entering budget and revenue estimates and a description, and clicking Save. Converting a campaign to a lead is not a step, and campaigns can't be converted that way."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

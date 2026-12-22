@@ -1,0 +1,259 @@
+{
+ "guide": {
+  "overview": "This unit introduces the Lightning App Builder, a point-and-click tool for creating custom pages for Lightning Experience and the Salesforce mobile app. You learn what you can build with it, how a Lightning page differs from a Lightning component, what each part of the user interface does, and the three Lightning page types covered here: app page, Home page and record page. Editing a Lightning app from the App Manager in Setup also opens the Lightning App Builder, where you manage the app's settings.",
+  "key_learnings": [
+   {
+    "heading": "Meet the Lightning App Builder",
+    "points": [
+     "The Lightning App Builder is a point-and-click tool for creating custom pages for the Salesforce mobile app and Lightning Experience.",
+     "Custom pages put key information in front of users and give them an easy interface to update and add records.",
+     "When you edit a Lightning app from the App Manager in Setup, you open the Lightning App Builder to manage the app's settings. You can update branding, navigation and options, and manage the Lightning pages assigned to that app."
+    ]
+   },
+   {
+    "heading": "What you can build",
+    "points": [
+     "Single-page apps that drill down into standard pages.",
+     "Dashboard-style apps, for example tracking top sales prospects or key leads for the quarter.",
+     "'Point' apps that solve one task, such as an expense app where users enter expenses and monitor the ones they've submitted.",
+     "Custom record pages for your objects, tailored to your users.",
+     "Custom Home pages containing the components and features users use most.",
+     "The source describes single-page apps with drill-down, not complex multi-page apps."
+    ]
+   },
+   {
+    "heading": "Lightning page vs. Lightning component",
+    "points": [
+     "A Lightning page is a custom layout for designing pages for the Salesforce mobile app or Lightning Experience. It is made of regions that contain components.",
+     "The template you choose when creating the page divides it into regions. The template also controls how the page displays on a given device, so the page structure adapts to the device.",
+     "A Lightning component is a compact, configurable and reusable element that you add to a Lightning page in the Lightning App Builder."
+    ]
+   },
+   {
+    "heading": "Types of Lightning components",
+    "points": [
+     "Standard components are Lightning components built by Salesforce.",
+     "Custom components are Lightning components that you or someone else created. You can configure them to work in the Lightning App Builder.",
+     "Third-party components are available on the AgentExchange, a marketplace for Lightning components. Packages there contain components that are already configured and ready to use in the Lightning App Builder."
+    ]
+   },
+   {
+    "heading": "The user interface",
+    "points": [
+     "Header (1): shows the page label and has a Pages list of the last 10 pages you modified. You can also return to Setup without saving, or open more help. When you edit an app, the header also shows the app name and an App Settings tab for branding, navigation and the utility bar. In an app context, the Pages list shows all active Lightning pages associated with that app.",
+     "Toolbar (2): cut, copy and paste page content, and undo, redo, save or activate the page. You can also view the page in different formats, refresh the canvas and adjust the canvas size.",
+     "Component palette (3): contains all standard and custom components supported for the page. Click and drag a component to add it. It has a search field, and a button at the bottom opens AgentExchange. On record pages, a Fields tab at the top holds object fields you can add.",
+     "Lightning page canvas (4): where you build the page. Drag components to reorder them.",
+     "Properties pane (5): shows either the overall page properties or the properties of the selected component. Click Page in the breadcrumb to get back to the page properties."
+    ]
+   },
+   {
+    "heading": "Lightning page types",
+    "points": [
+     "App page: a home page for a third-party app that you can add directly into the Salesforce mobile app and Lightning Experience navigation menus. Users get an app home page with quick access to the most important objects and items.",
+     "Home page: contains features relevant to specific types of users. You assign customized pages to different apps or to app-and-user-profile combinations. Custom Home pages are supported in Lightning Experience only.",
+     "Record page: a customized version of an object's record page. Custom record pages are supported in Lightning Experience and in the Salesforce mobile app."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Lightning App Builder",
+    "definition": "A point-and-click tool for creating custom pages for Lightning Experience and the Salesforce mobile app. It is also used to manage a Lightning app's settings."
+   },
+   {
+    "term": "Lightning page",
+    "definition": "A custom layout for pages in Lightning Experience or the Salesforce mobile app, made of regions that contain components."
+   },
+   {
+    "term": "Lightning component",
+    "definition": "A compact, configurable, reusable element that you add to a Lightning page."
+   },
+   {
+    "term": "Template",
+    "definition": "The choice made when creating a page that divides it into regions and controls how it displays on a given device."
+   },
+   {
+    "term": "Region",
+    "definition": "An area of a Lightning page, defined by the template, that holds components."
+   },
+   {
+    "term": "Standard component",
+    "definition": "A Lightning component built by Salesforce."
+   },
+   {
+    "term": "Custom component",
+    "definition": "A Lightning component that you or someone else created, which can be configured to work in the Lightning App Builder."
+   },
+   {
+    "term": "AgentExchange",
+    "definition": "A marketplace for Lightning components, including packages ready to use in the Lightning App Builder."
+   },
+   {
+    "term": "App page",
+    "definition": "A Lightning page used as the home page of an app, which can be added to the navigation menus in the mobile app and Lightning Experience."
+   },
+   {
+    "term": "Home page",
+    "definition": "A custom Lightning page with features for specific user types. It is supported in Lightning Experience only."
+   },
+   {
+    "term": "Record page",
+    "definition": "A customized version of an object's record page, supported in Lightning Experience and the mobile app."
+   },
+   {
+    "term": "Properties pane",
+    "definition": "The pane that shows properties of the page or of the selected component."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain what the Lightning App Builder is and what you can build with it.",
+   "I can explain the difference between a Lightning page and a Lightning component.",
+   "I can name the three kinds of components: standard, custom and third-party on AgentExchange.",
+   "I can name the five parts of the UI and what each does.",
+   "I know that the template controls regions and device display.",
+   "I can describe app, Home and record pages and where each is supported.",
+   "I know that Home pages are Lightning Experience only."
+  ],
+  "quiz": [
+   {
+    "question": "What is a Lightning Page?",
+    "options": [
+     "A compact, configurable, and reusable element.",
+     "A custom layout for creating pages in Lightning Experience and the Salesforce mobile app.",
+     "The new name for a Salesforce page layout.",
+     "A page you can access via a customer community."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A Lightning page is a custom layout for designing pages for Lightning Experience and the Salesforce mobile app. Option A describes a Lightning component. The other options are not definitions given in the unit."
+   },
+   {
+    "question": "What can you build with the Lightning App Builder?",
+    "options": [
+     "At-a-glance, dashboard-style apps.",
+     "Custom Lightning pages.",
+     "Complex,multi-page apps with drill-down capability.",
+     "A and B",
+     "A and C"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "You can build dashboard-style apps and custom Lightning pages, so A and B are both correct. The unit describes single-page apps that drill down into standard pages, not complex multi-page apps, so C is wrong."
+   },
+   {
+    "question": "Which part of the Lightning App Builder UI lets you drag components onto the page and, on record pages, also holds a Fields tab?",
+    "options": [
+     "Header",
+     "Toolbar",
+     "Component palette",
+     "Properties pane"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The component palette holds the standard and custom components you drag onto the page. On record pages it also has a Fields tab. The header holds the Pages list, the toolbar holds actions like save and undo, and the properties pane shows properties."
+   },
+   {
+    "question": "Which statements about Lightning components are true?",
+    "options": [
+     "A Lightning component is compact, configurable and reusable.",
+     "Standard components are built by Salesforce.",
+     "Third-party components can be found on AgentExchange.",
+     "Only Salesforce can create components for Lightning pages."
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Components are compact, configurable and reusable. Standard ones are built by Salesforce, and third-party ones are on AgentExchange. Custom components can be created by you or someone else, so the last option is false."
+   },
+   {
+    "question": "Which Lightning page type is supported in Lightning Experience only?",
+    "options": [
+     "Home page",
+     "Record page",
+     "Both Home and Record pages",
+     "Neither"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Custom Home pages are supported in Lightning Experience only. Custom record pages are supported in both Lightning Experience and the Salesforce mobile app."
+   },
+   {
+    "question": "What controls how a Lightning page is divided into regions and how it displays on a given device?",
+    "options": [
+     "The component palette",
+     "The template chosen when creating the page",
+     "The Pages list",
+     "The user's profile"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The template you choose when creating the page divides it into regions and controls how it displays on a given device."
+   },
+   {
+    "question": "How many recently modified pages does the Pages list in the header show when you work on a Lightning page (not in an app context)?",
+    "options": [
+     "5",
+     "10",
+     "25",
+     "All active pages"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Pages list shows the last 10 pages you modified. Only in an app context does it list all active Lightning pages associated with the app."
+   },
+   {
+    "question": "Where do you click Page in the breadcrumb to return to the overall page properties?",
+    "options": [
+     "Toolbar",
+     "Header",
+     "Component palette",
+     "Properties pane"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "The properties pane shows properties of the selected component. Clicking Page in its breadcrumb returns you to the page-level properties."
+   },
+   {
+    "question": "Which Lightning page type is used as a home page for a third-party app that you add directly to the navigation menus in the Salesforce mobile app and Lightning Experience?",
+    "options": [
+     "App page",
+     "Home page",
+     "Record page",
+     "Utility page"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "An app page gives an app its own home page that can be added to the navigation menus. A Home page is the Lightning Experience home for users. A record page customizes an object's record page."
+   },
+   {
+    "question": "Which of these can you do from the toolbar?",
+    "options": [
+     "Undo and redo changes",
+     "Save or activate the page",
+     "Adjust canvas size",
+     "Search the component palette"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The toolbar has cut, copy, paste, undo, redo, save and activate buttons, plus view formats, canvas refresh and canvas size. The search field is part of the component palette."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

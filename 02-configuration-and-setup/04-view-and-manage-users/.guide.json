@@ -1,0 +1,246 @@
+{
+ "guide": {
+  "overview": "This unit covers the Users list in Salesforce Setup, where admins view and manage all users in the org and in Experience Cloud sites and portals. It explains how to reach the list, what you can do from it (create, edit, reset passwords, search, filter, inline edit, view access summaries, export to Google Apps) and gives an overview of the user-management tasks: adding single or multiple users, editing, unlocking, deactivating (users can't be fully deleted), freezing, restricting email domains and user fields. The unit is available in Contact Manager, Essentials, Group, Professional, Enterprise, Performance, Unlimited, Developer and Database.com Editions. Customer Portal and partner portals aren't available in Database.com.",
+  "key_learnings": [
+   {
+    "heading": "Accessing the user list",
+    "points": [
+     "From Setup, enter `Users` in the Quick Find box, then select Users.",
+     "The user list lets you view and manage all users in your Salesforce org and in Experience Cloud sites and portals.",
+     "To export a list of users, create a user report (see Build a Report). The list itself doesn't export users, except the Export to Google Apps option."
+    ]
+   },
+   {
+    "heading": "What you can do from the user list",
+    "points": [
+     "Create one user or multiple users.",
+     "Reset passwords for selected users.",
+     "Edit a user.",
+     "Search for users, but only if the Enhanced User List View setting on the User Management Settings Setup page is enabled.",
+     "View, sort and filter user records in a list format and edit user records inline, also only if Enhanced User List View is enabled.",
+     "Click a user's name, alias or username to open the user's detail page. There, click View Summary to see the user's assigned permissions, public groups and queues.",
+     "Click the profile name to view or edit a profile.",
+     "If Google Apps is enabled in your org, click Export to Google Apps to export users to Google and create Google Apps accounts."
+    ]
+   },
+   {
+    "heading": "Adding users",
+    "points": [
+     "Guidelines for Adding Users: understand the options for adding users and what to tell users about passwords and logging in.",
+     "Add a Single User: suited to smaller organizations or one-at-a-time onboarding. The maximum number of users you can add depends on your Salesforce edition.",
+     "Add Multiple Users: you can add up to 10 users at a time. Your edition determines the maximum number of users."
+    ]
+   },
+   {
+    "heading": "Editing, unlocking and deactivating",
+    "points": [
+     "Edit Users: change details such as username, profile, role or contact information by editing the user account. See also Considerations for Editing Users.",
+     "Unlock Users: users get locked out when they enter incorrect login credentials too many times. Unlocking them restores access.",
+     "Delete Users: you can't completely delete a user. You can deactivate the account so the user can't log in to Salesforce."
+    ]
+   },
+   {
+    "heading": "Access summary, freezing and email domains",
+    "points": [
+     "View a User's Access Summary: the User Access Summary shows a consolidated view of a user's key details, assigned permissions and tabs. You can also manage the user's permission sets, permission set groups, public groups and queues from it.",
+     "Freeze or Unfreeze User Accounts: use freezing when you can't immediately deactivate a user, for example when the user is selected in a custom hierarchy field. Freezing stops the user logging in while you complete the deactivation steps.",
+     "Restrict User Email Domains: define an allowlist to restrict the email domains allowed in a user's Email field.",
+     "User Fields: the fields on the Personal Information and other personal settings pages describe a user."
+    ]
+   },
+   {
+    "heading": "Enhanced User List View",
+    "points": [
+     "Enhanced User List View lets you build dynamic, customized lists showing records that match specific criteria.",
+     "It also lets you edit multiple records inline.",
+     "It's turned on with the Enhanced User List View setting on the User Management Settings Setup page."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "User list",
+    "definition": "The Setup page (Quick Find: Users) where you view and manage all users in the org and in Experience Cloud sites and portals."
+   },
+   {
+    "term": "Enhanced User List View",
+    "definition": "A setting on User Management Settings that enables searching, sorting, filtering, custom lists and inline editing of user records."
+   },
+   {
+    "term": "View Summary",
+    "definition": "A button on a user's detail page that shows the user's assigned permissions, public groups and queues."
+   },
+   {
+    "term": "User Access Summary",
+    "definition": "A consolidated view of a user's key details, permissions and tabs, from which you can manage permission sets, permission set groups, public groups and queues."
+   },
+   {
+    "term": "Deactivate",
+    "definition": "The way to stop a user logging in, since users can't be completely deleted."
+   },
+   {
+    "term": "Freeze",
+    "definition": "Temporarily prevents a user from logging in while you complete the steps needed to deactivate them."
+   },
+   {
+    "term": "Email domain allowlist",
+    "definition": "A list of the email domains allowed in a user's Email field."
+   },
+   {
+    "term": "Export to Google Apps",
+    "definition": "An option, available when Google Apps is enabled, that exports users to Google and creates Google Apps accounts."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can navigate to the user list via Quick Find.",
+   "I know which features need Enhanced User List View: search, sort, filter, inline edit.",
+   "I know the actions available from the user list.",
+   "I know I can add up to 10 users at a time, within my edition's limit.",
+   "I know users can't be deleted, only deactivated.",
+   "I know when and why to freeze an account.",
+   "I know how to view a user's access summary and permissions.",
+   "I know to use reports to export user lists.",
+   "I know how to restrict email domains with an allowlist."
+  ],
+  "quiz": [
+   {
+    "question": "How do you reach the user list in Setup?",
+    "options": [
+     "Enter Users in the Quick Find box and select Users",
+     "Enter Profiles in Quick Find and select Users",
+     "Open App Launcher and search Users",
+     "Go to Reports and select Users"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "From Setup you enter Users in the Quick Find box, then select Users."
+   },
+   {
+    "question": "Which capabilities require the Enhanced User List View setting to be enabled? (Select all that apply.)",
+    "options": [
+     "Searching for users",
+     "Sorting and filtering user records in a list",
+     "Editing user records inline",
+     "Creating a single user"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Search, list view sort/filter and inline editing depend on Enhanced User List View. Creating users is available regardless."
+   },
+   {
+    "question": "Can you completely delete a user in Salesforce?",
+    "options": [
+     "Yes, from the user list with Delete",
+     "Yes, but only in Developer Edition",
+     "No, you can only deactivate the user",
+     "No, you can only freeze the user permanently"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Users can't be completely deleted. Deactivating the account stops them logging in."
+   },
+   {
+    "question": "What is the maximum number of users you can add at one time with Add Multiple Users?",
+    "options": [
+     "1",
+     "10",
+     "50",
+     "100"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "You can quickly add up to 10 users at a time, subject to the maximum your edition allows."
+   },
+   {
+    "question": "Why would you freeze a user account?",
+    "options": [
+     "To delete the user's data",
+     "To block login while you complete steps to deactivate, for example when the user is in a custom hierarchy field",
+     "To reset the user's password",
+     "To change the user's profile"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Freezing prevents login when you can't immediately deactivate, such as when the user is selected in a custom hierarchy field."
+   },
+   {
+    "question": "Where can you see a user's assigned permissions, public groups and queues from the user list?",
+    "options": [
+     "Click the profile name",
+     "Open the user's detail page and click View Summary",
+     "Click Export to Google Apps",
+     "Run the Enhanced User List View"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Click the name, alias or username to open the detail page, then click View Summary."
+   },
+   {
+    "question": "What is the recommended way to export a list of users?",
+    "options": [
+     "Create a user report",
+     "Click Export to Google Apps",
+     "Use the Unlock Users page",
+     "Freeze the accounts"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "To export a list of users, you create user reports. Export to Google Apps is only for creating Google accounts."
+   },
+   {
+    "question": "Why might a user be unable to log in and need to be unlocked?",
+    "options": [
+     "They were added with Add Multiple Users",
+     "They entered incorrect login credentials too many times",
+     "Their email domain was added to the allowlist",
+     "Their profile was viewed"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Too many incorrect login attempts lock users out. Unlocking restores access."
+   },
+   {
+    "question": "What does the Restrict User Email Domains feature do?",
+    "options": [
+     "Blocks all emails from Salesforce",
+     "Defines an allowlist of email domains permitted in a user's Email field",
+     "Deletes users with external emails",
+     "Freezes users from other domains"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "You define an allowlist to restrict the domains allowed in the Email field."
+   },
+   {
+    "question": "Which of these can you manage from the User Access Summary? (Select all that apply.)",
+    "options": [
+     "Permission sets",
+     "Permission set groups",
+     "Public groups",
+     "Queues"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "The summary shows key details, permissions and tabs, and lets you manage permission sets, permission set groups, public groups and queues."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

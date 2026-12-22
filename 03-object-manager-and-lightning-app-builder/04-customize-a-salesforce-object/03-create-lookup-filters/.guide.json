@@ -1,0 +1,191 @@
+{
+ "guide": {
+  "overview": "This unit is a hands-on project in which you create lookup filters for AW Computing. Noah Larkin, VP of Services, wants reps to record a backup rep on a case when they are away. He also wants new cases to be linked only to contacts from the same account. You do two things on the Case object. First, you create a `Backup Agent` lookup field to User that only Support Users can edit. Second, you add a required lookup filter to the standard Contact Name field so it only offers contacts from the case's account.",
+  "key_learnings": [
+   {
+    "heading": "What lookup filters do",
+    "points": [
+     "A lookup filter limits the records that are available in a lookup field.",
+     "A filter can reference fields on the same record (the source).",
+     "It can reference fields on the records of the lookup object (the target).",
+     "It can reference fields on the user's record, profile and role.",
+     "It can reference fields on records directly related to the target object."
+    ]
+   },
+   {
+    "heading": "Create the Backup Agent lookup field",
+    "points": [
+     "From Setup, open Object Manager, select Case, then Fields & Relationships and click New.",
+     "Choose Lookup Relationship as the Data Type, click Next, then choose User in the Related To picklist and click Next.",
+     "Set Field Label to `Backup Agent` and Field Name to `Backup_Agent`.",
+     "Description: Used to identify the assigned support rep when case owner is away — for support use only.",
+     "Help Text: Who is the assigned support rep when case owner is away?",
+     "In the Lookup Filter section, click Show Filter Settings and set Field to User: Profile: Name, Operator to equals, and Value/Field to Value / Support User. This means only users with the Support User profile can be picked as backup agent.",
+     "Leave the other settings as they are and click Next."
+    ]
+   },
+   {
+    "heading": "Field-level security and page layouts for Backup Agent",
+    "points": [
+     "On the field-level security step, select the Read-Only column header checkbox. This makes the field read-only for all profiles.",
+     "Then deselect the Read-Only checkbox for Support User. This makes the field editable by Support Users only.",
+     "Click Next. On the page layout step, deselect the checkbox in front of the Close Case Layout, so the field is not added to that layout.",
+     "Click Save."
+    ]
+   },
+   {
+    "heading": "Filter the Contact Name field on Case",
+    "points": [
+     "While viewing the Case object, go to Fields & Relationships, select Contact Name and click Edit.",
+     "In the Lookup Filter section, click Show Filter Settings.",
+     "Set Field to Contact Name: Account ID, Operator to equals, and Value/Field to Field / Case: Account ID.",
+     "This compares the contact's account with the case's own Account Name field, so only contacts from that account are available.",
+     "Make sure Required is selected next to Filter Type. A required filter blocks invalid values. Then click Save."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Lookup filter",
+    "definition": "A setting on a lookup, master-detail or hierarchical relationship field that limits which records users can select."
+   },
+   {
+    "term": "Source object",
+    "definition": "The record that holds the lookup field. In this project it is the Case."
+   },
+   {
+    "term": "Target object",
+    "definition": "The object the lookup points to, such as User or Contact."
+   },
+   {
+    "term": "Required filter type",
+    "definition": "A filter option that enforces the criteria, so users cannot save a value that doesn't match."
+   },
+   {
+    "term": "Backup Agent",
+    "definition": "The custom `Backup_Agent` lookup to User on Case. It identifies the support rep covering when the case owner is away."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Define a lookup filter and list what it can reference.",
+   "Create the `Backup_Agent` lookup to User on Case, with its description and help text.",
+   "Set the filter User: Profile: Name equals Support User.",
+   "Make the field read-only for all profiles except Support User.",
+   "Deselect the Close Case Layout before saving.",
+   "Edit Contact Name on Case with the filter Contact Name: Account ID equals Field / Case: Account ID.",
+   "Confirm the filter type is Required."
+  ],
+  "quiz": [
+   {
+    "question": "Which object does the new Backup Agent field look up to?",
+    "options": [
+     "Contact",
+     "User",
+     "Account",
+     "Profile"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The field is a Lookup Relationship with User chosen in the Related To picklist. Backup agents are support reps, who are users."
+   },
+   {
+    "question": "What filter criteria restrict the Backup Agent field to support reps?",
+    "options": [
+     "User: Role equals Support User",
+     "User: Profile: Name equals Support User",
+     "User: Active equals True",
+     "Case: Owner equals Support User"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The filter is Field User: Profile: Name, Operator equals, Value Support User."
+   },
+   {
+    "question": "Which settings make Backup Agent editable by Support Users only?",
+    "options": [
+     "Select the Read-Only column header, then deselect Read-Only for Support User",
+     "Deselect the Visible header",
+     "Leave the defaults",
+     "Select Read-Only for Support User only"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Making the field read-only for every profile and then clearing Read-Only for Support User leaves only that profile able to edit it."
+   },
+   {
+    "question": "What filter makes Contact Name on Case show only contacts from the case's account?",
+    "options": [
+     "Contact Name: Account ID equals Field / Case: Account ID",
+     "Contact Name: Account ID equals Value / Case",
+     "Account: Name equals Contact Name",
+     "Case: Contact ID equals Value"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The target field Contact Name: Account ID is compared with the source field Case: Account ID, using Field rather than Value."
+   },
+   {
+    "question": "Which are valid sources that a lookup filter can reference? (Select all that apply.)",
+    "options": [
+     "Fields on the source record",
+     "Fields on the target object's records",
+     "Fields on the user's profile and role",
+     "Fields on records directly related to the target object"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "A lookup filter can reference the source record, the target object, the user's record, profile and role, and records directly related to the target."
+   },
+   {
+    "question": "Why select Required next to Filter Type on the Contact Name filter?",
+    "options": [
+     "It makes the field mandatory on every layout",
+     "It enforces the filter so users cannot save a contact outside the account",
+     "It hides the field from non-support users",
+     "It makes the filter apply only to new fields"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A required filter enforces the criteria and blocks invalid records. It does not make the field itself required."
+   },
+   {
+    "question": "Which page layout do you deselect when adding Backup Agent?",
+    "options": [
+     "Case Layout",
+     "Close Case Layout",
+     "Support Layout",
+     "All layouts"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The project deselects the checkbox in front of the Close Case Layout, so the field is not added there."
+   },
+   {
+    "question": "What is the API name of the new field?",
+    "options": [
+     "Backup_Agent__c",
+     "BackupAgent",
+     "Backup_Agent",
+     "Backup Agent"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "You enter the Field Name `Backup_Agent`. Salesforce appends `__c` to custom fields, so the full API name is `Backup_Agent__c`. The Field Label is `Backup Agent`."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

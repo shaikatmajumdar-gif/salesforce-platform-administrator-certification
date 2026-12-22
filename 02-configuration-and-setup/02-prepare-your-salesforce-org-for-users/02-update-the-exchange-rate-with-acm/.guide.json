@@ -1,0 +1,198 @@
+{
+ "guide": {
+  "overview": "This unit shows how to use Advanced Currency Management (ACM) in Salesforce to manage exchange rates that apply from specific start dates. You enable ACM in Setup, add a dated exchange rate for the Euro, and then edit the close date on the Euro Currency Test opportunity. This shows that the converted amount changes when the opportunity's close date falls under the new rate. The project takes about 10 minutes in your own hands-on org and ends with a challenge worth 100 points.",
+  "key_learnings": [
+   {
+    "heading": "What ACM does",
+    "points": [
+     "Advanced Currency Management (ACM) lets you manage exchange rates with specific dates, which are called dated exchange rates.",
+     "It is another way to work with exchange rates, besides the single static rate for each currency.",
+     "Once ACM is on, an opportunity's converted amount depends on the rate in effect for its close date."
+    ]
+   },
+   {
+    "heading": "Enable ACM",
+    "points": [
+     "Click the gear icon and select Setup.",
+     "Enter `Manage Currencies` in Quick Find and select Manage Currencies. If it doesn't appear, enter `Company Information` and click Currency Setup.",
+     "Under Advanced Currency Management, click Enable if it isn't already enabled.",
+     "On the confirmation, select the box `Yes, I want to enable Advanced Currency Management`, then click Enable.",
+     "Depending on your browser, you may need to click Open, and a new tab opens in Classic."
+    ]
+   },
+   {
+    "heading": "Add a dated Euro exchange rate",
+    "points": [
+     "Click Manage Dated Exchange Rates, then click Continue on the splash screen.",
+     "If the Manage Dated Exchange Rates interface doesn't appear, try disabling ACM and enabling it again.",
+     "Click New Exchange Rates and complete the fields. Set Start Date to the first day of next month and Euro to `1.13`.",
+     "Click Save. If you are in a Classic tab, close it."
+    ]
+   },
+   {
+    "heading": "Edit the Euro Currency Test opportunity",
+    "points": [
+     "Click the App Launcher and select Sales, then open the Opportunities tab.",
+     "From Recently Viewed, click Euro Currency Test and open the Details tab. Compare the converted amount to the one you noted earlier.",
+     "Click Edit, change the Close Date to the first date of next month, and click Save.",
+     "The converted amount changes because the new dated exchange rate is now used.",
+     "The next project in the series customizes a home page for the Support team's profile."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Advanced Currency Management (ACM)",
+    "definition": "A Salesforce feature that lets you define exchange rates that apply from specific dates."
+   },
+   {
+    "term": "Dated exchange rate",
+    "definition": "An exchange rate with a start date. It applies to records, such as opportunities, whose relevant date falls in its period."
+   },
+   {
+    "term": "Manage Currencies",
+    "definition": "The Setup page where you enable ACM and reach Manage Dated Exchange Rates. If it's missing, use Company Information > Currency Setup."
+   },
+   {
+    "term": "Converted amount",
+    "definition": "The opportunity amount shown in the corporate currency, calculated with the applicable exchange rate."
+   },
+   {
+    "term": "Start Date",
+    "definition": "The first date on which a dated exchange rate takes effect."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can describe what ACM and dated exchange rates are.",
+   "I can enable ACM from Manage Currencies, or from Company Information > Currency Setup.",
+   "I know to select the confirmation checkbox before clicking Enable.",
+   "I can add a dated Euro rate of 1.13 with a start date of the first day of next month.",
+   "I know to disable and re-enable ACM if Manage Dated Exchange Rates doesn't appear.",
+   "I can edit the Euro Currency Test opportunity's Close Date and explain why the converted amount changes."
+  ],
+  "quiz": [
+   {
+    "question": "What does Advanced Currency Management allow you to do?",
+    "options": [
+     "Manage exchange rates with specific dates",
+     "Delete all currencies",
+     "Convert leads automatically",
+     "Create new profiles"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "ACM supports dated exchange rates, so the rate used depends on the date. The other options are unrelated to ACM."
+   },
+   {
+    "question": "Where do you enable ACM?",
+    "options": [
+     "Setup > Manage Currencies",
+     "Setup > Profiles",
+     "App Launcher > Sales",
+     "Opportunity record Details tab"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "You enable ACM in Setup under Manage Currencies, or Company Information > Currency Setup if that isn't found."
+   },
+   {
+    "question": "If Manage Currencies doesn't appear in Quick Find, what should you search for?",
+    "options": [
+     "Company Information, then click Currency Setup",
+     "Profiles",
+     "Home",
+     "Dated Rates"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The project says to enter Company Information and click Currency Setup."
+   },
+   {
+    "question": "What must you do on the confirmation screen when enabling ACM?",
+    "options": [
+     "Select the 'Yes, I want to enable Advanced Currency Management' box and click Enable",
+     "Enter a Euro rate",
+     "Click Disable",
+     "Nothing"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The confirmation requires checking the box before clicking Enable."
+   },
+   {
+    "question": "Which Euro rate and start date does the project use for the new dated exchange rate?",
+    "options": [
+     "1.13, first day of next month",
+     "1.13, today",
+     "0.88, first day of next month",
+     "1.00, last day of month"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The project sets Start Date to the first day of next month and Euro to 1.13."
+   },
+   {
+    "question": "What should you try if the Manage Dated Exchange Rates interface isn't appearing?",
+    "options": [
+     "Disable ACM and re-enable it",
+     "Delete the opportunity",
+     "Change your profile",
+     "Create a new org"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The note says disabling and re-enabling ACM may fix it."
+   },
+   {
+    "question": "Which change to the Euro Currency Test opportunity shows the new rate in use?",
+    "options": [
+     "Change Close Date to the first date of next month",
+     "Change the Stage name",
+     "Rename the opportunity",
+     "Delete the Amount"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The close date now falls on or after the new rate's start date, so the new rate is used for the converted amount."
+   },
+   {
+    "question": "After saving the opportunity with the new close date, what do you observe?",
+    "options": [
+     "The converted amount changes",
+     "Nothing changes",
+     "The record is deleted",
+     "The currency becomes USD"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The converted amount changes because the new exchange rate is applied."
+   },
+   {
+    "question": "Which are steps in this project? (Select all that apply)",
+    "options": [
+     "Click New Exchange Rates",
+     "Open Euro Currency Test from Recently Viewed",
+     "Create a Support home page",
+     "Edit the Close Date"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "The home page for Support is what comes next, in a later project, not in this one."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

@@ -1,0 +1,224 @@
+{
+ "guide": {
+  "overview": "This unit introduces AgentExchange, the official Salesforce marketplace for apps, agents, components, and more. It follows an admin at Ursa Major Solar who needs adoption data for Sales Cloud. You learn what AgentExchange is, how listings are organized (solutions and consultants), how pricing works, and how to define an AgentExchange strategy before you start browsing. The unit takes about 10 minutes and ends with a challenge worth 100 points.",
+  "key_learnings": [
+   {
+    "heading": "What AgentExchange is",
+    "points": [
+     "AgentExchange is the marketplace for all things Salesforce, including apps, agents, components, and more.",
+     "It is the official Salesforce marketplace, so the transparency and trust you expect from Salesforce carry over to its listings.",
+     "It is also a community. Salesforce partners create solutions and services on top of Salesforce. Admins, developers, and others use them to make processes more efficient and teams more productive.",
+     "The community has produced thousands of listings and peer reviews, and millions of installations.",
+     "Typical reasons to use it: you are short on time and don't want to build from scratch, or you want to integrate a third-party solution."
+    ]
+   },
+   {
+    "heading": "How listings are organized",
+    "points": [
+     "AgentExchange has something for every Salesforce cloud and product. Listings are generally of two kinds: solutions and consultants.",
+     "A solution plugs into Salesforce and extends its functionality. An example is an app or agent that integrates a third-party survey tool with Service Cloud.",
+     "Consultants are Salesforce professionals who specialize in building and implementing custom solutions for specific clouds or industries. An example is a consultant who builds a set of apps for an equipment manufacturer's assembly technicians.",
+     "If you aren't sure where to start, use Explore. It shows popular solutions by business challenge, industry, and more.",
+     "Collections are groups of listings curated by AgentExchange. The next unit covers them in more detail."
+    ]
+   },
+   {
+    "heading": "Cost and pricing",
+    "points": [
+     "Thousands of solutions are free.",
+     "Some of the most popular solutions are free, such as Salesforce Labs solutions, which are built by Salesforce employees.",
+     "Many providers let you try before you buy.",
+     "For paid listings, AgentExchange supports both one-time payments and subscriptions."
+    ]
+   },
+   {
+    "heading": "Defining an AgentExchange strategy",
+    "points": [
+     "Browsing thousands of listings without a plan is inefficient. A little planning up front helps you find a solution that makes users happy.",
+     "Solution type: choose a solution (app or agent) if you want something that integrates quickly. Choose a consultant if you want help building a custom solution for a complex business problem.",
+     "Functionality: decide what the solution must do, and separate must-haves from nice-to-haves.",
+     "Budget: decide whether the solution must be free or you can pay. For paid listings, choose a preferred pricing model, either one-time payment or subscription.",
+     "Stakeholder needs: identify who will use the solution and meet with them to understand their needs, expectations, and timelines.",
+     "Testing: have a place to test, such as a sandbox or Developer Edition org, before installing anything in production.",
+     "Technical considerations: check compatibility with a specific Salesforce product, edition, or feature, and note anything unique about your implementation."
+    ]
+   },
+   {
+    "heading": "Ursa Major Solar scenario",
+    "points": [
+     "Goal: reach 100% Sales Cloud adoption by learning who logs in, how often, and which features they use.",
+     "Options considered: compile data manually (rejected), build it yourself in Salesforce (kept as a backup), or look for a solution on AgentExchange (chosen).",
+     "Strategy: solution type is a solution such as an app, because resources are limited and it should work out of the box. Functionality is user adoption data, with feature usage as a nice-to-have. Budget is free if possible. Stakeholders are managers who prefer charts or graphs. Testing happens in a Developer Edition org. Technical requirements are Enterprise Edition and Lightning Experience compatibility."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "AgentExchange",
+    "definition": "The official Salesforce marketplace for apps, agents, components, and more, backed by a community of partners and users."
+   },
+   {
+    "term": "Solution",
+    "definition": "A listing, such as an app or agent, that plugs into Salesforce and extends its functionality."
+   },
+   {
+    "term": "Consultant",
+    "definition": "A Salesforce professional who specializes in building and implementing custom solutions for specific clouds or industries."
+   },
+   {
+    "term": "Explore",
+    "definition": "An AgentExchange area that shows popular solutions by business challenge, industry, and more."
+   },
+   {
+    "term": "Collection",
+    "definition": "A group of listings curated by AgentExchange."
+   },
+   {
+    "term": "Salesforce Labs",
+    "definition": "Free solutions built by Salesforce employees, among the most popular on AgentExchange."
+   },
+   {
+    "term": "AgentExchange strategy",
+    "definition": "A plan covering solution type, functionality, budget, stakeholder needs, testing, and technical considerations, made before searching for a listing."
+   },
+   {
+    "term": "Sandbox / Developer Edition org",
+    "definition": "Non-production environments where you should test a solution before installing it in production."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain what AgentExchange is: the official Salesforce marketplace and a community.",
+   "I can tell solutions and consultants apart and give an example of each.",
+   "I know what Explore and collections are for.",
+   "I know that many solutions are free and that paid listings use one-time payments or subscriptions.",
+   "I can list the six strategy questions: solution type, functionality, budget, stakeholder needs, testing, technical considerations.",
+   "I know to test in a sandbox or Developer Edition org before installing in production."
+  ],
+  "quiz": [
+   {
+    "question": "What is AgentExchange?",
+    "options": [
+     "A vibrant community powered by admins, developers, and Salesforce partners",
+     "The unofficial Salesforce store for solutions and services",
+     "A place to connect with prebuilt solutions for business challenges you face",
+     "A and B",
+     "A and C"
+    ],
+    "correct": [
+     4
+    ],
+    "explanation": "AgentExchange is a community of partners, admins, and developers (A) and a place to find prebuilt solutions for business challenges (C). B is wrong because it is the official Salesforce marketplace, not an unofficial store."
+   },
+   {
+    "question": "What is important to keep in mind when you develop an AgentExchange strategy?",
+    "options": [
+     "Think about whether you want a free or paid solution.",
+     "Have an environment where you can test the solution, like a Developer Edition org or a sandbox.",
+     "Avoid meeting with stakeholders, because they might slow down your search for a solution.",
+     "A and B",
+     "A and C"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Budget (A) and a test environment (B) are both part of the strategy. C is wrong because you should meet with stakeholders to understand their needs, expectations, and timelines."
+   },
+   {
+    "question": "Which kind of listing is best if you want help building a custom solution for a complex business problem?",
+    "options": [
+     "A solution such as an app",
+     "A consultant",
+     "A Salesforce Labs listing",
+     "A collection"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Consultants specialize in building and implementing custom solutions. Solutions are better when you want something that integrates quickly."
+   },
+   {
+    "question": "Which pricing models does AgentExchange support for paid listings?",
+    "options": [
+     "One-time payments",
+     "Subscriptions",
+     "Free-only listings",
+     "Per-click billing"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "AgentExchange supports one-time payments and subscriptions. Free listings are not a paid model, and per-click billing isn't mentioned."
+   },
+   {
+    "question": "Who builds Salesforce Labs solutions?",
+    "options": [
+     "Salesforce employees",
+     "Independent consultants only",
+     "Salesforce admins in the community",
+     "Third-party ISVs only"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Salesforce Labs solutions are built by Salesforce employees, and many are free."
+   },
+   {
+    "question": "You aren't sure what you want. Where can you see popular solutions by business challenge or industry?",
+    "options": [
+     "Explore",
+     "A sandbox",
+     "Stakeholder meetings",
+     "Developer Edition org"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Explore shows popular solutions according to business challenge, industry, and more. The other options are not browsing tools."
+   },
+   {
+    "question": "Where should you test a solution before installing it?",
+    "options": [
+     "Directly in production",
+     "In a sandbox or Developer Edition org",
+     "Nowhere, because listings are pre-approved",
+     "In a consultant's org only"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The strategy says to test in a sandbox or Developer Edition org before installing anything in a production environment."
+   },
+   {
+    "question": "Which are examples of technical considerations in an AgentExchange strategy?",
+    "options": [
+     "Compatibility with a specific Salesforce edition",
+     "Compatibility with Lightning Experience",
+     "Whether managers prefer charts",
+     "Whether the solution is free"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "Edition and feature compatibility, such as Enterprise Edition and Lightning Experience, are technical considerations. Chart preferences are stakeholder needs, and cost is budget."
+   },
+   {
+    "question": "Why did the Ursa Major admin choose a solution over a consultant?",
+    "options": [
+     "Limited resources and a preference for something that works out of the box",
+     "The problem was too complex to solve with an app",
+     "Consultants are not on AgentExchange",
+     "The budget was unlimited"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "With limited resources, the admin wanted something that works out of the box, which points to a solution such as an app."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

@@ -1,0 +1,214 @@
+{
+ "guide": {
+  "overview": "This unit is a hands-on project in which you help a VP of Sales by grouping and categorizing opportunity data in Salesforce reports. First, you edit the existing Opportunities by Rep report so it is grouped by Opportunity Owner (rows) and by the calendar month of Close Date (columns). That turns it into a matrix report, and you save it as a new report. Then you build a new Opportunity report that uses a bucket column to sort deals into Small, Medium and Large by Amount. You group that report by Stage and Opportunity Owner (rows) and by Size (columns), and you save it as Pipeline Matrix Report Current FQ. The unit ends with a +100 point challenge that checks your work in your hands-on org.",
+  "key_learnings": [
+   {
+    "heading": "Grouping data in reports",
+    "points": [
+     "In Report Builder you can drag groupings to move them between rows and columns.",
+     "A matrix report shows summaries from two or more levels of groupings in a grid. It displays more data in less space and makes comparisons across groups quick.",
+     "A number in parentheses next to a value, such as an Opportunity Owner name, shows that the column is grouped. If it isn't grouped, click the arrow next to the column heading and select `Group Rows by This Field`.",
+     "To group columns, click the arrow next to a field in the Preview pane and select `Group Columns by This Field`.",
+     "To group dates, click the arrow in the date's summary row, hover over `Group Date By`, and choose an option such as `Calendar Month`."
+    ]
+   },
+   {
+    "heading": "Editing Opportunities by Rep into a matrix",
+    "points": [
+     "Go to Reports > All Folders > Global Sales Reports. Click the arrow next to Opportunities by Rep and select Edit.",
+     "Make sure Opportunity Owner is grouped by row.",
+     "Select Group Columns by This Field on Close Date, then set Group Date By to Calendar Month.",
+     "Turn off the Detail Rows toggle at the bottom of the Preview pane.",
+     "Use Save As to save the report as Opportunities by Rep and Close Month. Click in the Report Unique Name box to auto-populate it, and use the description 'What opportunities do your sales reps have in the pipeline and when do they close?'. Save it in Global Sales Reports, then click Save and Run."
+    ]
+   },
+   {
+    "heading": "Bucket fields",
+    "points": [
+     "Bucketing segments report data on the fly. You define a set of categories, called buckets, and use them to sort, group or filter records.",
+     "Use bucketing when you need to organize groupings by categories that don't exist as a field.",
+     "Add one from the Outline pane: click the arrow next to Columns and select `Add Bucket Column`."
+    ]
+   },
+   {
+    "heading": "Building the Pipeline Matrix report",
+    "points": [
+     "Create a new report: Reports > New Report > All > search for and select the Opportunities report type > Start Report. Make sure Update Preview Automatically is enabled.",
+     "In the Filters pane, set Close Date to Current FQ (current fiscal quarter). Set Opportunity Status to Open and click Apply.",
+     "In the Outline pane, remove these columns: Owner Role, Fiscal Period, Age, Created Date, Next Step, Lead Source and Type.",
+     "Bucket column: the field is Amount and the Bucket Name is Size. The ranges are <=50000 named Small, >50,000 to 100000 named Medium, and >100,000 named Large.",
+     "Leave 'Treat empty Amount values in the report as zeros' selected, then click Apply.",
+     "Group Opportunity Owner and Stage by rows, and group Size by columns.",
+     "Turn off the toggles for Detail Rows, Subtotals and Grand Total.",
+     "Click Save & Run. Name the report Pipeline Matrix Report Current FQ and use the description 'How big are the deals at each stage in the pipeline this FQ?'. Save it in Global Sales Reports."
+    ]
+   },
+   {
+    "heading": "Project notes",
+    "points": [
+     "The project is done in your own hands-on org, and it takes about 15 minutes.",
+     "The unit also has a Trail Together video that starts at 36:23, a screen reader version of the instructions, and a Challenge worth +100 points."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Matrix report",
+    "definition": "A report that groups by both rows and columns, showing summaries from two or more levels of groupings in a grid."
+   },
+   {
+    "term": "Bucket field",
+    "definition": "A report column that sorts records into categories (buckets) that you define on the fly, for example Small, Medium and Large based on Amount."
+   },
+   {
+    "term": "Group Date By",
+    "definition": "An option on a date grouping that sets the date interval, such as Calendar Month."
+   },
+   {
+    "term": "Detail Rows",
+    "definition": "The individual record rows in a report. Turn off the toggle to show only summarized groupings."
+   },
+   {
+    "term": "Current FQ",
+    "definition": "A Close Date filter value meaning the current fiscal quarter."
+   },
+   {
+    "term": "Global Sales Reports",
+    "definition": "The report folder where the reports in this project are saved."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Explain what a matrix report is and why it's useful.",
+   "Group rows and columns, and set Group Date By to Calendar Month.",
+   "Turn off Detail Rows, Subtotals and Grand Total in the Preview pane.",
+   "Save an edited report with Save As and fill in the name, unique name and description.",
+   "Create a bucket column on Amount named Size with Small, Medium and Large ranges.",
+   "Apply the Current FQ and Open filters, and remove the unneeded columns.",
+   "Save the reports in Global Sales Reports."
+  ],
+  "quiz": [
+   {
+    "question": "What is a matrix report used for?",
+    "options": [
+     "Showing only individual record details",
+     "Displaying summaries from two or more levels of groupings in a grid",
+     "Exporting data to a spreadsheet",
+     "Creating dashboards automatically"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A matrix report groups by both rows and columns. That shows more data in less space and makes comparisons across groups easy. The other options don't describe matrix reports."
+   },
+   {
+    "question": "How do you group the Close Date by month in the Opportunities by Rep report?",
+    "options": [
+     "Select Group Columns by This Field on Close Date, then Group Date By > Calendar Month",
+     "Add a bucket column on Close Date",
+     "Filter Close Date to Current FQ",
+     "Delete the Close Date column"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "You group Close Date by columns, then use Group Date By in the summary row to select Calendar Month. Bucketing and filtering don't group by month."
+   },
+   {
+    "question": "What does bucketing let you do?",
+    "options": [
+     "Define categories on the fly to sort, group or filter records",
+     "Delete records in bulk",
+     "Change field-level security",
+     "Schedule a report"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Bucketing segments report data by categories that you define."
+   },
+   {
+    "question": "In the Pipeline Matrix report, which field is the bucket column based on?",
+    "options": [
+     "Stage",
+     "Amount",
+     "Close Date",
+     "Opportunity Owner"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The bucket column Size is based on Amount, with ranges for Small, Medium and Large."
+   },
+   {
+    "question": "Which ranges and names are used for the Size bucket?",
+    "options": [
+     "<=50000 Small; >50,000 to 100000 Medium; >100,000 Large",
+     "<=10000 Small; >10,000 to 50000 Medium; >50,000 Large",
+     "<=100000 Small; >100,000 Medium; >500,000 Large",
+     "<=50000 Large; >50,000 to 100000 Medium; >100,000 Small"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The project defines Small as <=50000, Medium as >50,000 to 100000, and Large as >100,000."
+   },
+   {
+    "question": "Which groupings does the Pipeline Matrix Report Current FQ use?",
+    "options": [
+     "Owner and Stage by rows, Size by columns",
+     "Size by rows, Owner by columns",
+     "Close Date by rows only",
+     "Stage by columns only"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Opportunity Owner and Stage are grouped by rows, and Size is grouped by columns, which makes it a matrix."
+   },
+   {
+    "question": "Which filters are used for the Pipeline Matrix report?",
+    "options": [
+     "Close Date = Current FQ and Opportunity Status = Open",
+     "Close Date = Last Year and Status = Closed",
+     "Owner = My Opportunities only",
+     "No filters are used"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The report shows open opportunities closing this fiscal quarter."
+   },
+   {
+    "question": "Which of these are done to the Opportunities by Rep report before saving it as a new report? Select all that apply.",
+    "options": [
+     "Group Close Date by columns",
+     "Set the date grouping to Calendar Month",
+     "Turn off Detail Rows",
+     "Add a bucket column"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The bucket column is added in the Pipeline Matrix report, not the Opportunities by Rep and Close Month report."
+   },
+   {
+    "question": "How can you tell whether the Opportunity Owner column is already grouped?",
+    "options": [
+     "A number in parentheses appears next to the owner name",
+     "The column is bold",
+     "The column is hidden",
+     "A bucket icon appears"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "A number in parentheses next to the name shows that the column is grouped. If there isn't one, use Group Rows by This Field."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

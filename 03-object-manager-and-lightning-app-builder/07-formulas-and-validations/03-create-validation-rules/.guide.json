@@ -1,0 +1,299 @@
+{
+ "guide": {
+  "overview": "This unit explains validation rules in Salesforce. A validation rule checks the data a user enters in a record before it can be saved. It uses a formula that returns `TRUE` when the data is invalid, and it shows an error message to the user. This unit covers two use cases, the elements of a rule, how to build one in Object Manager, and five example formulas. The hands-on challenge asks you to build a rule named `Contact_must_be_in_Account_ZIP_Code`.",
+  "key_learnings": [
+   {
+    "heading": "Introduction to validation rules",
+    "points": [
+     "Validation rules verify that data entered by users meets the standards you specify before the record can be saved.",
+     "A rule contains a formula or expression that evaluates one or more fields and returns `TRUE` or `FALSE`.",
+     "When the formula returns `TRUE`, the data contains an invalid value, so the error fires and the save is blocked. When it returns `FALSE`, the data is valid.",
+     "A rule can include an error message that is displayed to the user when invalid values are entered.",
+     "Use cases: make sure phone number fields have a specified format, or make sure discounts on certain products never exceed a defined percentage.",
+     "Using these rules effectively contributes to quality data."
+    ]
+   },
+   {
+    "heading": "Elements of a validation rule",
+    "points": [
+     "Rule Name: for example `Account_Number_8_Characters`.",
+     "Description: explains what the rule validates.",
+     "Error Condition Formula: returns `TRUE` for invalid data.",
+     "Error Message: the text shown to the user.",
+     "Error Location: the field where the message appears, such as Account Number or Billing Country.",
+     "You can create validation rules for objects, fields, campaign members, or case milestones."
+    ]
+   },
+   {
+    "heading": "Creating a validation rule",
+    "points": [
+     "From Setup, go to Object Manager and click Account.",
+     "In the left sidebar, click Validation Rules, then click New.",
+     "Enter the Rule Name `Account_Number_8_Characters`.",
+     "Enter the Error Condition Formula `LEN( AccountNumber) <> 8`.",
+     "Enter the Error Message `Account number must be 8 characters long.`",
+     "Click Check Syntax to check the formula for errors, then click Save."
+    ]
+   },
+   {
+    "heading": "Example: Account Number is numeric",
+    "points": [
+     "The formula is `AND(NOT(ISBLANK(AccountNumber)), NOT(ISNUMBER(AccountNumber)))`.",
+     "`AND` returns `TRUE` only if all its arguments are true. `ISBLANK` checks whether an expression has a value. `ISNUMBER` checks whether a value is a number. `NOT` reverses TRUE and FALSE.",
+     "The rule fires when the account number is not blank and is not a number. The error location is Account Number."
+    ]
+   },
+   {
+    "heading": "Example: Date must be in the current year",
+    "points": [
+     "`YEAR` returns the four-digit year of a date. `TODAY` returns the current date. `<>` is the Not Equal operator.",
+     "The rule compares the year of the date field with the year of today's date. If they are not equal, it returns `TRUE` and shows the error.",
+     "The custom date field is My Date, and the error message is `Date must be in the current year.`"
+    ]
+   },
+   {
+    "heading": "Example: Number range validation",
+    "points": [
+     "The rule checks whether the difference between Salary Max and Salary Min is greater than $20,000.",
+     "The rule fires when the range exceeds $20,000. The error location is Salary Max.",
+     "Error message: `Salary range must be within $20,000. Adjust the Salary Max or Salary Min values.`"
+    ]
+   },
+   {
+    "heading": "Example: Website extension",
+    "points": [
+     "`AND` combines six `<>` comparisons on `RIGHT( Web_Site__c, 4)` against `.COM`, `.com`, `.ORG`, `.org`, `.NET` and `.net`.",
+     "The rule returns `TRUE` and sends an error only if the last four characters differ from all six valid extensions.",
+     "If the extension matches any one of them, the result is `FALSE` and there is no error."
+    ]
+   },
+   {
+    "heading": "Example: Valid billing country",
+    "points": [
+     "`OR` returns `TRUE` if one or more expressions are true. `LEN` returns the number of characters in a text string.",
+     "The formula is `OR(LEN(BillingCountry) = 1, NOT(CONTAINS(<list of ISO 3166 two-letter codes>, BillingCountry)))`.",
+     "The rule fires if the country is one character long or is not in the list of valid two-letter codes.",
+     "Error message: `A valid two-letter country code is required.` The error location is Billing Country."
+    ]
+   },
+   {
+    "heading": "Challenge",
+    "points": [
+     "Rule Name: `Contact_must_be_in_Account_ZIP_Code`.",
+     "Use `AND` so the rule is true only if both conditions are true.",
+     "Condition 1: the contact is associated with an account, meaning the account ID is not blank.",
+     "Condition 2: `MailingPostalCode` is different from `Account.ShippingPostalCode`, using the `<>` operator.",
+     "Enter an error message for the rule."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Validation rule",
+    "definition": "A rule that verifies the data users enter meets your standards before the record can be saved."
+   },
+   {
+    "term": "Error condition formula",
+    "definition": "The formula that returns `TRUE` when the data is invalid and so triggers the error."
+   },
+   {
+    "term": "Error location",
+    "definition": "Where the error message appears, either at the top of the page or next to a chosen field."
+   },
+   {
+    "term": "Check Syntax",
+    "definition": "A button that checks a formula for errors before you save."
+   },
+   {
+    "term": "`AND`",
+    "definition": "Returns `TRUE` if all values are true."
+   },
+   {
+    "term": "`OR`",
+    "definition": "Returns `TRUE` if one or more expressions are true."
+   },
+   {
+    "term": "`NOT`",
+    "definition": "Reverses a Boolean value."
+   },
+   {
+    "term": "`ISBLANK`",
+    "definition": "Determines whether an expression has a value."
+   },
+   {
+    "term": "`ISNUMBER`",
+    "definition": "Determines whether a value is a number."
+   },
+   {
+    "term": "`LEN`",
+    "definition": "Returns the number of characters in a text string."
+   },
+   {
+    "term": "`YEAR`",
+    "definition": "Returns the four-digit year of a date."
+   },
+   {
+    "term": "`TODAY`",
+    "definition": "Returns the current date."
+   },
+   {
+    "term": "`<>`",
+    "definition": "The Not Equal operator."
+   }
+  ],
+  "code_examples": [
+   {
+    "title": "Account number must be 8 characters",
+    "language": "apex",
+    "code": "LEN( AccountNumber) <> 8"
+   },
+   {
+    "title": "Account Number is numeric",
+    "language": "apex",
+    "code": "AND(\n  NOT(ISBLANK(AccountNumber)),\n  NOT(ISNUMBER(AccountNumber))\n)"
+   },
+   {
+    "title": "Website extension",
+    "language": "apex",
+    "code": "AND(\n  RIGHT( Web_Site__c, 4) <> \".COM\",\n  RIGHT( Web_Site__c, 4) <> \".com\",\n  RIGHT( Web_Site__c, 4) <> \".ORG\",\n  RIGHT( Web_Site__c, 4) <> \".org\",\n  RIGHT( Web_Site__c, 4) <> \".NET\",\n  RIGHT( Web_Site__c, 4) <> \".net\"\n)"
+   },
+   {
+    "title": "Challenge pattern (one possible solution)",
+    "language": "apex",
+    "code": "AND(\n  NOT(ISBLANK(AccountId)),\n  MailingPostalCode <> Account.ShippingPostalCode\n)"
+   }
+  ],
+  "revision_checklist": [
+   "I can explain that `TRUE` means invalid data and blocks the save.",
+   "I can give two use cases for validation rules.",
+   "I can list the elements of a rule: name, description, formula, error message and error location.",
+   "I can create a rule through Setup, Object Manager, Account, Validation Rules, New.",
+   "I can explain `AND`, `OR`, `NOT`, `ISBLANK`, `ISNUMBER`, `LEN`, `YEAR`, `TODAY` and `<>`.",
+   "I can write the logic for the `Contact_must_be_in_Account_ZIP_Code` challenge."
+  ],
+  "quiz": [
+   {
+    "question": "What does a validation rule formula return when the user's data is invalid?",
+    "options": [
+     "`FALSE`",
+     "`TRUE`",
+     "A null value",
+     "A number"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A formula that returns `TRUE` means the data contains an invalid value, so the error message is shown and the record is not saved. `FALSE` means the data is valid."
+   },
+   {
+    "question": "Which are valid use cases for validation rules?",
+    "options": [
+     "Make sure phone number fields have a specified format",
+     "Make sure discounts on products never exceed a defined percentage",
+     "Automatically send an email when a record is created",
+     "Create a new related record"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "The unit gives phone format and a discount cap as use cases. Sending emails and creating records are done by automation, not validation rules."
+   },
+   {
+    "question": "Which formula validates that an account number is exactly 8 characters long?",
+    "options": [
+     "`LEN( AccountNumber) <> 8`",
+     "`LEN( AccountNumber) = 8`",
+     "`ISNUMBER(AccountNumber)`",
+     "`RIGHT(AccountNumber, 8)`"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The rule must return `TRUE` for invalid data, so it fires when the length is not equal to 8."
+   },
+   {
+    "question": "Which steps are part of creating a validation rule on Account?",
+    "options": [
+     "From Setup, go to Object Manager and click Account",
+     "Click Validation Rules in the left sidebar and click New",
+     "Click Check Syntax to test the formula",
+     "Deploy the rule using a change set before saving"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "You open the Account object in Object Manager, go to Validation Rules, click New, optionally check the syntax, then save. No change set is needed."
+   },
+   {
+    "question": "In the Account Number is numeric example, when does the rule return `TRUE`?",
+    "options": [
+     "When the account number is blank",
+     "When the account number is not blank and is not a number",
+     "When the account number is a number",
+     "When the account number has 8 characters"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "`AND(NOT(ISBLANK(AccountNumber)), NOT(ISNUMBER(AccountNumber)))` is true only when a value exists and it is not numeric. A blank value is allowed."
+   },
+   {
+    "question": "In the Website Extension rule, why is `AND` used with six `<>` comparisons?",
+    "options": [
+     "The error should fire only if the extension differs from all six valid ones",
+     "The error should fire if the extension differs from any one of them",
+     "To count the characters",
+     "To convert the text to upper case"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "`AND` is true only when all six comparisons are true, meaning the extension matches none of the valid values. If it matches any one, the result is `FALSE` and there is no error."
+   },
+   {
+    "question": "Which function returns `TRUE` if at least one expression is true, as in the Valid Billing Country rule?",
+    "options": [
+     "`AND`",
+     "`OR`",
+     "`NOT`",
+     "`ISBLANK`"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "`OR` returns `TRUE` if one or more expressions are true. The Billing Country rule fires if the length is 1 or the code is not in the valid list."
+   },
+   {
+    "question": "Which function returns the four-digit year of a date?",
+    "options": [
+     "`TODAY`",
+     "`YEAR`",
+     "`LEN`",
+     "`RIGHT`"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "`YEAR` returns the four-digit year. `TODAY` returns the current date, and the rule compares the two years using `<>`."
+   },
+   {
+    "question": "For the challenge rule `Contact_must_be_in_Account_ZIP_Code`, which logic is correct?",
+    "options": [
+     "`AND(NOT(ISBLANK(AccountId)), MailingPostalCode <> Account.ShippingPostalCode)`",
+     "`OR(ISBLANK(AccountId), MailingPostalCode = Account.ShippingPostalCode)`",
+     "`MailingPostalCode = Account.ShippingPostalCode`",
+     "`LEN(MailingPostalCode) <> 5`"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The rule must be true only when the contact has an account and the mailing ZIP differs from the account shipping ZIP. That requires `AND` and the `<>` operator."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

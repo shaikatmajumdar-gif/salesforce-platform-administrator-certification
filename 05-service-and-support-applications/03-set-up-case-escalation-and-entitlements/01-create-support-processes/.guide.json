@@ -1,0 +1,235 @@
+{
+ "guide": {
+  "overview": "This unit is a hands-on project in which you act as admin for Ursa Major Solar, Inc., a Southwest-based supplier of solar components and systems. You change how the company handles support cases. You add a support user, extend the Case `Status`, `Product` and `Type` picklists, and build two support processes: Product Support Process and Inquiry Process. You then build two feed-based case page layouts and two record types that tie the processes, layouts and picklist values together. You finish by logging a test Inquiry case for the contact Pat Stumuller. Use a brand-new Trailhead Playground, because an existing org can cause problems with the challenge. The project takes about 20 minutes. Later projects in the series cover queues, assignment rules, escalation rules and entitlements.",
+  "key_learnings": [
+   {
+    "heading": "Goals and scenario",
+    "points": [
+     "You create processes that streamline a support team's workflow and case management.",
+     "You customize fields, page layouts and record types for different kinds of cases, and define picklist values for each record type.",
+     "Later projects in the series cover case assignment rules, queues, escalation rules and entitlements.",
+     "Ursa Major Solar needs separate processes for product support cases and customer inquiries. The processes track case statuses, and agents specify the type of case they log."
+    ]
+   },
+   {
+    "heading": "Setup: playground and users",
+    "points": [
+     "Create a brand-new Trailhead Playground for this project. Creation typically takes 3–4 minutes.",
+     "Add user Ada Balewa from Setup > Users > New User. Use the email ada.balewa@ursamajorsolar + your initials + today's date (DDMMYY).com. Set the user license to `Salesforce` and the profile to `Custom: Support Profile`. Check Service Cloud User, then save.",
+     "Edit your own user and set Company to `Ursa Major Solar`."
+    ]
+   },
+   {
+    "heading": "Case Status picklist values",
+    "points": [
+     "Go to Object Manager > Case > Fields & Relationships > Status.",
+     "Add three new statuses, each on its own line: `Product Defect Logged`, `Product Defect Fixed` and `On Hold`.",
+     "Use Reorder to move `Escalated` and `Closed` to the bottom of the list, then save."
+    ]
+   },
+   {
+    "heading": "Support processes",
+    "points": [
+     "Open Setup > Support Processes and click New.",
+     "Product Support Process: base it on Master, with the description 'Support process for product support cases'. Remove `On Hold` from Selected Values and save.",
+     "Inquiry Process: base it on Product Support Process, with the description 'Support process for inquiries'. Remove `Product Defect Logged`, `Product Defect Fixed` and `Escalated`. Move `On Hold` to Selected Values if needed. You should be left with New, Working, On Hold and Closed.",
+     "A support process controls which Case Status values are available to a record type."
+    ]
+   },
+   {
+    "heading": "Product and Type picklists",
+    "points": [
+     "Product (the picklist field, not the lookup): add `Solar Panels`, `Inverters`, `Charge Controllers` and `Batteries`. Then select all values, deselect those four, and click Deactivate Selected. The other values move to Inactive Values.",
+     "Type: add `Product`, `Shipping`, `Warranty`, `Problem`, `Feature Request` and `Question`, each on its own line."
+    ]
+   },
+   {
+    "heading": "Case page layouts",
+    "points": [
+     "Product Support Case Layout: create it from None as a feed-based layout. Drag Case Reason, Product (the second Product field) and Type into the Case Detail section. In Layout Properties, select Show on edit page and Default for the Case Assignment checkbox.",
+     "Inquiry Case Layout: clone Product Support Case Layout and make it feed-based. Remove the Product and Case Reason fields. Make sure Case Assignment Show on edit page and Default are selected.",
+     "The record type determines which page layout you see when creating a case."
+    ]
+   },
+   {
+    "heading": "Record types",
+    "points": [
+     "Product Support record type: base it on Master, use the Product Support Process, make it Active, make it available to profiles, and assign Product Support Case Layout.",
+     "Inquiry record type: base it on Product Support, use the Inquiry Process, make it Active and available to profiles, and assign Inquiry Case Layout.",
+     "For the Inquiry record type, edit the Type picklist and remove Mechanical, Electrical, Electronic, Structural, Feature Request, Question and Problem. That leaves Other, Product, Shipping and Warranty.",
+     "For the Product Support record type, edit Type and remove Feature Request, Question and Problem, along with other values not relevant to product support."
+    ]
+   },
+   {
+    "heading": "Testing",
+    "points": [
+     "In the Service app, search for Pat Stumuller (contact at Pyramid Construction) and click New in the Cases related list.",
+     "Choose the `Inquiry` record type and enter Type `Warranty`, Status `Working`, Case Origin `Phone`, Subject `Warranty inquiry` and Description 'What is the warranty on solar panels?'. Save."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Support Process",
+    "definition": "A setup definition that selects which Case Status values are available to a record type."
+   },
+   {
+    "term": "Record Type",
+    "definition": "Associates a business process or support process, picklist values and a page layout with a type of record, such as Inquiry cases."
+   },
+   {
+    "term": "Page Layout",
+    "definition": "Controls which fields, sections and related lists appear on a record page."
+   },
+   {
+    "term": "Feed-Based Layout",
+    "definition": "A case page layout option that shows the Chatter feed as part of the case page."
+   },
+   {
+    "term": "Case Status",
+    "definition": "A picklist that tracks the life cycle of a case, such as New, Working, Escalated and Closed."
+   },
+   {
+    "term": "Case Type",
+    "definition": "A standard picklist on Case that classifies the kind of case, such as Warranty or Shipping."
+   },
+   {
+    "term": "Service Cloud User",
+    "definition": "A user option that gives a user access to Service Cloud features."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Create a new playground and add Ada Balewa with the Support Profile and Service Cloud User.",
+   "Add the statuses Product Defect Logged, Product Defect Fixed and On Hold, and reorder the list.",
+   "Create Product Support Process (without On Hold) and Inquiry Process (New, Working, On Hold, Closed).",
+   "Set the Product picklist to the four solar products and add the six Type values.",
+   "Build both feed-based page layouts, with the Inquiry layout lacking Product and Case Reason.",
+   "Create both record types and trim the Type values for each.",
+   "Log the Pat Stumuller Inquiry test case."
+  ],
+  "quiz": [
+   {
+    "question": "Which Case Status values should remain in the Inquiry Process?",
+    "options": [
+     "New, Working, On Hold, Closed",
+     "New, Working, Escalated, Closed",
+     "Product Defect Logged, Product Defect Fixed, Closed",
+     "All statuses"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The Inquiry Process has Product Defect Logged, Product Defect Fixed and Escalated removed. That leaves New, Working, On Hold and Closed."
+   },
+   {
+    "question": "Which status is removed from the Product Support Process?",
+    "options": [
+     "Escalated",
+     "On Hold",
+     "Closed",
+     "Working"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Only `On Hold` is removed from the Product Support Process, which is based on Master."
+   },
+   {
+    "question": "What does a record type determine when a user creates a case?",
+    "options": [
+     "Which page layout and picklist values apply",
+     "Which queue owns the case",
+     "The user's license",
+     "The entitlement"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The record type is linked to a support process, a page layout and picklist values, so it drives what the user sees when creating a case."
+   },
+   {
+    "question": "Which Product field do you customize with Solar Panels, Inverters, Charge Controllers and Batteries?",
+    "options": [
+     "The lookup Product field",
+     "The picklist Product field",
+     "Case Reason",
+     "Type"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The picklist Product field is the one customized. Other values are deactivated so only the relevant products show."
+   },
+   {
+    "question": "Which values remain in the Type picklist for the Inquiry record type?",
+    "options": [
+     "Other, Product, Shipping, Warranty",
+     "Mechanical, Electrical, Electronic, Structural",
+     "Feature Request, Question, Problem",
+     "All values"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The Inquiry record type has Mechanical, Electrical, Electronic, Structural, Feature Request, Question and Problem removed. That leaves Other, Product, Shipping and Warranty."
+   },
+   {
+    "question": "Which fields are removed from the Inquiry Case Layout?",
+    "options": [
+     "Product and Case Reason",
+     "Type and Status",
+     "Subject and Description",
+     "Case Origin"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The Inquiry layout is cloned from the Product Support layout, and Product and Case Reason are then removed because they apply only to product cases."
+   },
+   {
+    "question": "Which statements about creating the test case are correct?",
+    "options": [
+     "Select the Inquiry record type",
+     "Status is Working",
+     "Case Origin is Phone",
+     "Type is Shipping"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The test case uses the Inquiry record type, Status Working, Origin Phone and Type Warranty. Shipping is wrong."
+   },
+   {
+    "question": "Why should you use a brand-new Trailhead Playground?",
+    "options": [
+     "Existing orgs can cause problems completing the challenges",
+     "It is required to add users",
+     "It gives more storage",
+     "Record types only work in new orgs"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The project warns that using an existing org or playground can cause problems with the challenges."
+   },
+   {
+    "question": "Which statuses should be moved to the bottom of the Case Status list using Reorder?",
+    "options": [
+     "Escalated and Closed",
+     "New and Working",
+     "On Hold and New",
+     "Product Defect Logged and Fixed"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Escalated and Closed are moved to the bottom, after the new statuses are added."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

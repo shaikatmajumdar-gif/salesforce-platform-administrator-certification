@@ -1,0 +1,255 @@
+{
+ "guide": {
+  "overview": "This unit explains how to plan a Chatter rollout. You identify champions (Executive Sponsor, Evangelist, Community Manager), choose high-impact use cases, build a communication plan and schedule, publish rules of engagement (Chattiquette), and measure results. It also covers deciding between enabling Chatter for everyone at once and a profile-based deployment, and the basic steps for a profile-based rollout. Chatter is intuitive, so user training is rarely needed. Even so, the cultural shift needs champions and a clear launch plan.",
+  "key_learnings": [
+   {
+    "heading": "Deployment strategy basics",
+    "points": [
+     "Chatter is intuitive, so extensive user training is usually unnecessary. For many companies it is a cultural shift that needs champions at all levels.",
+     "Do not skip these steps: identify champions, identify use cases, create a communication plan, communicate Chattiquette, and measure results.",
+     "Learning objectives: identify top-priority Chatter use cases, put together a launch plan, and decide between a rollout to all users and a profile-based rollout."
+    ]
+   },
+   {
+    "heading": "Identify champions",
+    "points": [
+     "Executive Sponsor: at least one executive who believes in social collaboration and invests time in it. A good guideline is one post a day, because when the sponsor posts, others follow.",
+     "Evangelist: knowledgeable users who already love social collaboration. They answer questions, encourage nervous users, create and manage groups, and curate content. Recognize them formally.",
+     "Community Manager: curates quality content (helpful files, industry news links or videos, event posts, company announcements) and drives engagement strategically. They measure results, work with evangelists, and run adoption programs after the initial rollout.",
+     "In smaller companies one person can fill multiple roles.",
+     "Make champions publicly known, for example with specially branded profile photos for the Executive Sponsor, Community Manager, and Evangelists."
+    ]
+   },
+   {
+    "heading": "Identify use cases",
+    "points": [
+     "Bring business users together at the start of the project to brainstorm which processes can move into Chatter.",
+     "Sample use cases: an All-Hands group (especially for distributed or remote teams), a #CorporateGoals topic such as #givingback, quick polls to gauge reaction to a directive, a Competitive Strategy group, and an Event Planning group that can include external vendors.",
+     "Getting started: work with the Executive Sponsor on company-wide use cases, with the deployment team, and with each department.",
+     "Prioritize use cases with high impact and easy implementation.",
+     "Involving teams eases adoption and gives them value right away."
+    ]
+   },
+   {
+    "heading": "Create a communication plan",
+    "points": [
+     "Create marketing content such as emails and videos. Consider swag or a launch party to build excitement. A 'picture day' photo booth adds a sense of play, and employees can use the photos in their Chatter profiles.",
+     "Choose the launch date carefully. Avoid holidays and busy times, such as the last day of the sales month. Turning on Chatter after hours is a best practice.",
+     "Sample schedule: 12 weeks prior, project announced with an email from the Executive Sponsor. 8 weeks, email drip #1. 6 weeks, Evangelists and Community Manager announced. 4 weeks, drip #2. 2 weeks, drip #3. 1 week, email from the company President, training sessions and videos, and picture day. 1 day, flyers with final instructions and where to get help. Go-live day, first Chatter post from the CEO, launch party, and distribution of picture day photos."
+    ]
+   },
+   {
+    "heading": "Chattiquette",
+    "points": [
+     "Chattiquette is the set of rules of engagement. It helps users stay on topic and get the most value from Chatter.",
+     "Publish the guidelines in a public place, such as an all-company Chatter group.",
+     "Use mentions thoughtfully, so a mention triggers a less frequent and more meaningful notification.",
+     "Where you post determines who you can mention. On a person's profile, anyone with access to that person. On a public group, anyone with access to the group. On a private or unlisted group, only group members (users with privileges such as Manage Unlisted Groups or Modify Unlisted Groups can also see the post). On a record detail page, anyone with access to the record.",
+     "Executive Sponsors and leaders should set the example. The Community Manager identifies users who need guidance."
+    ]
+   },
+   {
+    "heading": "Measure results",
+    "points": [
+     "Download Salesforce Chatter Dashboards from AppExchange so the Community Manager can monitor the overall health of adoption.",
+     "The Community Manager can run surveys, using Chatter polls or focus groups, to gauge response and prioritize future work.",
+     "Follow Anything is a record page component to follow, unfollow, and view record feeds.",
+     "Chatter Unfollow Rules automatically unfollows records that meet criteria, such as closed cases or opportunities. This helps users avoid the 500 follow limit.",
+     "Only system administrators can install apps or components, so ask your admin if you cannot."
+    ]
+   },
+   {
+    "heading": "Set up Chatter and profile-based deployment",
+    "points": [
+     "For orgs created after June 22, 2010, Chatter is enabled for all users by default.",
+     "Salesforce recommends deploying to everyone at the same time. Consider a profile-based deployment if the org is large (controlled department-by-department rollout) or if regulatory constraints require restricting access by role or profile.",
+     "In a profile-based deployment, only users with the required profile or permission set get Chatter access.",
+     "Steps: ask Salesforce to enable profile-based deployment of Chatter for your org. Determine which users can best use Chatter. Review and modify custom profiles and permission sets (for example, check the Enable Chatter permission). Then turn on Chatter: from Setup, enter Chatter Settings in Quick Find, select Chatter Settings, click Edit, select Enable under Chatter Settings, and click Save.",
+     "Related resources: Salesforce Help 'Profile-Based Chatter Rollout Overview' and the Trailhead 'Overview of Data Security'."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Executive Sponsor",
+    "definition": "An executive who believes in social collaboration and models use by posting, ideally about once a day."
+   },
+   {
+    "term": "Evangelist",
+    "definition": "A knowledgeable, enthusiastic user formally recognized to answer questions, encourage others, manage groups, and curate content."
+   },
+   {
+    "term": "Community Manager",
+    "definition": "The person who curates content, drives engagement, measures results, and runs ongoing adoption programs."
+   },
+   {
+    "term": "Chattiquette",
+    "definition": "Rules of engagement for using Chatter that keep users on topic and maximize its value."
+   },
+   {
+    "term": "Profile-based deployment",
+    "definition": "A rollout that gives Chatter access only to users with the required profile or permission set."
+   },
+   {
+    "term": "Salesforce Chatter Dashboards",
+    "definition": "An AppExchange package of dashboards used to monitor Chatter adoption health."
+   },
+   {
+    "term": "Chatter Unfollow Rules",
+    "definition": "An AppExchange app that automatically unfollows records meeting criteria, helping users stay under the 500 follow limit."
+   },
+   {
+    "term": "Follow Anything",
+    "definition": "An AppExchange record page component for following, unfollowing, and viewing record feeds."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "List the three champion roles and what each does.",
+   "Explain the one-post-a-day guideline for the Executive Sponsor.",
+   "Name sample Chatter use cases and how to prioritize them (high impact, easy implementation).",
+   "Recall the sample communication schedule from 12 weeks prior to go-live.",
+   "Explain when to avoid launching and why after hours is best.",
+   "Describe who can be mentioned depending on where you post.",
+   "Name the tools for measuring results and who can install them.",
+   "State when to choose a profile-based deployment and outline its steps."
+  ],
+  "quiz": [
+   {
+    "question": "A Chatter launch plan:",
+    "options": [
+     "Should include advertising and explaining Chatter to your users so they get excited about what's coming.",
+     "Doesn’t require communicating with your users since Chatter is so intuitive and easy to use.",
+     "Should use a launch date during busy times to ensure quick adoption.",
+     "Isn’t needed."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "A communication plan builds excitement and momentum. Skipping it, launching in busy times, or having no plan are all contrary to the guidance. Launch dates should avoid busy times."
+   },
+   {
+    "question": "A profile-based rollout of Chatter:",
+    "options": [
+     "Allows you to control access to Chatter using profiles or permission sets.",
+     "Allows individual users to turn Chatter on or off.",
+     "Isn’t possible in Salesforce.",
+     "Is available only using permission sets."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Profile-based deployment gives access only to users with the required profile or permission set. Individual users cannot toggle it, it is possible, and it is not limited to permission sets."
+   },
+   {
+    "question": "Which is a recommended guideline for the Executive Sponsor?",
+    "options": [
+     "One post a day",
+     "One post a month",
+     "Never post, only approve",
+     "Post only on launch day"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "One post a day is manageable for a busy executive and sets an example for others."
+   },
+   {
+    "question": "Which role curates content, measures results, and runs ongoing adoption programs?",
+    "options": [
+     "Executive Sponsor",
+     "Evangelist",
+     "Community Manager",
+     "System Administrator"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The Community Manager drives engagement at a strategic level, measures results, and works with evangelists."
+   },
+   {
+    "question": "Which are good timing practices for launching Chatter? (Select all that apply.)",
+    "options": [
+     "Avoid holidays",
+     "Avoid the last day of the sales month",
+     "Turn on Chatter after hours",
+     "Launch during the busiest day to get attention"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Avoid holidays and busy times, and turn Chatter on after hours. Launching on a busy day works against adoption."
+   },
+   {
+    "question": "You post on a private group. Who can you mention?",
+    "options": [
+     "Anyone in the company",
+     "Only members of the group (people with privileges such as Manage Unlisted Groups can also see the post)",
+     "Anyone with access to your profile",
+     "Only the group owner"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "For private or unlisted groups, only group members can be mentioned. Special privileges let some other users see the post."
+   },
+   {
+    "question": "Which are reasons to choose a profile-based Chatter deployment? (Select all that apply.)",
+    "options": [
+     "A large org wanting a department-by-department rollout",
+     "Regulatory constraints requiring restricted access by role or profile",
+     "Chatter is disabled for orgs created after June 22, 2010",
+     "You want users to individually opt in"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "Large orgs and regulatory constraints are the stated reasons. Chatter is enabled by default for orgs created after June 22, 2010. Individual opt-in is not a feature."
+   },
+   {
+    "question": "How do you help users avoid hitting the 500 follow limit?",
+    "options": [
+     "Install the Chatter Unfollow Rules app to automatically unfollow records such as closed cases",
+     "Disable Chatter",
+     "Use Follow Anything to follow more records",
+     "Ask users to delete their profiles"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Chatter Unfollow Rules automatically unfollows records that meet criteria, for example closed cases or opportunities."
+   },
+   {
+    "question": "Where do you enable Chatter after planning a profile-based deployment?",
+    "options": [
+     "Setup > Chatter Settings > Edit > select Enable > Save",
+     "Setup > Profiles > Delete Chatter",
+     "Chatter app > Admin menu",
+     "AppExchange > Chatter Dashboards"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "From Setup, search Chatter Settings in Quick Find, click Edit, select Enable, and click Save."
+   },
+   {
+    "question": "Who can install AppExchange components such as Chatter Dashboards?",
+    "options": [
+     "Any user",
+     "Community Managers",
+     "Only system administrators",
+     "Evangelists"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "To keep the org secure, only system administrators can install apps or components. Others should ask their admin."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

@@ -1,0 +1,239 @@
+{
+ "guide": {
+  "overview": "In this unit, you set up a standard case escalation rule for Ursa Major Solar. The rule catches Product Support cases that stay open too long. After four hours, it reassigns them to the Product Support Tier 2 queue and notifies Ada Balewa, who handles escalated cases, and the case owner. You then test the rule by creating a Product Support case and checking the Case Escalations page for its Escalate At time. The unit ends with a hands-on challenge worth 100 points.",
+  "key_learnings": [
+   {
+    "heading": "Purpose of the escalation rule",
+    "points": [
+     "An escalation rule catches cases that have been open for an extended time and escalates them to a team that handles high-priority cases.",
+     "It builds on the case routing (assignment) criteria already in place for Ursa Major Solar.",
+     "In this scenario, cases open for more than four hours are escalated automatically to Ada, who handles escalated cases, and she is notified."
+    ]
+   },
+   {
+    "heading": "Create the escalation rule",
+    "points": [
+     "Click the gear icon and select Setup. Enter `Escalation Rules` in the Quick Find box and select Escalation Rules.",
+     "Click New. Set Rule Name to `Standard Escalation`.",
+     "Select the Active checkbox to make the rule active, then click Save."
+    ]
+   },
+   {
+    "heading": "Create the rule entry",
+    "points": [
+     "Click the `Standard Escalation` link, then click New to add a rule entry.",
+     "Choose 'Run this rule if the criteria are met'. Set Field to `Case: Case Record Type`, Operator to `equals` and Value to `Product Support`. The lookup icon helps you pick the value.",
+     "Set business hours to `Default` using the lookup icon.",
+     "For 'When case is created', select the checkbox that makes the escalation clock start at case creation. Then click Save."
+    ]
+   },
+   {
+    "heading": "Create the escalation action",
+    "points": [
+     "Under Escalation Actions, click New.",
+     "Set Age Over to `4`, which means 4 hours.",
+     "In the Auto-reassign cases section, choose Queue from the picklist. Use the lookup to select `Product Support Tier 2`. Do not save yet."
+    ]
+   },
+   {
+    "heading": "Configure notifications",
+    "points": [
+     "Notify this User: use the lookup to find and select Ada Balewa.",
+     "Under Notify users, set the Notification Template to `Support: Escalated Case Notification`. It is under Unfiled Public Classic Email Templates.",
+     "Select Notify Case Owner so both Ada and the case owner get the email, then click Save."
+    ]
+   },
+   {
+    "heading": "Test the escalation rule",
+    "points": [
+     "Open the App Launcher, select Service, go to the Cases tab and click New. Make sure the Product Support record type is selected, then click Next.",
+     "Enter these details: Type `Problem`, Case Reason `Performance`, Account Name `Pyramid Construction Inc.`, Status `New`, Case Origin `Phone`, Product `Inverters`. Add a Subject and Description. Select 'Assign using active assignment rule' if it is not already selected. Then click Save.",
+     "In Setup, enter `Case Escalations` in Quick Find and select Case Escalations. Click Search.",
+     "The Escalate At column shows when the new Standard escalation rule will escalate the case."
+    ]
+   },
+   {
+    "heading": "Resources and challenge",
+    "points": [
+     "Resources: Salesforce Help articles 'Set Up Escalation Rules' and 'Escalation Actions'.",
+     "This unit includes a hands-on challenge worth +100 points, completed in your own org. The unit takes about 15 minutes."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Escalation rule",
+    "definition": "A set of rule entries that automatically escalate cases that stay open past a set time."
+   },
+   {
+    "term": "Rule entry",
+    "definition": "A criteria set inside a rule (for example, record type equals Product Support), together with business hours and the escalation actions for matching cases."
+   },
+   {
+    "term": "Escalation action",
+    "definition": "What happens when a case reaches the Age Over limit: reassigning it to a user or queue and notifying users."
+   },
+   {
+    "term": "Age Over",
+    "definition": "The number of hours a case can stay open before the escalation action runs. Here it is 4."
+   },
+   {
+    "term": "Business hours",
+    "definition": "The hours used to calculate case age for escalation. This project uses Default."
+   },
+   {
+    "term": "Case Escalations page",
+    "definition": "A Setup page that lists cases scheduled for escalation and shows an Escalate At time."
+   },
+   {
+    "term": "Queue",
+    "definition": "A holding area for records owned by a group. Escalated cases are reassigned to the Product Support Tier 2 queue."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Create the active `Standard Escalation` rule in Setup > Escalation Rules.",
+   "Add a rule entry: `Case: Case Record Type` equals `Product Support`, business hours `Default`, and 'When case is created' selected.",
+   "Add an escalation action with Age Over 4 and auto-reassign to the `Product Support Tier 2` queue.",
+   "Notify Ada Balewa and the case owner with `Support: Escalated Case Notification`.",
+   "Create a test Product Support case for Pyramid Construction Inc. with the Inverters product.",
+   "Check Setup > Case Escalations > Search for the Escalate At time.",
+   "Complete the +100 point challenge in your org."
+  ],
+  "quiz": [
+   {
+    "question": "What is the name of the escalation rule you create in this unit?",
+    "options": [
+     "Standard Escalation",
+     "Product Support Escalation",
+     "Tier 2 Rule",
+     "Case Routing"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The rule is named `Standard Escalation` and is marked Active."
+   },
+   {
+    "question": "After how long will a matching case be escalated by the rule entry's escalation action?",
+    "options": [
+     "After 1 hour",
+     "After 2 hours",
+     "After 4 hours",
+     "After 24 hours"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Age Over is set to 4, so cases open more than four hours are escalated."
+   },
+   {
+    "question": "Which criterion defines the rule entry?",
+    "options": [
+     "Case Origin equals Phone",
+     "Case: Case Record Type equals Product Support",
+     "Case Priority equals High",
+     "Account Name equals Pyramid Construction Inc."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The entry runs if `Case: Case Record Type` equals `Product Support`. The other options are test-case values or were not used."
+   },
+   {
+    "question": "Where is the escalated case reassigned?",
+    "options": [
+     "To Ada Balewa as a user",
+     "To the Product Support Tier 2 queue",
+     "To the case owner's manager",
+     "To the Default business hours"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Auto-reassign is set to Queue with `Product Support Tier 2`. Ada is notified but is not the reassignment target."
+   },
+   {
+    "question": "Who receives the escalation email notification? Select all that apply.",
+    "options": [
+     "Ada Balewa",
+     "The case owner",
+     "Every Service Cloud user",
+     "The account contact"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "You set Notify this User to Ada Balewa and select Notify Case Owner."
+   },
+   {
+    "question": "Which email template is used for the notification?",
+    "options": [
+     "Support: Escalated Case Notification",
+     "Support: Case Assignment Notification",
+     "Support: Case Creation Notification",
+     "Web: New Case Created"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The project uses `Support: Escalated Case Notification` from Unfiled Public Classic Email Templates."
+   },
+   {
+    "question": "How do you check when your test case will be escalated?",
+    "options": [
+     "Open the case's Escalate At field on the Cases tab",
+     "In Setup, open Case Escalations and click Search to see the Escalate At column",
+     "Open the Standard Escalation rule and view its history",
+     "Check Ada's inbox only"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Case Escalations page in Setup lists cases with an Escalate At time after you click Search."
+   },
+   {
+    "question": "Which setting makes the escalation clock start when the case is created?",
+    "options": [
+     "Select 'When case is created' on the rule entry",
+     "Set Case Origin to Phone",
+     "Select Notify Case Owner",
+     "Set the sort order to 1"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The rule entry's 'When case is created' option is selected for this project. It makes the escalation age count from creation."
+   },
+   {
+    "question": "Why do you click Save on the rule entry before creating the escalation action?",
+    "options": [
+     "Escalation actions belong to a saved rule entry, so the entry must exist first",
+     "The action can be created only by Ada",
+     "It activates the rule",
+     "It sets the business hours"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The New button under Escalation Actions appears on the saved rule entry. Actions are children of the entry."
+   },
+   {
+    "question": "Which business hours are used in the rule entry?",
+    "options": [
+     "Default",
+     "24/7 Support",
+     "Holiday hours",
+     "None"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The project selects `Default` through the lookup icon."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

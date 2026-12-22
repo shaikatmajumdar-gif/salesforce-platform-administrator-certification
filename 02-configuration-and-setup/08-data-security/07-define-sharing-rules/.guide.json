@@ -1,0 +1,266 @@
+{
+ "guide": {
+  "overview": "This unit explains how sharing rules extend record access beyond org-wide defaults and the role hierarchy. You learn the three components of a sharing rule (which records, which users, what access), when sharing rules are a good fit and when they are not, how public groups simplify rules, and how to build the `Reviewers` public group and the `Edit Reviews` sharing rule for the Recruiting app. The unit ends with a hands-on challenge that creates a criteria-based sharing rule.",
+  "key_learnings": [
+   {
+    "heading": "Extend Access with Sharing Rules",
+    "points": [
+     "Org-wide defaults set a relatively restrictive baseline. If an object is Public Read Only or Private, sharing rules open access back up for selected users.",
+     "Sharing rules make automatic exceptions to org-wide sharing settings for selected sets of users.",
+     "Like role hierarchies, sharing rules can never be stricter than org-wide defaults. They only grant greater access.",
+     "Each sharing rule has three components: which records to share, which users to share with, and what kind of access they get."
+    ]
+   },
+   {
+    "heading": "Components of a sharing rule",
+    "points": [
+     "Which records: records owned by certain users, or records that meet criteria for field values.",
+     "Which users: groups defined by role, by territory, or by a public group.",
+     "Access level: either Read-Only or Read/Write.",
+     "Public group members can be a combination of individual users, roles, roles and subordinates (you choose whether to include Experience Cloud site and portal users or only internal users), territories, territories and subordinates, and other public groups, depending on what is available in your org."
+    ]
+   },
+   {
+    "heading": "When sharing rules fit",
+    "points": [
+     "Sharing rules work best for a particular group of users that you can determine or predict in advance, not a set of users that changes frequently.",
+     "Good fit: sharing every position, candidate, job application, and review with all recruiters, because recruiters belong to the Recruiting Manager or Recruiter roles.",
+     "Poor fit: interviewers who need read access to candidates and job applications for people they interview. The interview team varies by position and may come from different places in the role hierarchy.",
+     "Hiring managers' access to positions and candidates where they are the hiring manager is also too hard to predict, so handle it another way, such as manual sharing of each position record."
+    ]
+   },
+   {
+    "heading": "Sharing rules for the Recruiting app",
+    "points": [
+     "Recruiters need read and update on every position, candidate, job application, and review: use sharing rules.",
+     "Hiring managers need read and update on every job application and review: use a sharing rule, since you can pick out all hiring managers in the role hierarchy.",
+     "Hiring managers on their own positions/candidates, and interviewers on candidates/job applications: not suited to sharing rules.",
+     "Key rules: `Edit Reviews` (Review, owned by Entire Organization, shared with Recruiters and Hiring Managers, Read/Write). `Edit Job Applications` (Job Application, same sharing). `Edit Candidates` (Candidate, Entire Organization, shared with the role and subordinates of the Recruiting Manager, Read/Write). `Edit Positions` (Position, shared with the role and subordinates of the Recruiting Manager, Read/Write)."
+    ]
+   },
+   {
+    "heading": "Public groups",
+    "points": [
+     "A public group is an admin-defined collection of individual users, other groups, roles, or territories that share a function.",
+     "Using a public group makes a rule easier to create and easier to understand later, especially in a large org with many rules.",
+     "Create a public group when a rule covers more than one or two groups or roles, or any individual.",
+     "In the Recruiting app only Job Application and Review need a public group. The `Reviewers` group includes the SW Dev Manager, Director Product Management and Director QA roles, plus the role and internal subordinates of Recruiting Manager."
+    ]
+   },
+   {
+    "heading": "Create the Reviewers public group",
+    "points": [
+     "From Setup, use Quick Find to open Public Groups, then click New.",
+     "Enter `Reviewers` as the Group Label. The Group Name (unique name used by the API and managed packages) fills in automatically.",
+     "Optionally add a description, skip members for now, and click Save.",
+     "Open the group, click View Summary, and see the sharing rules, report and dashboard folders, list views, and other public groups where it grants access. You can also manage membership here.",
+     "Under All Public Group Members, click Add Members and add Role: SW Dev Manager, Role: Director Product Management, Role: Director QA, and Role and Internal Subordinates: Recruiting Manager. Then Save."
+    ]
+   },
+   {
+    "heading": "Define the Edit Reviews sharing rule",
+    "points": [
+     "From Setup, open Sharing Settings (the same page used for org-wide defaults).",
+     "In Manage sharing settings for, select the object (here Review) to focus on one object at a time.",
+     "In the Sharing Rules area click New and label the rule `Edit Reviews`. The Rule Name fills in automatically.",
+     "Rule type: Based on record owner (the alternative is based on criteria).",
+     "Select which records to be shared: Public Groups, then All Internal Users, so all reviews are shared.",
+     "Select users to share with: the `Reviewers` public group. Access level: Read/Write. Save.",
+     "This opens access without changing org-wide sharing settings."
+    ]
+   },
+   {
+    "heading": "Hands-on challenge",
+    "points": [
+     "Create a custom picklist field on the object with Field Label `Type` and Field Name `Type`, with values Campus Outreach, Development, and Research.",
+     "On the field-level security page, make it Visible for all profiles (or Read Access for all permission sets) so the challenge passes.",
+     "Create a sharing rule with Label `Campus Outreach Programs`, Rule Name `Campus_Outreach_Programs`, Rule Type Based on criteria, Field `Type`, Operator equals, Value `Campus Outreach`.",
+     "Share with the role Recruiter, with Read/Write access."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Sharing rule",
+    "definition": "An automatic exception to org-wide defaults that grants additional access to selected users. It defines which records, which users, and what access level."
+   },
+   {
+    "term": "Public group",
+    "definition": "An admin-defined collection of users, roles, roles and subordinates, territories, or other public groups that simplifies sharing rule creation."
+   },
+   {
+    "term": "Org-wide defaults",
+    "definition": "The baseline access level for each object. Sharing rules and role hierarchies can only open access up from it."
+   },
+   {
+    "term": "Based on record owner",
+    "definition": "A sharing rule type that shares records owned by specified users, roles, or groups."
+   },
+   {
+    "term": "Based on criteria",
+    "definition": "A sharing rule type that shares records whose field values match specified criteria."
+   },
+   {
+    "term": "Manual sharing",
+    "definition": "Sharing an individual record with specific users, useful when the recipients are hard to predict in advance."
+   },
+   {
+    "term": "Group Name",
+    "definition": "The unique name used by the API and managed packages, auto-populated from the Group Label."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Explain why sharing rules can only extend, never restrict, access beyond org-wide defaults.",
+   "Name the three components of a sharing rule.",
+   "List ways to define the user set: role, territory, public group.",
+   "Decide whether a use case suits a sharing rule (predictable users) or not (use manual sharing).",
+   "Recall the four Recruiting app rules and who they share with.",
+   "Describe what a public group is and when to create one.",
+   "Create the `Reviewers` public group and add its four members.",
+   "Define the `Edit Reviews` rule from Sharing Settings.",
+   "Distinguish based on record owner from based on criteria.",
+   "Remember the challenge settings: `Type` picklist, `Campus_Outreach_Programs` rule, Recruiter role, Read/Write."
+  ],
+  "quiz": [
+   {
+    "question": "Which are the three components of a sharing rule?",
+    "options": [
+     "Which records to share",
+     "Which users to share with",
+     "What kind of access they get",
+     "Which profile owns the record"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "A sharing rule defines which records are shared, with which users, and with what access level. Profile ownership is not a component."
+   },
+   {
+    "question": "Can a sharing rule make access stricter than the org-wide default?",
+    "options": [
+     "Yes, it can restrict access for selected users",
+     "No, it can only grant greater access",
+     "Yes, but only for Private objects",
+     "Only when based on criteria"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Like role hierarchies, sharing rules can never be stricter than org-wide defaults. They only open access up."
+   },
+   {
+    "question": "Which access levels can a sharing rule grant?",
+    "options": [
+     "Read-Only",
+     "Read/Write",
+     "Full Access",
+     "Transfer"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "Sharing rules grant either Read-Only or Read/Write access."
+   },
+   {
+    "question": "Which Recruiting app requirement is NOT well suited to a sharing rule?",
+    "options": [
+     "Recruiters need read/update on every review",
+     "Hiring managers need read/update on every job application",
+     "Interviewers need read access to candidates they interview",
+     "Recruiting Manager role needs access to positions"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Interview teams vary by position and come from different parts of the role hierarchy, so they are too hard to predict in advance. The other groups are predictable."
+   },
+   {
+    "question": "How might you handle hiring managers needing access only to positions where they are the hiring manager?",
+    "options": [
+     "A sharing rule on all positions",
+     "Manual sharing of each position record",
+     "Change the org-wide default to Public Read/Write",
+     "A public group of all users"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The assignment of positions to hiring managers is unpredictable, so manual sharing of each record is suggested."
+   },
+   {
+    "question": "When should you create a public group for a sharing rule?",
+    "options": [
+     "Only when sharing with a single user",
+     "When the rule covers more than one or two groups or roles, or any individual",
+     "Never; roles are always enough",
+     "Only for territories"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A public group makes rules easier to create and understand when the audience is more than one or two groups or roles, or any individual."
+   },
+   {
+    "question": "Which can be members of a public group?",
+    "options": [
+     "Individual users",
+     "Roles and subordinates",
+     "Territories",
+     "Other public groups"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "Public groups can combine users, roles, roles and subordinates, territories, territories and subordinates, and other public groups, depending on the org."
+   },
+   {
+    "question": "Where in Setup do you create a sharing rule?",
+    "options": [
+     "Public Groups",
+     "Sharing Settings",
+     "Profiles",
+     "Role Hierarchy"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Sharing rules are defined on the Sharing Settings page, the same page used for org-wide defaults. Public Groups is where groups are created."
+   },
+   {
+    "question": "For the `Edit Reviews` rule, which settings are used?",
+    "options": [
+     "Based on record owner; Public Groups > All Internal Users; share with `Reviewers`; Read/Write",
+     "Based on criteria; share with Interviewers; Read-Only",
+     "Based on record owner; share with Recruiter profile; Read-Only",
+     "Based on criteria; Type equals Campus Outreach; Read/Write"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The rule shares all review records (owned by All Internal Users) with the `Reviewers` public group at Read/Write. The last option is the challenge rule."
+   },
+   {
+    "question": "In the challenge, which settings define the `Campus_Outreach_Programs` rule?",
+    "options": [
+     "Based on record owner, share with Recruiter, Read-Only",
+     "Based on criteria, `Type` equals `Campus Outreach`, share with role Recruiter, Read/Write",
+     "Based on criteria, `Type` equals `Research`, share with Reviewers, Read-Only",
+     "Based on record owner, All Internal Users, Read/Write"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The challenge uses a criteria-based rule on the `Type` picklist equal to `Campus Outreach`, shared with the Recruiter role at Read/Write."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

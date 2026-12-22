@@ -1,0 +1,243 @@
+{
+ "guide": {
+  "overview": "This unit explains feed tracking in Salesforce Chatter. Feed tracking lets you choose record fields to follow, so that when a tracked field changes, a Chatter post is added to the record's feed. You learn which objects support it, which fields are tracked by default, how to enable it and pick up to 20 fields per object in Setup, how changes are bundled, and when old updates are deleted. The hands-on challenge is to enable feed tracking on the Task object and track Assigned To, Due Date, and Priority.",
+  "key_learnings": [
+   {
+    "heading": "What feed tracking is",
+    "points": [
+     "Feed tracking lets you select record fields to follow. When a tracked field changes, a Chatter post appears on the record's feed.",
+     "It makes changes to critical records easy to see at any time, for example a new account owner or a revised account name.",
+     "Many records and fields are tracked by default, and you can add your own."
+    ]
+   },
+   {
+    "heading": "Objects that support feed tracking",
+    "points": [
+     "You can track fields on User, Group, Custom, and External objects.",
+     "Supported standard objects: Account, Article Type, Asset, Campaign, Case, Contact, Contract, Dashboard, Event, Lead, Opportunity, Product, Report, Solution, and Task.",
+     "In Lightning Experience, feed tracking must be enabled on an object for Chatter to be available to it. Group, Site, and User are the exceptions: Chatter is available to them whether or not feed tracking is enabled."
+    ]
+   },
+   {
+    "heading": "Fields tracked by default",
+    "points": [
+     "Accounts: Account Name, Account Owner.",
+     "Cases: Case Owner, Priority.",
+     "Groups: Allow Customers, Description, Access Type, Information, Information Title, Name, Owner.",
+     "Contacts: Account Name, Contact Owner, Name.",
+     "Leads: Lead Owner, Lead Status, Name.",
+     "Opportunities: Amount, Close Date, Opportunity Name, Opportunity Owner, Stage.",
+     "Users: About Me, Address, Email, Manager, Phone, Title."
+    ]
+   },
+   {
+    "heading": "Visibility and retention",
+    "points": [
+     "Sharing rules and field-level security affect who sees record changes in feeds. Users must be able to access a record to see notifications about its changes.",
+     "Tracked field updates older than 45 days with no likes or comments are deleted automatically and no longer appear in the feed.",
+     "If auditing is enabled for a tracked field, its field audit history is still available after the feed update is deleted."
+    ]
+   },
+   {
+    "heading": "Enabling and customizing feed tracking",
+    "points": [
+     "From Setup, enter `Feed Tracking` in the Quick Find box and click Feed Tracking.",
+     "Select the object (for example Contact) from the list.",
+     "Select Enable Feed Tracking. It is not enabled by default for all objects, so don't skip this step.",
+     "Select up to 20 fields to track, then click Save. The number of tracked fields then shows to the right of the object.",
+     "When a tracked field changes, the record feed gets a system message. Followers see it in the What I Follow feed when the filter is set to All Updates.",
+     "Be selective and track only fields that matter to users, to reduce noise. Ask users which changes matter to them."
+    ]
+   },
+   {
+    "heading": "Bundles of feed tracked changes",
+    "points": [
+     "Feed tracked changes (FTCs) are bundled into a quick-reference list to save time and space.",
+     "A bundle forms when at least three FTCs with the same parent ID occur within a specified time. The default is 1,440 minutes. New FTCs join the bundle if they occur within that time.",
+     "To change the default time, contact Salesforce Customer Support.",
+     "Bundles appear in the browser and the new Salesforce mobile app. In Salesforce for Android and iOS, they appear only in record feeds.",
+     "When someone comments on a bundled FTC, it is removed from the bundle and shown on its own.",
+     "FTCs without comments or likes are deleted and removed from the bundle after 45 days.",
+     "If a bundle drops to two FTCs, it is preserved. If it drops to one, the bundle is deleted and the single FTC appears on its own."
+    ]
+   },
+   {
+    "heading": "Challenge",
+    "points": [
+     "Enable Feed Tracking on the Task object.",
+     "Set up tracking for the Assigned To, Due Date, and Priority fields."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Feed tracking",
+    "definition": "A Chatter feature that posts to a record's feed when a selected field changes."
+   },
+   {
+    "term": "Feed tracked change (FTC)",
+    "definition": "A feed item created when a tracked field value changes."
+   },
+   {
+    "term": "Bundle",
+    "definition": "A collection of FTCs shown as a quick-reference list in a feed. It forms when at least three FTCs with the same parent ID occur within the specified time (default 1,440 minutes)."
+   },
+   {
+    "term": "What I Follow feed",
+    "definition": "A feed that shows updates for records a user follows. Tracked changes appear when the filter is All Updates."
+   },
+   {
+    "term": "Field-level security",
+    "definition": "Settings that control field visibility. Along with sharing rules, they affect who sees record changes in feeds."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can describe feed tracking and what triggers a Chatter post.",
+   "I know which objects support feed tracking.",
+   "I know that Group, Site, and User have Chatter without feed tracking being enabled.",
+   "I can enable feed tracking from Setup > Feed Tracking and choose up to 20 fields.",
+   "I remember the default tracked fields for Account, Case, Contact, Lead, Opportunity, Group, and User.",
+   "I know the bundling rules: three or more FTCs with the same parent ID within 1,440 minutes by default.",
+   "I know the 45-day deletion rule and the audit history exception.",
+   "I can enable Task feed tracking with Assigned To, Due Date, and Priority."
+  ],
+  "quiz": [
+   {
+    "question": "What is the maximum number of fields you can track per object?",
+    "options": [
+     "5",
+     "10",
+     "20",
+     "50"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "You can select up to 20 fields per object to track. You should still be selective to reduce noise."
+   },
+   {
+    "question": "Where in Setup do you enable feed tracking?",
+    "options": [
+     "Quick Find > Feed Tracking",
+     "Quick Find > Chatter Settings > Audit",
+     "Object Manager > Page Layouts only",
+     "Quick Find > Field History Tracking"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "From Setup, enter Feed Tracking in Quick Find and click Feed Tracking. Then select the object."
+   },
+   {
+    "question": "Which objects have Chatter available in Lightning Experience even if feed tracking isn't enabled for them?",
+    "options": [
+     "Account",
+     "Group",
+     "Site",
+     "User",
+     "Opportunity"
+    ],
+    "correct": [
+     1,
+     2,
+     3
+    ],
+    "explanation": "Group, Site, and User are the exceptions. Other objects need feed tracking enabled for Chatter to be available."
+   },
+   {
+    "question": "After how long are tracked field updates with no likes or comments deleted automatically?",
+    "options": [
+     "15 days",
+     "30 days",
+     "45 days",
+     "90 days"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Tracked feed updates older than 45 days with no likes or comments are deleted automatically."
+   },
+   {
+    "question": "When are feed tracked changes bundled?",
+    "options": [
+     "When at least two FTCs with different parent IDs occur",
+     "When at least three FTCs with the same parent ID occur within a specified time",
+     "When any FTC is older than 45 days",
+     "When a user comments on an FTC"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A bundle forms when at least three FTCs share the same parent ID within the specified time. The default is 1,440 minutes."
+   },
+   {
+    "question": "What happens to a bundled FTC when someone comments on it?",
+    "options": [
+     "It is deleted",
+     "It stays in the bundle",
+     "It is removed from the bundle and shown on its own in the feed",
+     "The whole bundle is deleted"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "A commented FTC is taken out of the bundle and placed on its own in the feed."
+   },
+   {
+    "question": "A bundle has three FTCs and one is deleted, leaving two. What happens?",
+    "options": [
+     "The bundle is deleted",
+     "The bundle is preserved",
+     "The remaining FTCs are deleted",
+     "The bundle is moved to the Group feed"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A bundle that drops to two FTCs is preserved. It is deleted only when it drops to one, and that single FTC then appears on its own."
+   },
+   {
+    "question": "Which fields are tracked by default for Opportunities?",
+    "options": [
+     "Amount, Close Date, Opportunity Name, Opportunity Owner, Stage",
+     "Account Name and Account Owner only",
+     "Lead Owner, Lead Status, Name",
+     "Case Owner and Priority"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Opportunity defaults are Amount, Close Date, Opportunity Name, Opportunity Owner, and Stage. The other lists belong to Account, Lead, and Case."
+   },
+   {
+    "question": "A tracked field on a record changes. Who sees the change in their feed?",
+    "options": [
+     "Every user in the org",
+     "Only users who can access the record",
+     "Only the record owner",
+     "Only system administrators"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Sharing rules and field-level security apply. Users must be able to access the record to see notifications about its changes."
+   },
+   {
+    "question": "The tracked update is deleted after 45 days, but field auditing was enabled on the tracked field. What is true?",
+    "options": [
+     "The audit history is also deleted",
+     "The tracking field audit history is still available",
+     "The update remains in the feed",
+     "Auditing is disabled automatically"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The feed update disappears, but if auditing is enabled for the field, the field audit history remains available."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

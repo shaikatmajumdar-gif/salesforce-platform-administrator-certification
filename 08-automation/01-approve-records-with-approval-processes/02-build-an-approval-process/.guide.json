@@ -1,0 +1,256 @@
+{
+ "guide": {
+  "overview": "This unit shows how to build a classic approval process on the Opportunity object. You create a Classic Email Template to notify approvers, add custom fields (`Discount Percent` and `Discount Percent Status`) to track the discount and approval state, and build an approval process with the Jump Start Wizard. The process starts when an opportunity's discount is greater than 40%. You then make sure records actually get submitted, either by adding the Submit for Approval button to the page layout or by using a record-triggered flow with the Submit for Approval action. The hands-on challenge has you build a similar approval process for Accounts.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives",
+    "points": [
+     "Set up an approval process that emails the initial approvers.",
+     "Set up an approval process that lets users approve or reject opportunity records.",
+     "The unit takes about 25 minutes and ends with a hands-on challenge worth 500 points."
+    ]
+   },
+   {
+    "heading": "Create an Email Template",
+    "points": [
+     "In Setup, search Templates in Quick Find and select Classic Email Templates, then click New Template.",
+     "Choose Text as the template type.",
+     "Settings used: Folder `Unfiled Public Classic Email Templates`, Available for Use selected, Name `Approve Opportunity Discount`, Encoding `General US & Western Europe`, Subject `Please approve this discounted opportunity`.",
+     "Body: `{!User.Manager}, the {!Opportunity.Name} has been discounted. Please approve this discount. Thank you.`",
+     "Including the merge field `{!Opportunity.Name}` gives the approver a link to the opportunity record, so they can review it before responding.",
+     "The template notifies the record owner's manager that an opportunity was discounted more than 40%."
+    ]
+   },
+   {
+    "heading": "Add Custom Fields",
+    "points": [
+     "In Setup, open Object Manager, click Opportunity, then Fields & Relationships, then New.",
+     "Create a Percent field with the label `Discount Percent`. Leave Length and Decimal Places at their defaults and mark the field Required.",
+     "Click Save & New, then create a Picklist field with the label `Discount Percent Status`. Enter the values Approved and Not Approved, each on its own line.",
+     "These fields track the discount percentage and the approval status of each opportunity."
+    ]
+   },
+   {
+    "heading": "Create an Approval Process",
+    "points": [
+     "In Setup, search Approval in Quick Find and select Approval Processes. Under Manage Approval Processes For, select Opportunity.",
+     "Click Create New Approval Process, then Use Jump Start Wizard. The wizard creates a simple approval process by making some decisions for you.",
+     "Name it `Approve Opportunity Discount` and use the email template `Approve Opportunity Discount` as the Approval Assignment Email Template.",
+     "Entry criteria: field `Opportunity: Discount Percent`, operator greater than, value 40.",
+     "Select Approver: Let the submitter choose the approver manually. Save, then click View Approval Process Detail Page.",
+     "Add field update actions. The action named `Approved` sets `Discount Percent Status` to the specific value Approved. The action named `Not Approved` sets it to Not Approved.",
+     "Activate the approval process so that it starts evaluating discounted opportunities."
+    ]
+   },
+   {
+    "heading": "Make Sure That Records Are Submitted",
+    "points": [
+     "To let users start the process, go to Object Manager, then Opportunity, then Page Layouts, then Opportunity Layout. In the layout editor, select Buttons in the header bar and drag Submit for Approval to the Standard Buttons section. Click Save.",
+     "If your org uses Lightning Record Pages upgraded to Dynamic Actions, add the Submit for Approval action to the Lightning record page's highlights panel instead.",
+     "Users may forget to click the button. To avoid this, build a record-triggered flow. Flow Builder's Action element includes Submit for Approval.",
+     "Example flow: triggered when an opportunity is edited, checks whether `Discount Percent` is greater than 40%, and if so runs the Submit for Approval action."
+    ]
+   },
+   {
+    "heading": "Tell Me More",
+    "points": [
+     "Add the Items to Approve component to users' Home page so they can see open approval requests.",
+     "Users can also respond to approval requests directly from email or Chatter. See Prepare Your Org for Classic Approval Processes."
+    ]
+   },
+   {
+    "heading": "Hands-on challenge (Account approval process)",
+    "points": [
+     "Manage Approval Processes For: Account. Name `Approve New Account`, unique name `Approve_New_Account`. Choose any email template.",
+     "Entry criteria: Account Type equals Prospect AND Account Employees is greater than 500.",
+     "Select Automatically assign to approver(s), and assign the approver to yourself (User).",
+     "Final approval action: field update named `Account Type To Customer` (unique name `Account_Type_To_Customer`) sets Type to Customer.",
+     "Final rejection actions: field update `Account Type To Prospect` (unique name `Account_Type_To_Prospect`) sets Type to Prospect.",
+     "Initial submission actions: field update `Account Type To Pending` (unique name `Account_Type_To_Pending`) sets Type to Pending. The `Record Lock` action unlocks the record for editing.",
+     "Activate the approval process."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Approval process",
+    "definition": "An automated process that routes records to approvers for approval or rejection, with actions run at each step."
+   },
+   {
+    "term": "Jump Start Wizard",
+    "definition": "A wizard for creating a simple approval process that makes some decisions for you. The Standard Wizard gives more control."
+   },
+   {
+    "term": "Classic Email Template",
+    "definition": "A template (here Text type) used for the approval assignment email sent to approvers."
+   },
+   {
+    "term": "Merge field",
+    "definition": "A placeholder such as `{!Opportunity.Name}` that is replaced with record data. In this unit it also provides a link to the record."
+   },
+   {
+    "term": "Field update",
+    "definition": "An approval action that changes a field value, such as setting `Discount Percent Status` to Approved."
+   },
+   {
+    "term": "Submit for Approval button/action",
+    "definition": "The page layout button, or Lightning page action, that users click to start an approval process on a record."
+   },
+   {
+    "term": "Record-triggered flow",
+    "definition": "A flow that runs when a record is created or edited. It can use the Submit for Approval action to submit records automatically."
+   },
+   {
+    "term": "Items to Approve",
+    "definition": "A Home page component that shows a user's open approval requests."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can create a Text Classic Email Template with a merge field for the record name.",
+   "I can add a Percent field and a Picklist field to Opportunity.",
+   "I can create an approval process with the Jump Start Wizard and set entry criteria (Discount Percent greater than 40).",
+   "I know how to let the submitter choose the approver manually, and how to automatically assign an approver.",
+   "I can add field update actions for approval and rejection.",
+   "I remember to activate the approval process.",
+   "I can add the Submit for Approval button to a page layout, or the action to a Lightning page highlights panel.",
+   "I can explain how a record-triggered flow can submit records automatically.",
+   "I know the Account challenge criteria, the field updates, and the unique names."
+  ],
+  "quiz": [
+   {
+    "question": "Why include the merge field `{!Opportunity.Name}` in the approval email template?",
+    "options": [
+     "It provides a link to the opportunity so the approver can review it before responding",
+     "It automatically approves the opportunity",
+     "It assigns the approver",
+     "It locks the record"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit says the merge field gives the approver a link to the opportunity record, so they can review it before responding. It does not approve, assign or lock anything."
+   },
+   {
+    "question": "Which data types are used for the two custom Opportunity fields in this unit?",
+    "options": [
+     "Percent for Discount Percent and Picklist for Discount Percent Status",
+     "Number for both",
+     "Text for Discount Percent and Checkbox for status",
+     "Currency and Picklist"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Discount Percent is a Percent field. Discount Percent Status is a Picklist with the values Approved and Not Approved."
+   },
+   {
+    "question": "What entry criteria does the opportunity approval process use?",
+    "options": [
+     "Discount Percent greater than 40",
+     "Discount Percent less than 40",
+     "Amount greater than 40",
+     "Stage equals Closed Won"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The wizard criteria are field `Opportunity: Discount Percent`, operator greater than, value 40."
+   },
+   {
+    "question": "How is the approver chosen in the opportunity approval process?",
+    "options": [
+     "The submitter chooses the approver manually",
+     "It is automatically assigned to a queue",
+     "It is assigned to the Account owner",
+     "It is assigned to the System Administrator"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The wizard option 'Let the submitter choose the approver manually' is selected."
+   },
+   {
+    "question": "Which approach lets users manually start the approval process in a classic page layout?",
+    "options": [
+     "Drag the Submit for Approval button into Standard Buttons on the Opportunity Layout",
+     "Add a validation rule",
+     "Create a new profile",
+     "Add the Items to Approve component"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Under Buttons in the layout editor, the Submit for Approval button is dragged to the Standard Buttons section. Items to Approve only shows pending requests."
+   },
+   {
+    "question": "Your org uses Lightning Record Pages with Dynamic Actions. What should you do instead of editing the page layout button?",
+    "options": [
+     "Add the Submit for Approval action to the Lightning record page's highlights panel",
+     "Nothing, it appears automatically",
+     "Create a Visualforce page",
+     "Use a Classic Email Template"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "With Dynamic Actions, the Submit for Approval action must be added to the highlights panel of the Lightning record page."
+   },
+   {
+    "question": "How can you ensure users don't forget to submit opportunities for approval?",
+    "options": [
+     "Build a record-triggered flow that uses the Submit for Approval action",
+     "Add the Items to Approve component",
+     "Make the picklist required",
+     "Send a Chatter post"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The Flow Builder Action element includes Submit for Approval. A record-triggered flow can check Discount Percent greater than 40% and submit the record automatically."
+   },
+   {
+    "question": "In the hands-on challenge, what are the entry criteria for the Approve New Account process? Select all that apply.",
+    "options": [
+     "Account: Type equals Prospect",
+     "Account: Employees is greater than 500",
+     "Account: Industry equals Banking",
+     "Account: Type equals Customer"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "The challenge requires Type equals Prospect and Employees greater than 500."
+   },
+   {
+    "question": "Which field update is used in the challenge for the Account Type To Pending action?",
+    "options": [
+     "Update Type to Pending",
+     "Update Type to Customer",
+     "Update Type to Prospect",
+     "Unlock the record"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Account Type To Pending updates the Type field to Pending. Customer and Prospect belong to the other two field updates, and unlocking is the Record Lock action."
+   },
+   {
+    "question": "Which Home page component helps users see their open approval requests?",
+    "options": [
+     "Items to Approve",
+     "Recent Records",
+     "Assistant",
+     "Key Deals"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The 'Tell Me More' section recommends adding Items to Approve to the Home page."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

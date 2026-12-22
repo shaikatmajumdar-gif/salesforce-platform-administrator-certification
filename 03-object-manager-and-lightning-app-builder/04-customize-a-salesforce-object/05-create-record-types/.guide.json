@@ -1,0 +1,210 @@
+{
+ "guide": {
+  "overview": "In this unit you create two account record types, Customer Account and Partner Account, in the Account object. You then restrict the Industry and Type picklist values for each record type. Record types control which business processes, page layouts, and picklist values users can access. Noah Larkin's Consulting Team should see only customer accounts, and partner users should pick Consulting or Education instead of scrolling a long Industry list. This unit also lays the groundwork for custom record pages in the next step of the project.",
+  "key_learnings": [
+   {
+    "heading": "Why record types matter",
+    "points": [
+     "Record types determine the business processes, page layouts, and picklist values that users have access to.",
+     "In this scenario they keep customer accounts and partner accounts separate for Noah's Consulting Team.",
+     "They also shorten the Industry picklist so partners can simply choose Consulting or Education."
+    ]
+   },
+   {
+    "heading": "Create the Customer Account record type",
+    "points": [
+     "In Setup, click Object Manager, select Account, then go to Record Types and click New.",
+     "Existing Record Type: `Master`. Record Type Label: `Customer Account`. Record Type Name: `Customer_Account`. Description: `For customers and prospects`. Active is selected.",
+     "In the Make Available column header, deselect the checkbox so no profile is selected. Then select only Sales User and System Administrator.",
+     "Click Next, keep Apply one layout to all profiles selected, choose `Account Layout` from the Select Page Layout list, and click Save."
+    ]
+   },
+   {
+    "heading": "Edit Industry for Customer Account",
+    "points": [
+     "In the Industry field's Action column, click Edit.",
+     "In Selected Values, hold Ctrl/Command and select Consulting and Education.",
+     "Click the Remove arrow, then Save. Customer accounts no longer offer Consulting or Education."
+    ]
+   },
+   {
+    "heading": "Create the Partner Account record type",
+    "points": [
+     "While still on the Account object in Object Manager, select Record Types and click New.",
+     "Existing Record Type: `Master`. Record Type Label: `Partner Account`. Record Type Name: `Partner_Account`. Description: `For consulting partners`. Active is selected.",
+     "In Make Available, select Partner App Subscription User, Partner Community Login User, and Partner Community User.",
+     "Click Next, keep Apply one layout to all profiles, choose `Account Layout`, and click Save."
+    ]
+   },
+   {
+    "heading": "Edit Industry and Type for Partner Account",
+    "points": [
+     "For Industry, click Edit. Hold Shift and select the first and last values to select everything. Then hold Ctrl/Command and click Consulting and Education to deselect them.",
+     "Click the Remove arrow so Consulting and Education are the only Selected Values left, then Save.",
+     "For Type, click Edit and remove Prospect, Customer - Direct, and Customer - Channel using Ctrl/Command-click and Remove, then Save.",
+     "The remaining Type values are Channel Partner/Reseller, Installation Partner, Technology Partner, and Other."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Record type",
+    "definition": "A configuration that determines the business processes, page layouts, and picklist values available to users."
+   },
+   {
+    "term": "Master",
+    "definition": "The existing record type used as the base when creating a new record type, giving access to all picklist values."
+   },
+   {
+    "term": "Make Available",
+    "definition": "The column on the record type setup page where you choose which profiles can use the record type."
+   },
+   {
+    "term": "Page layout",
+    "definition": "The arrangement of fields and related lists on a record. Here both record types use `Account Layout`."
+   },
+   {
+    "term": "Picklist values",
+    "definition": "The selectable options in a picklist field such as Industry or Type. These can be limited per record type."
+   },
+   {
+    "term": "Object Manager",
+    "definition": "The Setup area for customizing objects, including their fields, record types, and layouts."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can create the Customer Account record type with the correct label, name, description, and profiles.",
+   "I can create the Partner Account record type with the three partner profiles.",
+   "I can assign `Account Layout` to all profiles for both record types.",
+   "I can remove Consulting and Education from Industry for Customer Account.",
+   "I can limit Industry to Consulting and Education for Partner Account.",
+   "I can remove Prospect, Customer - Direct, and Customer - Channel from Type for Partner Account."
+  ],
+  "quiz": [
+   {
+    "question": "What do record types determine for users?",
+    "options": [
+     "Business processes, page layouts, and picklist values",
+     "Only the object's API name",
+     "Only the sharing rules",
+     "Only the user's login hours"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Record types control the business processes, page layouts, and picklist values users can access."
+   },
+   {
+    "question": "Which profiles are made available for the Customer Account record type?",
+    "options": [
+     "Sales User and System Administrator",
+     "Partner Community User and Partner Community Login User",
+     "Partner App Subscription User only",
+     "All profiles"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "You first deselect the header checkbox to clear all profiles, then select only Sales User and System Administrator. The partner profiles belong to Partner Account."
+   },
+   {
+    "question": "Which Industry values are removed for Customer Account?",
+    "options": [
+     "Consulting and Education",
+     "All values except Consulting and Education",
+     "Prospect and Customer - Direct",
+     "None"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Customer Account users shouldn't see the partner-specific Consulting and Education values."
+   },
+   {
+    "question": "What should the Partner Account Industry picklist contain?",
+    "options": [
+     "Only Consulting and Education",
+     "Every value except Consulting and Education",
+     "Only Prospect",
+     "Only Other"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "All other values are removed so partners simply choose Consulting or Education."
+   },
+   {
+    "question": "Which Type values should remain for Partner Account?",
+    "options": [
+     "Channel Partner/Reseller",
+     "Installation Partner",
+     "Technology Partner",
+     "Customer - Direct",
+     "Other"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     4
+    ],
+    "explanation": "Prospect, Customer - Direct, and Customer - Channel are removed. The partner-related values and Other remain."
+   },
+   {
+    "question": "Which Record Type Name (API name) is used for the partner record type?",
+    "options": [
+     "Partner_Account",
+     "Partner Account",
+     "PartnerAccount__c",
+     "Partner-Account"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The name is `Partner_Account`. API names use underscores instead of spaces."
+   },
+   {
+    "question": "Which page layout is assigned to both new record types?",
+    "options": [
+     "Account Layout",
+     "Contact Layout",
+     "Opportunity Layout",
+     "A new blank layout"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Both use Apply one layout to all profiles with `Account Layout` selected."
+   },
+   {
+    "question": "How do you select all Industry values and then keep only Consulting and Education for Partner Account?",
+    "options": [
+     "Shift-select first and last values, Ctrl/Command-click Consulting and Education to deselect them, then click Remove",
+     "Ctrl-click Consulting and Education, then click Remove",
+     "Delete the Industry field",
+     "Click Save without changes"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Shift selects the whole range. Deselecting Consulting and Education means Remove takes out everything else."
+   },
+   {
+    "question": "Why do you deselect the checkbox in the Make Available column header for Customer Account?",
+    "options": [
+     "To clear all pre-selected profiles before choosing only the required ones",
+     "To make the record type inactive",
+     "To delete the Master record type",
+     "To apply a different page layout"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Deselecting the header clears every profile so you can select just Sales User and System Administrator."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

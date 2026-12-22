@@ -1,0 +1,214 @@
+{
+ "guide": {
+  "overview": "This unit introduces permission set groups. A permission set group bundles permission sets based on a job function, so you can assign one group to a user instead of many individual permission sets. The unit explains the benefits (simpler assignment while keeping least privilege), how groups help with managed package development, and how permissions in a group are recalculated when its permission sets change. The unit ends with a challenge worth 100 points, and the next unit has you create a group and assign it to users.",
+  "key_learnings": [
+   {
+    "heading": "The basics of permission set groups",
+    "points": [
+     "A permission set group bundles permission sets together based on a job function.",
+     "A permission set group includes all permissions in the permission sets it contains.",
+     "A permission set can be included in more than one permission set group.",
+     "Groups help simplify permission set management, because permission sets can multiply quickly, while still following the principle of least privilege.",
+     "Permissions are granted to users based on the tasks they perform in their job functions."
+    ]
+   },
+   {
+    "heading": "Benefits and use case: Price Surveys",
+    "points": [
+     "Example: users under VP E.J. Agarwal need to create, edit and delete surveys; create and customize list views and reports; and create and edit price books.",
+     "Option 1, one big permission set with all permissions, is discouraged because permission sets should stay fairly limited.",
+     "Option 2, assigning users individually to many task-specific permission sets, is messy and hard to manage.",
+     "Better option: create one `Price Surveys` permission set group that contains the needed permission sets, then assign the group to users. The users have different job titles (Consultant, Sales Manager, Sales Service Director), but all get the same group.",
+     "Team changes, such as a contractor replacing a consultant or new hires, are handled by assigning the same group.",
+     "The individual permission sets in a group can also be used outside the group.",
+     "You can create a new permission set for a group, but limit it to a few related tasks."
+    ]
+   },
+   {
+    "heading": "Permission set groups in package development",
+    "points": [
+     "If you subscribe to an app that has permission set groups, you can add managed permission sets to your local group.",
+     "You can also add a local permission set to a managed group.",
+     "This lets you receive permission changes in a package upgrade while users keep the access they need.",
+     "Muting is a feature that helps when you work with managed packages. A later unit covers it in detail."
+    ]
+   },
+   {
+    "heading": "Calculating permissions in a group",
+    "points": [
+     "Example group `Price Surveys` has three permission sets: Survey Creator Standard Permission Set, a custom permission set for list views and reports access, and a custom permission set for price book access.",
+     "Changing a permission set, for example adding delete permission on price books, starts a recalculation. The recalculation propagates the change to every permission set group that contains that permission set.",
+     "Changes that trigger a recalculation are changing existing permission sets, adding permission sets to the group, and removing permission sets from the group.",
+     "While a group recalculates, assigned users keep the permissions from the last completed recalculation.",
+     "The Status column in the Permission Set Groups list view shows the group status: Updated, Outdated, Updating or Failed.",
+     "When you update a permission set, review the business requirements of all users assigned to that permission set and to related permission set groups."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Permission set group",
+    "definition": "A bundle of permission sets based on a job function. It includes all permissions from the permission sets it contains."
+   },
+   {
+    "term": "Permission set",
+    "definition": "A collection of settings and permissions that gives users access to specific tools and functions. It should stay limited to a few related tasks."
+   },
+   {
+    "term": "Principle of least privilege",
+    "definition": "Users get only the permissions they need to do their work."
+   },
+   {
+    "term": "Recalculation",
+    "definition": "The process that propagates a permission set change through the permission set groups that contain that permission set."
+   },
+   {
+    "term": "Status (permission set group)",
+    "definition": "Shows the state of a group's calculation. Valid values are Updated, Outdated, Updating and Failed."
+   },
+   {
+    "term": "Muting",
+    "definition": "A function that helps when working with managed packages. It is covered in a later unit."
+   },
+   {
+    "term": "Managed permission set",
+    "definition": "A permission set that comes from a managed package. A subscriber can add it to a local group."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can state what a permission set group is.",
+   "I can describe the Price Surveys use case and why a group beats one large permission set or many individual assignments.",
+   "I can explain that a permission set can belong to multiple groups.",
+   "I can explain how managed and local permission sets can be combined in groups.",
+   "I can name the changes that trigger a recalculation.",
+   "I know that users keep the last calculated permissions while a group recalculates.",
+   "I can list the four group statuses: Updated, Outdated, Updating and Failed."
+  ],
+  "quiz": [
+   {
+    "question": "What is a permission set group?",
+    "options": [
+     "A group of permissions in a permission set used for job functions",
+     "A group of permission sets bundled together based on job function",
+     "A permission set for Chatter group users",
+     "A set of permissions and profiles"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A permission set group bundles permission sets together based on a job function. It is a group of permission sets, not a group of permissions inside one set. It is unrelated to Chatter groups and does not include profiles."
+   },
+   {
+    "question": "What are the benefits of using permission set groups?",
+    "options": [
+     "Simplified user assignments of permissions based on job functions",
+     "Automatic assignment of permissions to users",
+     "Improved user group collaboration",
+     "Ability to grant more permissions than what users need to perform their work"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Groups simplify assigning permissions by job function while keeping least privilege. They do not assign permissions automatically, they are not about collaboration, and they do not exist to over-grant access."
+   },
+   {
+    "question": "Can a single permission set be included in more than one permission set group?",
+    "options": [
+     "Yes",
+     "No, only one group at a time"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "A permission set can be included in more than one permission set group. It can also be used outside any group."
+   },
+   {
+    "question": "Which changes trigger a recalculation of a permission set group? Select all that apply.",
+    "options": [
+     "Changing an existing permission set in the group",
+     "Adding a permission set to the group",
+     "Removing a permission set from the group",
+     "Viewing the group's list view"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Changing, adding or removing permission sets triggers a recalculation. Viewing a list view changes nothing."
+   },
+   {
+    "question": "While a permission set group is recalculating, what permissions do assigned users have?",
+    "options": [
+     "No permissions",
+     "Permissions as of the last completed recalculation",
+     "Only the new permissions",
+     "All permissions in the org"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Assigned users keep the permissions from the last completed recalculation until the new one finishes."
+   },
+   {
+    "question": "Which are valid permission set group statuses? Select all that apply.",
+    "options": [
+     "Updated",
+     "Outdated",
+     "Updating",
+     "Failed",
+     "Deleted"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "The valid statuses are Updated, Outdated, Updating and Failed. Deleted is not a status."
+   },
+   {
+    "question": "You subscribe to a managed package app that has permission set groups. What can you do?",
+    "options": [
+     "Add managed permission sets to your local group, or add a local permission set to a managed group",
+     "Nothing, managed groups cannot be touched",
+     "Only edit the managed permission sets directly",
+     "Convert the managed group into a profile"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Both options are supported. This lets you receive package upgrade changes while users keep the access they need."
+   },
+   {
+    "question": "Many users do price survey work but have different job titles. What is the recommended approach?",
+    "options": [
+     "Create one large permission set with every permission",
+     "Assign each user to many individual task permission sets",
+     "Create a `Price Surveys` permission set group and assign it to the users",
+     "Give them all the same profile with extra permissions"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "A single group around the job function makes assignment easy and scales as the team changes. A large permission set goes against keeping permission sets limited, and individual assignment is messy."
+   },
+   {
+    "question": "You add delete permission to a permission set used in a permission set group. What happens?",
+    "options": [
+     "Nothing until you reassign users",
+     "A recalculation propagates the change to the groups containing that permission set",
+     "The permission set is removed from the group",
+     "The group is deleted"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Changing a permission set starts a recalculation that propagates the change to the groups containing it. You should also review the business requirements of all users affected."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

@@ -1,0 +1,241 @@
+{
+ "guide": {
+  "overview": "This unit walks you through starting a new approval process on the Opportunity object by using the Standard Setup Wizard in Setup. Your org is already prepared: key users, custom fields and email templates exist. You set the entry criteria (a Discount Percentage condition), choose how approvers are determined (the Opportunity Owner's manager), set record editability, choose the fields shown on the approval request page, and define who can submit. You then save and go to the approval detail page. You add initial submission actions in the next step. The unit takes about 15 minutes and ends with a hands-on challenge worth 100 points. The scraped text leaves out two values: the Process Name and the Discount Percentage threshold. Use the values shown in the live project for those.",
+  "key_learnings": [
+   {
+    "heading": "Starting the process",
+    "points": [
+     "In Setup, enter `Approval Processes` in Quick Find and select Approval Processes.",
+     "In the Manage Approval Process For picklist, select `Opportunity`.",
+     "In the Create New Approval Process picklist, select Use Standard Setup Wizard.",
+     "Step 1 asks for Process Name, Unique Name and Description. The Unique Name auto-populates from the Process Name. The Description is `Automates opportunity discount approvals`. Click Next."
+    ]
+   },
+   {
+    "heading": "Step 2: Entry criteria",
+    "points": [
+     "In the Use this approval process if the following picklist, select criteria are met.",
+     "The criteria row uses the field `Opportunity: Discount Percentage` with the operator greater than and a threshold value. The threshold is given in the live project.",
+     "Only opportunities that meet the criteria enter the approval process. Click Next."
+    ]
+   },
+   {
+    "heading": "Step 3: Approver and editability",
+    "points": [
+     "Set Next Automated Approver Determined By to Manager.",
+     "Select Use Approver Field of Opportunity Owner.",
+     "Set Record Editability Properties to Administrators ONLY can edit records during the approval process. This locks the record for non-admins while it awaits approval.",
+     "Click Next."
+    ]
+   },
+   {
+    "heading": "Step 4: Email template",
+    "points": [
+     "Leave the Approval Assignment Email Template field blank in Step 4.",
+     "Click Next."
+    ]
+   },
+   {
+    "heading": "Step 5: Approval page fields",
+    "points": [
+     "Selected Fields for the approval request page: Opportunity Name, Opportunity Owner, Amount and Discount Percentage.",
+     "Select Display approval history information in addition to the fields selected above.",
+     "Keep the recommended option, Allow approvers to access the approval page only from within the Salesforce application.",
+     "If you let approvers use the approval page from a wireless-enabled mobile device, you cannot create approval steps that let users manually choose the approver."
+    ]
+   },
+   {
+    "heading": "Step 6: Submitters and finishing",
+    "points": [
+     "Set Submitter Type to Owner and Allowed Submitters to Opportunity Owner.",
+     "Deselect Allow submitters to recall approval requests.",
+     "Click Save.",
+     "On the What Would You Like To Do Now? page, select I'll do this later, take me to the approval detail page to review what I've just created, then click Go!.",
+     "The next step in the project is to specify initial submission actions."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Approval process",
+    "definition": "An automated process that defines the steps and approvers a record must go through to be approved. Here it is used for opportunity discounts."
+   },
+   {
+    "term": "Standard Setup Wizard",
+    "definition": "The guided, step-by-step option for creating an approval process. It is chosen from the Create New Approval Process picklist."
+   },
+   {
+    "term": "Entry criteria",
+    "definition": "Conditions a record must meet to enter the approval process. Here, `Opportunity: Discount Percentage` is greater than a set value."
+   },
+   {
+    "term": "Next Automated Approver Determined By",
+    "definition": "The setting that decides who approves automatically. Here it is set to Manager, using the Opportunity Owner's approver (manager) field."
+   },
+   {
+    "term": "Record Editability Properties",
+    "definition": "Setting that controls who can edit a record while it is in approval. Here, administrators only."
+   },
+   {
+    "term": "Approval Assignment Email Template",
+    "definition": "The template for the email sent to approvers when a request is assigned. It is left blank in this unit."
+   },
+   {
+    "term": "Allowed Submitters",
+    "definition": "The users or roles who can submit a record for approval. Here, the Opportunity Owner."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can find Approval Processes in Setup and select Opportunity.",
+   "I can pick Use Standard Setup Wizard.",
+   "I know the description text and that the Unique Name auto-populates.",
+   "I can set the entry criteria on `Opportunity: Discount Percentage` using greater than.",
+   "I know the approver is set to Manager, with the Opportunity Owner approver field used.",
+   "I know editability is Administrators ONLY.",
+   "I know to leave the Approval Assignment Email Template blank.",
+   "I can list the four fields on the approval page and the display-history option.",
+   "I know the Step 6 submitter settings and that recall is deselected.",
+   "I know to choose I'll do this later and then click Go!."
+  ],
+  "quiz": [
+   {
+    "question": "Where do you begin creating the approval process in Salesforce?",
+    "options": [
+     "Setup > Approval Processes, with Manage Approval Process For set to Opportunity",
+     "Setup > Flows",
+     "App Launcher > Opportunities > New",
+     "Setup > Email Templates"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "You enter Approval Processes in Quick Find in Setup, then pick Opportunity in the Manage Approval Process For picklist. Flows and email templates are separate features."
+   },
+   {
+    "question": "Which option do you choose from Create New Approval Process?",
+    "options": [
+     "Use Jump Start Wizard",
+     "Use Standard Setup Wizard",
+     "Use Flow Builder",
+     "Import from Change Set"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The project uses the Standard Setup Wizard, which has the step-by-step screens covered in this unit. The Jump Start Wizard is a different, shortened option."
+   },
+   {
+    "question": "Which field is used in the entry criteria?",
+    "options": [
+     "Opportunity: Amount",
+     "Opportunity: Stage",
+     "Opportunity: Discount Percentage",
+     "Opportunity: Close Date"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The criteria use `Opportunity: Discount Percentage` with the operator greater than."
+   },
+   {
+    "question": "How is the next automated approver determined in this process?",
+    "options": [
+     "Queue",
+     "Manager, using the Approver Field of Opportunity Owner",
+     "A manually chosen user",
+     "A public group"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The next automated approver is determined by Manager, and Use Approver Field of Opportunity Owner is selected."
+   },
+   {
+    "question": "What is the Record Editability Property for this process?",
+    "options": [
+     "Administrators OR the current approver can edit records",
+     "Administrators ONLY can edit records during the approval process",
+     "Anyone with edit access can edit",
+     "Nobody can edit"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The project selects Administrators ONLY can edit records during the approval process."
+   },
+   {
+    "question": "What should you do with the Approval Assignment Email Template field in Step 4?",
+    "options": [
+     "Select the discount template",
+     "Leave it blank",
+     "Select a Visualforce template",
+     "Enter the template's API name"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The instructions say to leave the Approval Assignment Email Template field blank."
+   },
+   {
+    "question": "Which fields are selected for display on the approval request page? Select all that apply.",
+    "options": [
+     "Opportunity Name",
+     "Opportunity Owner",
+     "Amount",
+     "Discount Percentage"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "All four fields are selected: Opportunity Name, Opportunity Owner, Amount and Discount Percentage."
+   },
+   {
+    "question": "Why keep the recommended option that lets approvers access the approval page only from within Salesforce?",
+    "options": [
+     "Mobile access is not available in Salesforce",
+     "If mobile access is enabled, you can't create approval steps that let users manually choose the approver",
+     "It is required to save the process",
+     "It makes emails send faster"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Per the note, allowing wireless-enabled mobile access blocks later approval steps that let users manually choose the approver. The other claims are false."
+   },
+   {
+    "question": "Which Step 6 settings are used? Select all that apply.",
+    "options": [
+     "Submitter Type: Owner",
+     "Allowed Submitters: Opportunity Owner",
+     "Allow submitters to recall approval requests: selected",
+     "Allow submitters to recall approval requests: deselected"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "Submitter Type is Owner, Allowed Submitters is Opportunity Owner, and the recall option is deselected."
+   },
+   {
+    "question": "After clicking Save, what do you select on the What Would You Like To Do Now? page?",
+    "options": [
+     "Go to the approval step wizard now",
+     "Activate the process",
+     "I'll do this later, take me to the approval detail page to review what I've just created",
+     "Clone the process"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "You choose to do the rest later and go to the approval detail page, then click Go!. The initial submission actions come in the next step."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

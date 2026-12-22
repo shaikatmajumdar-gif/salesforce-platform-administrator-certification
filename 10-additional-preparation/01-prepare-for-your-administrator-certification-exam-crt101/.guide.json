@@ -1,0 +1,269 @@
+{
+ "guide": {
+  "overview": "This unit is the course page for CRT101, Prepare for your Administrator Certification Exam. It is a 1-day instructor-led certification prep course for people who are actively preparing to become a Salesforce Certified Administrator. It does not teach new features from scratch. It reviews the exam objectives, discusses the product features and functionality the exam covers, and has you answer practice questions to check your readiness. The course covers six areas: configuration and setup, Object Manager and Lightning App Builder, sales, marketing, service and support applications, productivity and collaboration, data and analytics management, and workflow and process automation. It ends with a practice exam. It includes a voucher for the Salesforce Administrator certification exam. Learners should already have at least six months of experience administering Salesforce and feel comfortable with all the concepts in the Salesforce Certified Administrator Exam Guide. The source gives no exam details such as question counts, passing score or weightings, so check the official Exam Guide for those.",
+  "key_learnings": [
+   {
+    "heading": "Purpose and format of the course",
+    "points": [
+     "The course boosts exam readiness and confidence for becoming a Salesforce Certified Administrator.",
+     "It is a 1-day instructor-led certification prep course.",
+     "It reinforces knowledge of Salesforce features and functionality by reviewing exam objectives, then testing you with practice questions.",
+     "The course includes a voucher for the Salesforce Administrator certification exam.",
+     "An on-demand version, also titled Prepare for your Administrator Certification Exam, is listed under related training and is shown as 1.5 hours."
+    ]
+   },
+   {
+    "heading": "Who should take it",
+    "points": [
+     "Anyone who is actively preparing to earn the Administrator credential.",
+     "Learners should have at least six months of experience administering Salesforce.",
+     "Learners should feel comfortable with all the concepts covered in the Salesforce Certified Administrator Exam Guide.",
+     "If you are new to administration, the related instructor-led course Essentials for New Platform System Administrators (ADX201, 5 days) teaches how to administer custom Salesforce solutions using key platform features and functionality."
+    ]
+   },
+   {
+    "heading": "Learning objectives",
+    "points": [
+     "Recall exam objectives.",
+     "Discuss product features and functionality covered on the exam.",
+     "Assess your exam readiness by answering practice questions."
+    ]
+   },
+   {
+    "heading": "Configuration and Setup",
+    "points": [
+     "Assign Company Settings.",
+     "Configure and Manage Users.",
+     "Adjust Security Controls."
+    ]
+   },
+   {
+    "heading": "Object Manager and Lightning App Builder",
+    "points": [
+     "Recognize Object Architecture and Relationships.",
+     "Customize the App."
+    ]
+   },
+   {
+    "heading": "Sales, Marketing, Service, and Support Applications",
+    "points": [
+     "Conduct Campaign Management.",
+     "Assess Sales Productivity.",
+     "Automate Case Management."
+    ]
+   },
+   {
+    "heading": "Productivity and Collaboration",
+    "points": [
+     "Describe Productivity and Collaboration Tools."
+    ]
+   },
+   {
+    "heading": "Data and Analytics Management",
+    "points": [
+     "Harness Data Management Tools.",
+     "Build Reports and Dashboards."
+    ]
+   },
+   {
+    "heading": "Workflow and Process Automation",
+    "points": [
+     "Define Workflow.",
+     "Understand Salesforce Flow.",
+     "Follow Approval Processes."
+    ]
+   },
+   {
+    "heading": "Practice Exam",
+    "points": [
+     "The course closes with a Practice Exam so you can assess your readiness before sitting the real certification exam."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "CRT101",
+    "definition": "The course code for Prepare for your Administrator Certification Exam, a 1-day instructor-led certification prep course."
+   },
+   {
+    "term": "ADX201",
+    "definition": "Essentials for New Platform System Administrators, a related 5-day instructor-led course on administering custom Salesforce solutions using key platform features and functionality."
+   },
+   {
+    "term": "Salesforce Certified Administrator Exam Guide",
+    "definition": "The official guide to the exam objectives. Learners should feel comfortable with all the concepts it covers before taking CRT101."
+   },
+   {
+    "term": "Exam voucher",
+    "definition": "A voucher for the Salesforce Administrator certification exam, included with this course."
+   },
+   {
+    "term": "Object Manager",
+    "definition": "The Setup area for working with object architecture and relationships. This is a main exam topic area."
+   },
+   {
+    "term": "Lightning App Builder",
+    "definition": "The tool for customizing the app. It is grouped with Object Manager in the course."
+   },
+   {
+    "term": "Salesforce Flow",
+    "definition": "The automation tool covered under Workflow and Process Automation."
+   },
+   {
+    "term": "Approval Process",
+    "definition": "A workflow and process automation topic: Follow Approval Processes."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can state that CRT101 is a 1-day instructor-led certification prep course that includes an exam voucher.",
+   "I know the recommended prerequisite: at least six months of Salesforce administration experience and familiarity with the Exam Guide.",
+   "I can recall the three learning outcomes: recall objectives, discuss features, assess readiness with practice questions.",
+   "I can list the six topic areas: Configuration and Setup, Object Manager and Lightning App Builder, Sales, Marketing, Service, and Support Applications, Productivity and Collaboration, Data and Analytics Management, and Workflow and Process Automation.",
+   "I can name the lessons under each topic area.",
+   "I know the course ends with a Practice Exam.",
+   "I know ADX201 is the related 5-day course for new platform system administrators.",
+   "I know to check the official Exam Guide for exam details the course page does not give."
+  ],
+  "quiz": [
+   {
+    "question": "What is the minimum administering experience recommended for learners taking CRT101?",
+    "options": [
+     "No experience is needed",
+     "At least six months",
+     "At least two years",
+     "At least five years"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The course says students should have at least six months of experience administering Salesforce. It is a review course, not an introduction."
+   },
+   {
+    "question": "What is the format and length of the CRT101 instructor-led course?",
+    "options": [
+     "A 5-day instructor-led course",
+     "A 1-day instructor-led course",
+     "A self-paced 1-week course",
+     "A 2-day virtual lab"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "CRT101 is a 1-day instructor-led certification prep course. The 5-day course is ADX201, a different course."
+   },
+   {
+    "question": "Which of the following is included with the CRT101 course?",
+    "options": [
+     "A voucher for the Salesforce Administrator certification exam",
+     "A guaranteed pass",
+     "Six months of sandbox access",
+     "A Developer certification voucher"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The course notes that it includes a voucher for the Salesforce Administrator certification exam. It does not promise a pass or any other benefit."
+   },
+   {
+    "question": "Which of the following are stated learning outcomes of the course? (Select all that apply.)",
+    "options": [
+     "Recall exam objectives",
+     "Discuss product features and functionality covered on the exam",
+     "Assess your exam readiness by answering practice questions",
+     "Build a managed package for AppExchange"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The three outcomes are recalling exam objectives, discussing features and functionality covered on the exam, and assessing readiness with practice questions. Building managed packages is not mentioned."
+   },
+   {
+    "question": "Under which topic area does Build Reports and Dashboards fall?",
+    "options": [
+     "Configuration and Setup",
+     "Productivity and Collaboration",
+     "Data and Analytics Management",
+     "Workflow and Process Automation"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Data and Analytics Management contains Harness Data Management Tools and Build Reports and Dashboards."
+   },
+   {
+    "question": "Which topics are covered under Workflow and Process Automation? (Select all that apply.)",
+    "options": [
+     "Define Workflow",
+     "Understand Salesforce Flow",
+     "Follow Approval Processes",
+     "Conduct Campaign Management"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Workflow and Process Automation covers Define Workflow, Understand Salesforce Flow and Follow Approval Processes. Campaign management belongs to the sales, marketing, service and support applications area."
+   },
+   {
+    "question": "Which topic area includes Conduct Campaign Management, Assess Sales Productivity and Automate Case Management?",
+    "options": [
+     "Sales, Marketing, Service, and Support Applications",
+     "Object Manager and Lightning App Builder",
+     "Configuration and Setup",
+     "Data and Analytics Management"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "These three lessons are grouped under Sales, Marketing, Service, and Support Applications."
+   },
+   {
+    "question": "Which topic area includes Recognize Object Architecture and Relationships and Customize the App?",
+    "options": [
+     "Productivity and Collaboration",
+     "Object Manager and Lightning App Builder",
+     "Configuration and Setup",
+     "Workflow and Process Automation"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Both lessons are listed under Object Manager and Lightning App Builder."
+   },
+   {
+    "question": "Which topics are covered under Configuration and Setup? (Select all that apply.)",
+    "options": [
+     "Assign Company Settings",
+     "Configure and Manage Users",
+     "Adjust Security Controls",
+     "Build Reports and Dashboards"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Configuration and Setup includes company settings, user configuration and management, and security controls. Reports and dashboards are under Data and Analytics Management."
+   },
+   {
+    "question": "A learner has never administered Salesforce and wants a thorough introduction to platform administration. Which related course in the source fits best?",
+    "options": [
+     "CRT101 only",
+     "Essentials for New Platform System Administrators (ADX201)",
+     "The Practice Exam alone",
+     "None of the listed courses"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "ADX201 is the 5-day instructor-led course that teaches how to administer custom Salesforce solutions using key platform features. CRT101 assumes six months of existing experience."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

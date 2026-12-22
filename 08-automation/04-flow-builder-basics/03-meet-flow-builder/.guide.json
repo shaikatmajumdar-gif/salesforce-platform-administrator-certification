@@ -1,0 +1,272 @@
+{
+ "guide": {
+  "overview": "This unit introduces Flow Builder, the tool for building flows in Salesforce. It covers how to open Flow Builder, the parts of its interface (toolbox, canvas, button bar), the three building blocks of a flow (elements, connectors, resources), the three categories of elements (interaction, data, logic), useful keyboard shortcuts, and why you should plan a business process before automating it.",
+  "key_learnings": [
+   {
+    "heading": "Opening Flow Builder",
+    "points": [
+     "Click the App Launcher, enter `auto` in the Search apps and items box, select Automation, then click New in the Flows panel.",
+     "The New Automation window lists the types of flows you can create. Under Frequently Used, select a flow type to open Flow Builder."
+    ]
+   },
+   {
+    "heading": "Flow Builder user interface",
+    "points": [
+     "Toolbox: lists the elements and resources you've built in your flow. You can also create resources such as variables, formulas, and choices here.",
+     "Canvas: the working area where you add elements. Adding elements builds a visual diagram of the flow.",
+     "Button bar: shows whether the flow is active, how long ago it was saved, and whether it has warnings or errors.",
+     "Button bar controls: show or hide the Toolbox, Select Elements (select several elements to copy them elsewhere), Undo and Redo, show or hide the Errors and Warnings pane, and open Version Properties (rename the version and configure how it runs).",
+     "Auto-Layout/Free-Form chooses the layout style. Auto-Layout is recommended whenever possible because it has additional features.",
+     "View Tests is available on record-triggered flows. It creates test scenarios that run automatically when the flow runs, confirm the flow works as intended, and show custom error messages when it doesn't.",
+     "Save and Save As New Version save your work. Activate makes the current version the one users encounter. A flow can have several versions, and you can activate any one of them, even if it isn't the most recent.",
+     "Run runs the most recent saved version of the open flow. Unsaved changes aren't included.",
+     "Debug tests the most recent saved version by feeding it sample data and reviewing what it does."
+    ]
+   },
+   {
+    "heading": "Flow building blocks",
+    "points": [
+     "Flows use three building blocks: elements, connectors, and resources.",
+     "Elements are nodes on the canvas that make things happen.",
+     "Connectors are lines on the canvas that define the path the flow takes and tell it which element to execute next.",
+     "Resources are containers that don't appear on the canvas but are referenced by elements. Each holds a value or a formula that resolves to a value. For example, a flow can find an account's ID, store it in a variable, and later use that variable to choose which account to update."
+    ]
+   },
+   {
+    "heading": "Element categories",
+    "points": [
+     "Interaction elements interact with users. Data elements interact with Salesforce data. Logic elements interact with the flow itself.",
+     "Interaction: the Screen element displays data to users or collects information, using standard components such as text, images, text entry, radio buttons, dropdowns, and file upload. You can add third-party or custom components.",
+     "Interaction: the Action element reaches out to users, associates, customers, and external systems. It can create Chatter posts, send emails, submit records for approval, send mobile notifications, and push outbound messages. Developers can build custom actions in Apex.",
+     "Interaction: the Subflow element calls an autolaunched flow from another flow. It interacts with other flows, not users.",
+     "Data elements look up, create, update, and delete Salesforce records, one at a time or many at once.",
+     "Logic elements evaluate and manipulate data. They can create multiple paths with criteria, update temporary data for later use, create loops over groups of data, pause the flow until a specified time, and change the contents or order of a collection.",
+     "Logic operates only inside the flow. Data changed by logic elements is available only until the flow finishes. To keep data afterward, use a data element or an action that sends it to an external system."
+    ]
+   },
+   {
+    "heading": "Connectors and resources",
+    "points": [
+     "Most of the time the flow follows connectors from one element to the next. Other connector types send the flow down different paths in certain circumstances; other Flow badges cover them.",
+     "You can create resources as needed, but many elements create them for you.",
+     "A resource can store a single value, a formula, a formatted block of text, a whole record with all its values, or a collection of records. Variables are the most common type of resource."
+    ]
+   },
+   {
+    "heading": "Keyboard shortcuts",
+    "points": [
+     "Move the canvas: arrow keys.",
+     "Zoom in: `CTRL+Alt+=` or `CTRL+Mouse Wheel Up` on Windows, and `Command+Option+=` or `Command+Mouse Wheel Up` on Mac.",
+     "Zoom out: `CTRL+Alt+-` or `CTRL+Mouse Wheel Down` on Windows, and `Command+Option+-` or `Command+Mouse Wheel Down` on Mac.",
+     "Zoom to fit: `CTRL+Alt+1` on Windows, `Command+Option+1` on Mac. Reset zoom: `CTRL+Alt+0` on Windows, `Command+Option+0` on Mac.",
+     "Switch focus to another panel: `F6`.",
+     "Undo: `CTRL+Z` or `Command+Z`. Redo: `CTRL+Y` or `Command+Y`. Save as: `Shift+CTRL+S` or `Shift+Command+S`."
+    ]
+   },
+   {
+    "heading": "Plan out the flow",
+    "points": [
+     "Plan the business process before automating it. Planning helps you spot problems early, identify extra resources you need, and possibly switch to a different solution before you're too deep.",
+     "Example plan: Screen collects the contact's first name, last name, and account, and asks what to do if a match exists (Interaction). Get Records looks for a matching contact (Data). A Decision checks whether a match was found (Logic). Create Records creates the contact if there's no match (Data). Update Records updates it if there is a match (Data). An Action confirms what happened in Chatter (Interaction). A final Screen confirms the flow is done (Interaction)."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Flow Builder",
+    "definition": "The Salesforce tool for building flows, reached through App Launcher > Automation > New."
+   },
+   {
+    "term": "Toolbox",
+    "definition": "The panel listing the elements and resources in your flow, where you can also create resources."
+   },
+   {
+    "term": "Canvas",
+    "definition": "The working area where you add elements to build a visual diagram of the flow."
+   },
+   {
+    "term": "Button bar",
+    "definition": "The bar showing flow status and holding controls such as Save, Activate, Run, and Debug."
+   },
+   {
+    "term": "Element",
+    "definition": "A node on the canvas that makes something happen. Elements are interaction, data, or logic."
+   },
+   {
+    "term": "Connector",
+    "definition": "A line on the canvas that defines the path of the flow and tells it which element to execute next."
+   },
+   {
+    "term": "Resource",
+    "definition": "A container, not shown on the canvas, that holds a value, formula, text, record, or collection and is referenced by elements."
+   },
+   {
+    "term": "Screen element",
+    "definition": "An interaction element that displays information to users or collects input."
+   },
+   {
+    "term": "Action element",
+    "definition": "An interaction element that does things such as send emails, post to Chatter, submit for approval, send notifications, or push outbound messages."
+   },
+   {
+    "term": "Subflow element",
+    "definition": "An element that calls an autolaunched flow from another flow."
+   },
+   {
+    "term": "Debug",
+    "definition": "Tests the most recent saved version of the flow with sample data."
+   },
+   {
+    "term": "Activate",
+    "definition": "Makes a chosen version of a flow the version users encounter."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can describe how to open Flow Builder from the App Launcher.",
+   "I can name the toolbox, canvas, and button bar and say what each does.",
+   "I can explain the difference between Run and Debug.",
+   "I can name the three flow building blocks and what each does.",
+   "I can list the three element categories and give examples of each.",
+   "I know that logic changes last only while the flow runs.",
+   "I can name the zoom, undo, redo, and save-as keyboard shortcuts.",
+   "I can explain why you plan a process before building a flow."
+  ],
+  "quiz": [
+   {
+    "question": "What does a flow connector do?",
+    "options": [
+     "It tells Salesforce which flow to start next.",
+     "It tells the flow which resource to create next.",
+     "It tells the flow which element to execute next.",
+     "It tells the flow which external database to connect to."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Connectors are lines on the canvas that define the path the flow takes and tell it which element to execute next. They don't start other flows, create resources, or connect to databases."
+   },
+   {
+    "question": "Which flow element can send an email?",
+    "options": [
+     "Send Email",
+     "Action",
+     "Subflow",
+     "Screen"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Action element can send emails, along with Chatter posts, approval submissions, mobile notifications, and outbound messages. There's no 'Send Email' element. Subflow calls another flow, and Screen displays or collects information."
+   },
+   {
+    "question": "What are the three building blocks of a flow?",
+    "options": [
+     "Elements, connectors, and resources",
+     "Screens, actions, and variables",
+     "Toolbox, canvas, and button bar",
+     "Interaction, data, and logic"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Flows use elements, connectors, and resources. The toolbox, canvas, and button bar are parts of the interface, and interaction, data, and logic are the element categories."
+   },
+   {
+    "question": "Which element category interacts with the flow itself, for example by creating decision paths or loops?",
+    "options": [
+     "Interaction",
+     "Data",
+     "Logic",
+     "Resource"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Logic elements evaluate and manipulate data inside the flow, with paths, loops, and pauses. Interaction elements work with users and data elements work with Salesforce records. Resources aren't an element category."
+   },
+   {
+    "question": "Which of the following are data elements' capabilities?",
+    "options": [
+     "Look up Salesforce records",
+     "Create Salesforce records",
+     "Update and delete Salesforce records",
+     "Display radio buttons to users"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Data elements look up, create, update, and delete records. Displaying radio buttons is a job for the Screen element, which is an interaction element."
+   },
+   {
+    "question": "What does the Debug button do?",
+    "options": [
+     "Runs the flow with unsaved changes included",
+     "Activates the current version",
+     "Tests the most recent saved version with sample data and shows what it does",
+     "Deletes errors from the flow"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Debug tests the most recent saved version by feeding it sample data so you can review its behavior. Unsaved changes aren't included, and it doesn't activate the flow or fix errors."
+   },
+   {
+    "question": "Data changed by a logic element is available when?",
+    "options": [
+     "Permanently in the Salesforce database",
+     "Only until the flow finishes running",
+     "Only on the canvas",
+     "Until the next version is activated"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Logic operates only in the flow, so its results are available only until the flow finishes. To keep data you need a data element or an action that sends it to an external system."
+   },
+   {
+    "question": "Which element lets one flow call an autolaunched flow?",
+    "options": [
+     "Screen",
+     "Action",
+     "Subflow",
+     "Decision"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The Subflow element calls an autolaunched flow from another flow. It interacts with other flows rather than users."
+   },
+   {
+    "question": "Which layout style does Salesforce recommend in Flow Builder whenever possible?",
+    "options": [
+     "Free-Form",
+     "Auto-Layout",
+     "Tabular",
+     "Toolbox"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Auto-Layout is recommended because it has additional features, and the examples in the badge use it."
+   },
+   {
+    "question": "In the planning example, which element type is used to look for a matching contact record?",
+    "options": [
+     "Interaction (Screen)",
+     "Data (Get Records)",
+     "Logic (Decision)",
+     "Interaction (Action)"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Get Records is a data element that looks up Salesforce records. The Decision then checks whether a match was found."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

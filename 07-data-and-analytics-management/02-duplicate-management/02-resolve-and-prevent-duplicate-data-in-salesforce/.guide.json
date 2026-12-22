@@ -1,0 +1,239 @@
+{
+ "guide": {
+  "overview": "This unit explains how Salesforce keeps sales data free of duplicates using two complementary tools that you manage in Setup. Matching rules identify potential duplicates. Duplicate rules decide what happens when one is found: allow with a warning, or block. You learn what standard matching rules compare, how to activate them, how to build a custom matching rule for contacts with fuzzy Mailing Street matching, how to pair it with a duplicate rule that blocks duplicates, and how to build custom report types on Duplicate Record Items so managers can see duplicates that reps created after bypassing warnings. The unit ends with a hands-on challenge to create a Contact matching rule.",
+  "key_learnings": [
+   {
+    "heading": "Matching rules vs. duplicate rules",
+    "points": [
+     "Matching rules and duplicate rules work together to give sales teams duplicate-free data. Before reps save new and updated records, they get warnings of potential duplicates.",
+     "Both kinds of rules are managed in Setup.",
+     "Matching rules identify potential duplicates by comparing records.",
+     "Duplicate rules determine what to do with potential duplicates. The admin chooses whether to block reps from creating duplicates or to allow it, usually with a warning.",
+     "An active matching rule does nothing until it is paired with a duplicate rule."
+    ]
+   },
+   {
+    "heading": "Standard matching rules",
+    "points": [
+     "Standard matching rules are built to return the best possible set of match candidates for business accounts, contacts, leads, and person accounts.",
+     "First Name uses these algorithms: Exact, Initials, Jaro-Winkler Distance, Metaphone 3, and Name Variant. If both First Name and Last Name have values, they are transposed to catch data entry mistakes. For example, Luis Antonio is also evaluated as Antonio Luis.",
+     "Title uses these algorithms: Acronym, Exact, and Kullback-Leibler Distance. It considers acronyms and full titles, so VP matches Vice President.",
+     "Mailing Street uses Edit Distance and Exact. The address is split into sections, each with its own method and weight: Street Name (Edit Distance, 50%), Street Number (Exact, 20%), Street Suffix (Exact, 15%), and Suite Number (Exact, 15%). The section scores are combined into one field score. This works best with North American data.",
+     "Example: 123 Market St, Ste 100 and 123 Market Dr, Ste 300 match only on street number and street name. The field scores 70 out of a possible 80, and this comparison isn't a match.",
+     "You can customize matching rules. For example, a custom rule can add fuzzy matching for phone numbers so a number with a country code matches one without."
+    ]
+   },
+   {
+    "heading": "Activate a matching rule",
+    "points": [
+     "Standard matching rules are provided. If your org was established for Winter '15 or earlier, you must activate the standard rules you want to use.",
+     "From Setup, enter Matching Rules in Quick Find, select Matching Rules, and click Activate next to the rules you want, such as the account and lead rules in Maria's case."
+    ]
+   },
+   {
+    "heading": "Create a custom matching rule for contacts",
+    "points": [
+     "From Setup, go to Matching Rules and click New Rule.",
+     "Select the object (Contact), then give the rule a descriptive name, for example Custom Contact Matching Fuzzy Mailing Street, plus a description so other admins understand its value.",
+     "Add the matching criteria, save the rule, and activate it."
+    ]
+   },
+   {
+    "heading": "Block duplicates with a duplicate rule",
+    "points": [
+     "From Setup, go to Duplicate Rules, click New Rule, and select the object (Contact). Give the rule a name and description.",
+     "Set the actions to block creation of duplicates. You can also block editing of records that would result in duplicates.",
+     "Compare the new or updated record with existing records using the custom matching rule, then save and activate the duplicate rule.",
+     "Limits: up to three matching rules in each duplicate rule, and up to five active matching rules per object.",
+     "Fuzzy Mailing Street matching lets the rule catch variants like SW Barnes Ave and Southwest Barnes Avenue."
+    ]
+   },
+   {
+    "heading": "Report on duplicates created for accounts and leads",
+    "points": [
+     "If reps are allowed to create duplicates, you can create custom report types that show duplicates created after reps bypass the warnings.",
+     "From Setup, enter Report Types in Quick Find, select Report Types, and click New Custom Report Type.",
+     "Select the primary object (Accounts), name the report type, and store it in a category.",
+     "Select Duplicate Record Items so newly created duplicate records appear on the report, then save. Repeat for leads.",
+     "These reports let managers like Lincoln see data quality and how well duplicate rules work."
+    ]
+   },
+   {
+    "heading": "Hands-on challenge",
+    "points": [
+     "Create a matching rule on Contact named Contact with Fuzzy Logic, with unique name Contact_with_Fuzzy_Logic.",
+     "Add the Email field with matching method Exact, and don't select Match Blank Fields.",
+     "Add the First Name field with matching method Fuzzy: First Name, and don't select Match Blank Fields. Selecting it would treat blank values as evidence of a duplicate.",
+     "Save and activate the matching rule."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Matching rule",
+    "definition": "A rule that identifies potential duplicate records by comparing fields with matching methods."
+   },
+   {
+    "term": "Duplicate rule",
+    "definition": "A rule that decides what happens when a matching rule finds potential duplicates, such as allowing with a warning or blocking."
+   },
+   {
+    "term": "Standard matching rule",
+    "definition": "A Salesforce-provided matching rule for business accounts, contacts, leads, and person accounts."
+   },
+   {
+    "term": "Fuzzy matching",
+    "definition": "Matching that finds close variants, not only exact values, such as Southwest vs SW."
+   },
+   {
+    "term": "Jaro-Winkler Distance",
+    "definition": "A string similarity algorithm used for First Name matching."
+   },
+   {
+    "term": "Edit Distance",
+    "definition": "A matching method used for Mailing Street name that measures how many edits separate two values."
+   },
+   {
+    "term": "Duplicate Record Items",
+    "definition": "The object you select in a custom report type to report on duplicate records created after warnings were bypassed."
+   },
+   {
+    "term": "Match Blank Fields",
+    "definition": "An option that treats blank values in a field as evidence of a duplicate. Leave it unselected in the challenge."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain that matching rules identify potential duplicates and duplicate rules decide the action.",
+   "I know standard rules need activating in orgs from Winter '15 or earlier.",
+   "I can describe the Mailing Street section weights and the 70 of 80 example.",
+   "I can create a custom contact matching rule and pair it with a duplicate rule that blocks creation and edits.",
+   "I remember the limits: 3 matching rules per duplicate rule, 5 active per object.",
+   "I can build a custom report type using Duplicate Record Items.",
+   "I know the challenge settings: Email Exact and First Name Fuzzy, with Match Blank Fields unselected."
+  ],
+  "quiz": [
+   {
+    "question": "What is the main difference between a matching rule and a duplicate rule?",
+    "options": [
+     "Matching rules identify potential duplicates; duplicate rules decide what to do with them",
+     "Matching rules block records; duplicate rules compare fields",
+     "Matching rules only work on leads; duplicate rules only work on accounts",
+     "There is no difference"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Matching rules do the work of identifying potential duplicates. Duplicate rules then determine the action, such as allow with a warning or block. The other options reverse the roles or invent object limits."
+   },
+   {
+    "question": "Your org was established for Winter '15 or earlier. What must you do to use standard matching rules?",
+    "options": [
+     "Nothing, they're always active",
+     "Activate the standard rules you want in Matching Rules in Setup",
+     "Create them from scratch",
+     "Contact Salesforce Support"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "In orgs established for Winter '15 or earlier, you click Activate next to the standard rules you want to use."
+   },
+   {
+    "question": "How many matching rules can you include in one duplicate rule, and how many active matching rules are allowed per object?",
+    "options": [
+     "1 and 3",
+     "3 and 5",
+     "5 and 3",
+     "5 and 10"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A duplicate rule can include up to three matching rules, and each object can have up to five active matching rules."
+   },
+   {
+    "question": "Compare 123 Market St, Ste 100 with 123 Market Dr, Ste 300. What is the result?",
+    "options": [
+     "A match, because the street number matches",
+     "A match, because the street name matches",
+     "Not a match; the field scores 70 of 80",
+     "Not a match; the field scores 0"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Only street number and street name match, giving 70 of a possible 80 for the field. The suffix and suite number differ, so it is not a match."
+   },
+   {
+    "question": "Which section of the Mailing Street field carries the most weight in the match score?",
+    "options": [
+     "Street Name (50%)",
+     "Street Number (20%)",
+     "Street Suffix (15%)",
+     "Suite Number (15%)"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Street Name uses Edit Distance and is 50% of the field's match score. The others are 20%, 15%, and 15%."
+   },
+   {
+    "question": "Which are true about matching an active matching rule? Select all that apply.",
+    "options": [
+     "It needs to be paired with a duplicate rule to take effect",
+     "It can only be used for standard objects",
+     "Duplicate rules can block creation of duplicates",
+     "Duplicate rules can also block edits that would result in duplicates"
+    ],
+    "correct": [
+     0,
+     2,
+     3
+    ],
+    "explanation": "An active matching rule must be paired with a duplicate rule. Duplicate rules can block creation and edits that create duplicates. The claim about standard objects only is invented."
+   },
+   {
+    "question": "To report on accounts that reps created after bypassing duplicate warnings, what should you select when creating the custom report type?",
+    "options": [
+     "Duplicate Record Items",
+     "Matching Rules",
+     "Duplicate Rules",
+     "Report Folders"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Selecting Duplicate Record Items in the custom report type makes newly created duplicate records appear on the report."
+   },
+   {
+    "question": "For the challenge, which setting is correct for the Email field in the Contact with Fuzzy Logic rule?",
+    "options": [
+     "Fuzzy matching with Match Blank Fields selected",
+     "Exact matching with Match Blank Fields not selected",
+     "Exact matching with Match Blank Fields selected",
+     "Fuzzy: First Name matching"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Email uses the Exact method and Match Blank Fields is not selected. Selecting it would treat blank emails as evidence of duplicates."
+   },
+   {
+    "question": "How does the standard matching rule handle a contact with first name Luis and last name Antonio?",
+    "options": [
+     "It ignores the last name",
+     "It also evaluates first name Antonio and last name Luis",
+     "It only matches exact names",
+     "It converts names to acronyms"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "When both fields have values, they are transposed to catch possible data entry mistakes."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

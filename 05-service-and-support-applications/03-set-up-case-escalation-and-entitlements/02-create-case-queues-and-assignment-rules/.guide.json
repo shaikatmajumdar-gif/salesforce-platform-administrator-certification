@@ -1,0 +1,216 @@
+{
+ "guide": {
+  "overview": "This unit is a hands-on project for Ursa Major Solar. You create three case queues (Product Support Tier 1, Product Support Tier 2 and Inquiry). You then build and activate a case assignment rule named Standard Case Assignment with two rule entries that route cases by record type. You rename the Automated Case User to System. Finally, you test the rule by creating a Product Support case from a contact and checking that the Case Owner is the Product Support Tier 1 queue. The next step in the series is an escalation rule that sends higher priority cases to Tier 2.",
+  "key_learnings": [
+   {
+    "heading": "Create Case Queues",
+    "points": [
+     "Queues are created in Setup by entering `Queues` in Quick Find and selecting Queues, then clicking New.",
+     "Product Support Tier 1: queue email `Productsupport1@ursamajorsolar.com`, supported object Case, and you (the admin) as a queue member.",
+     "Product Support Tier 2: queue email `productsupport2@ursamajorsolar.com`, supported object Case, and Ada Balewa as a member.",
+     "Inquiry: queue email `inquiry@ursamajorsolar.com`, supported object Case, and Ada Balewa as a member.",
+     "For each queue, select Case under Supported Objects and click Add. Do the same for the member under Queue Members, so they move to the Selected lists. Then click Save.",
+     "The Tier 1 and Tier 2 queues let product support cases be routed based on case criteria and how long the case has been open."
+    ]
+   },
+   {
+    "heading": "Create a Case Assignment Rule",
+    "points": [
+     "Go to Setup, enter `Case Assignment Rules` in Quick Find and select it. Click New.",
+     "Name the rule `Standard Case Assignment` and select the Active checkbox so it becomes the active case assignment rule. Click Save. Only one case assignment rule can be active at a time.",
+     "Open the rule by clicking its link, then add entries under Rule Entries by clicking New.",
+     "Entry 1: run the rule if the criteria are met, with Field `Case: Case Record Type`, Operator equals, Value Product Support. Assign to a Queue, Product Support Tier 1. Use the lookup icons to pick the values.",
+     "Entry 2: Field `Case: Case Record Type`, Operator equals, Value Inquiry. Assign to a Queue, Inquiry.",
+     "Each entry has a sort order, which sets the order in which entries are evaluated."
+    ]
+   },
+   {
+    "heading": "Rename the Automated Case User",
+    "points": [
+     "In Setup, enter `Support Settings` in Quick Find, select it, click Edit and set Automated Case User to `System`. Click Save.",
+     "Automated case changes, such as those made by assignment rules, appear in case history under the automated case user. After this change they show as a System change instead of the admin's name."
+    ]
+   },
+   {
+    "heading": "Test the Case Assignment Rule",
+    "points": [
+     "Open the Service app from the App Launcher, go to the Contacts tab, select the Recently Viewed list view and open Pat Stumuller.",
+     "In the Cases related list click New and choose the Product Support record type. Click Next.",
+     "Enter these values: Product = Solar Panels, Type = Problem, Case Reason = Performance, Status = New, Case Origin = Phone, plus a Subject and a Description.",
+     "Make sure the Assign using active assignment rules checkbox is selected, then click Save.",
+     "Open the case number and confirm that the Case Owner is Product Support Tier 1."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Queue",
+    "definition": "A holding place where records such as cases wait until a member of the queue takes ownership. It can have an email address and members."
+   },
+   {
+    "term": "Case Assignment Rule",
+    "definition": "A rule made of ordered entries that automatically assigns cases to users or queues based on criteria."
+   },
+   {
+    "term": "Rule Entry",
+    "definition": "A single criteria and assignee pairing inside an assignment rule, evaluated in sort order."
+   },
+   {
+    "term": "Automated Case User",
+    "definition": "The user name shown in case history for automated changes. A Support Settings option controls it, and this project sets it to System."
+   },
+   {
+    "term": "Assign using active assignment rules",
+    "definition": "A checkbox on the case that tells Salesforce to run the active assignment rule on save."
+   },
+   {
+    "term": "Escalation Rule",
+    "definition": "A rule that escalates cases, for example to Tier 2, based on criteria and time. It is the next project in the series."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can create the three case queues with their emails, Case as a supported object and the right members.",
+   "I can create and activate the Standard Case Assignment rule.",
+   "I can add rule entries for the Product Support and Inquiry record types.",
+   "I can explain why the Automated Case User is renamed to System.",
+   "I can test the rule and confirm the case owner is the Product Support Tier 1 queue."
+  ],
+  "quiz": [
+   {
+    "question": "Where do you create case queues?",
+    "options": [
+     "Setup > Queues",
+     "Setup > Case Assignment Rules",
+     "Setup > Support Settings",
+     "App Launcher > Service"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Enter Queues in Quick Find in Setup and click New. Assignment Rules and Support Settings are used for other tasks."
+   },
+   {
+    "question": "Which queues are created in this unit?",
+    "options": [
+     "Product Support Tier 1",
+     "Product Support Tier 2",
+     "Inquiry",
+     "Escalation"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The project creates the Tier 1, Tier 2 and Inquiry queues. No Escalation queue is created."
+   },
+   {
+    "question": "Which Supported Object must be added to each queue so it can hold cases?",
+    "options": [
+     "Lead",
+     "Case",
+     "Contact",
+     "Account"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Each queue must list Case as a supported object so that cases can be assigned to it."
+   },
+   {
+    "question": "What does the Standard Case Assignment rule need so it runs on new cases?",
+    "options": [
+     "The Active checkbox selected",
+     "A Tier 2 entry",
+     "An escalation rule",
+     "A sort order of 0 only"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Selecting Active makes it the active case assignment rule. Without it, the rule is not used."
+   },
+   {
+    "question": "Which criteria send cases to the Product Support Tier 1 queue?",
+    "options": [
+     "Case: Case Record Type equals Product Support",
+     "Case: Case Record Type equals Inquiry",
+     "Case Origin equals Phone",
+     "Status equals New"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The first rule entry uses Case Record Type equals Product Support and assigns to the Tier 1 queue. Inquiry cases go to the Inquiry queue."
+   },
+   {
+    "question": "Why rename the Automated Case User to System?",
+    "options": [
+     "So automated changes in case history show System instead of the admin's name",
+     "So cases are routed to Tier 2",
+     "So the assignment rule becomes active",
+     "So queue emails are sent"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Automated changes, such as those from assignment rules, appear in case history under the Automated Case User. Setting it to System avoids showing the admin's name."
+   },
+   {
+    "question": "Where is the Automated Case User changed?",
+    "options": [
+     "Support Settings",
+     "Queues",
+     "Case Assignment Rules",
+     "Escalation Rules"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "It is a Support Settings option, changed with Edit."
+   },
+   {
+    "question": "When testing, what must be selected for the rule to run on the new case?",
+    "options": [
+     "Assign using active assignment rules",
+     "Notify contact",
+     "Escalate",
+     "Internal comment"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The Assign using active assignment rules checkbox makes Salesforce run the active rule when the case is saved."
+   },
+   {
+    "question": "After creating the Product Support test case for Pat Stumuller, who should be the Case Owner?",
+    "options": [
+     "Product Support Tier 1",
+     "Product Support Tier 2",
+     "Inquiry",
+     "Ada Balewa"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The Product Support record type matches the first rule entry, which assigns it to the Product Support Tier 1 queue."
+   },
+   {
+    "question": "What is the next step after this project?",
+    "options": [
+     "Create an Escalation Rule to send higher priority cases to Tier 2",
+     "Delete the queues",
+     "Create a new Inquiry record type",
+     "Deactivate the assignment rule"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit ends by saying that higher priority cases will be escalated to the Tier 2 team with an Escalation Rule."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

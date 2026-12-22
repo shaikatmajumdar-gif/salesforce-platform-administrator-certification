@@ -1,0 +1,234 @@
+{
+ "guide": {
+  "overview": "This unit is a hands-on project. You build a consistent, professional look for Customer Support email. First you upload the Support Team logo (`GetCloudyConsultingLogo`) to Files. Next you create an Enhanced Letterhead that holds the logo and a personalized greeting. Then you create an HTML email template that uses the letterhead, and you test it from a Contact record. The scenario: manager Kenya Collins asked for custom letterhead for the Customer Support team's HTML email templates. The project takes about 15 minutes and ends with a challenge worth 500 points. The next step in the badge is automating a few processes.",
+  "key_learnings": [
+   {
+    "heading": "Purpose and scenario",
+    "points": [
+     "A consistent look makes team correspondence instantly recognizable and professional.",
+     "The goal is a template and letterhead that all team members can use for day-to-day email.",
+     "Manager Kenya Collins asked for custom letterhead for the Customer Support team's HTML email templates.",
+     "For a default no-reply email address, the unit points to the Salesforce Help article Set Up a Default No-Reply Email Address. A second resource is Set Up Organization-Wide Email Addresses."
+    ]
+   },
+   {
+    "heading": "Save the logo to Files",
+    "points": [
+     "Save the Support Team logo image to your desktop and make sure its title is `GetCloudyConsultingLogo`.",
+     "From the App Launcher, search for and select Files, then click Upload Files.",
+     "Choose the image from your desktop and click Done.",
+     "The logo has to be in Files before you can insert it into the letterhead."
+    ]
+   },
+   {
+    "heading": "Create the letterhead",
+    "points": [
+     "From the App Launcher, open Enhanced Letterheads and click New.",
+     "Fill in the Name and Description for the letterhead. The email template step later refers to the letterhead as General Customer Support.",
+     "Click in the header section and click Insert images into your message. Then choose Browse or Upload.",
+     "Select `GetCloudyConsultingLogo` from the Owned by Me menu and click Insert.",
+     "Click in the Header section and press ENTER to move to the next line.",
+     "Type the word Dear and press the SPACEBAR. Click Insert merge field, search for First Name, select First Name, and click Insert.",
+     "Add a comma after the last curly bracket, press ENTER, and click Save. The greeting then reads Dear, then the First Name merge field, then a comma.",
+     "If the Letterhead Content shows an insufficient privileges error, go to Setup > Lightning Email Templates and toggle on Folders and Enhanced Sharing. Then refresh your browser."
+    ]
+   },
+   {
+    "heading": "Create the email template with the letterhead",
+    "points": [
+     "From the App Launcher, open Email Templates and click New Email Template.",
+     "Set Folder to Public Email Templates so the whole team can use the template.",
+     "Fill in the Email Template Name and Description, and set the Subject.",
+     "Choose the Enhanced Letterhead option and select the General Customer Support letterhead.",
+     "Click Save."
+    ]
+   },
+   {
+    "heading": "Send an email test",
+    "points": [
+     "From the App Launcher, open Contacts and select Andy Young.",
+     "On the Details tab, edit the contact's Email to your own address and click Save.",
+     "On the right, in the Activity tab, click Email. You may have to click More to find it.",
+     "Click Insert, create, or update template, select the Public Facing General template, and click Insert in the pop-up.",
+     "Review the template for accuracy.",
+     "In the Subject field, delete `<<REPLACE WITH SUBJECT>>` and enter a subject of your choice.",
+     "Click in the dashed line box and enter body text of your choice.",
+     "Review the content. You do not need to send the email, because this is a training environment."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Enhanced Letterhead",
+    "definition": "A reusable header and footer design, such as a logo and greeting, that you apply to HTML email templates for a consistent look."
+   },
+   {
+    "term": "Merge field",
+    "definition": "A placeholder that is replaced with record data when the email is generated. This unit uses the First Name merge field in the greeting."
+   },
+   {
+    "term": "Files",
+    "definition": "The Salesforce area where you upload images such as `GetCloudyConsultingLogo`. You can then insert them into a letterhead from the Owned by Me menu."
+   },
+   {
+    "term": "Public Email Templates",
+    "definition": "The shared folder where the template is saved so it is available to the team."
+   },
+   {
+    "term": "Folders and Enhanced Sharing",
+    "definition": "A Lightning Email Templates setting in Setup. Turn it on to fix the insufficient privileges error in Letterhead Content."
+   },
+   {
+    "term": "No-reply email address",
+    "definition": "A default address for emails that do not accept replies. The unit points to a Salesforce Help article on setting one up."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Upload the logo to Files with the title `GetCloudyConsultingLogo`.",
+   "Create the letterhead in Enhanced Letterheads and insert the logo into the header.",
+   "Add the greeting: Dear, then the First Name merge field, then a comma.",
+   "If you see an insufficient privileges error, enable Folders and Enhanced Sharing in Lightning Email Templates.",
+   "Create the email template in the Public Email Templates folder using the General Customer Support letterhead.",
+   "Test from Andy Young's Contact record using Activity > Email > Insert, create, or update template.",
+   "Replace the `<<REPLACE WITH SUBJECT>>` placeholder and add body text in the dashed box.",
+   "Remember you don't need to send the test email."
+  ],
+  "quiz": [
+   {
+    "question": "Which title should the Support Team logo have when you upload it to Files?",
+    "options": [
+     "`SupportLogo`",
+     "`GetCloudyConsultingLogo`",
+     "`LetterheadImage`",
+     "`KenyaCollinsLogo`"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit says to make sure the title is `GetCloudyConsultingLogo`. You later select that file from the Owned by Me menu when inserting it into the letterhead."
+   },
+   {
+    "question": "Where do you create a new letterhead?",
+    "options": [
+     "Setup > Process Builder",
+     "App Launcher > Enhanced Letterheads",
+     "App Launcher > Contacts",
+     "Setup > Flows"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "You open Enhanced Letterheads from the App Launcher and click New."
+   },
+   {
+    "question": "You get an insufficient privileges error in the Letterhead Content. What should you do?",
+    "options": [
+     "Delete the logo and re-upload it",
+     "In Setup > Lightning Email Templates, toggle on Folders and Enhanced Sharing, then refresh the browser",
+     "Change the contact's email address",
+     "Switch to Plain Text templates"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit says to enable Folders and Enhanced Sharing under Lightning Email Templates in Setup and refresh. The other options don't address the permission setting."
+   },
+   {
+    "question": "Which merge field is added to the greeting in the letterhead header?",
+    "options": [
+     "Last Name",
+     "Account Name",
+     "First Name",
+     "Email"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "You type Dear, insert the First Name merge field, and add a comma. The result is a personalized greeting."
+   },
+   {
+    "question": "Which are steps to build the letterhead header? (Select all that apply.)",
+    "options": [
+     "Insert the logo image using Insert images into your message",
+     "Press ENTER to move to the next line",
+     "Type Dear and insert a merge field",
+     "Create a validation rule on Contact"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The header contains the logo, then a new line, then the Dear greeting with the First Name merge field. A validation rule is not part of this unit."
+   },
+   {
+    "question": "In which folder is the email template saved?",
+    "options": [
+     "Private Email Templates",
+     "Unfiled Public Email Templates",
+     "Public Email Templates",
+     "My Templates"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The Folder value is Public Email Templates, so the template is shared with the team."
+   },
+   {
+    "question": "Which contact do you use to test the template?",
+    "options": [
+     "Kenya Collins",
+     "Andy Young",
+     "Jane Smith",
+     "Any Lead"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "You open Contacts and select Andy Young. You then change the contact's Email to your own address."
+   },
+   {
+    "question": "What do you do with `<<REPLACE WITH SUBJECT>>` during the test?",
+    "options": [
+     "Leave it in place",
+     "Delete it and enter your own subject line",
+     "Replace it with a merge field named Subject",
+     "Move it into the body"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "It is placeholder text. The unit tells you to delete it and enter a subject of your choice."
+   },
+   {
+    "question": "Do you have to actually send the test email?",
+    "options": [
+     "Yes, to complete the badge",
+     "No, it's a training environment, so you only need to review the content",
+     "Yes, to Kenya Collins",
+     "Yes, but only to a Lead"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit notes that no email needs to be sent in this training environment. You just review the content."
+   },
+   {
+    "question": "Why do you change Andy Young's Email to your own address?",
+    "options": [
+     "So the email can be addressed to you for testing",
+     "Because Contacts require an email domain change",
+     "To activate the letterhead",
+     "To unlock the template folder"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Using your own address means the test email goes to you, not to a real customer contact."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

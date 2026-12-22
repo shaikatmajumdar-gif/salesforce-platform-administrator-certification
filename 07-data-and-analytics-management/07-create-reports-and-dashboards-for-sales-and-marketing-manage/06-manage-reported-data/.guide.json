@@ -1,0 +1,197 @@
+{
+ "guide": {
+  "overview": "This unit covers how to export a Salesforce report to a file so you can work with the data in spreadsheet software. Reports and dashboards are powerful, but sometimes you need a printable, adjustable copy of the data. In the project you run the Users Not Logged in Last 7 Days report, export its details as a comma-delimited .csv file, open it in a spreadsheet, and save it as Users Not Logged in Last 7 Days Export Details. The unit takes about 10 minutes and ends with a hands-on challenge worth 100 points.",
+  "key_learnings": [
+   {
+    "heading": "Why export a report",
+    "points": [
+     "Exporting lets you manipulate report data in spreadsheet software, and you can also print it.",
+     "Salesforce lets you export report details in .CSV or .XLS formats.",
+     "In the scenario, the CEO wants a printable, adjustable output of the Users Not Logged in Last 7 Days report.",
+     "The export does not include formatting, groupings, or subtotals."
+    ]
+   },
+   {
+    "heading": "Run the report",
+    "points": [
+     "Click the Reports tab.",
+     "Click the Users Not Logged in Last 7 Days report to run it."
+    ]
+   },
+   {
+    "heading": "Export the report as CSV",
+    "points": [
+     "Click the arrow next to Edit, then click Export.",
+     "Choose Details Only, not Formatted Report.",
+     "Set Format to Comma Delimited .csv.",
+     "Set Encoding to ISO-8859-1 (General US & Western European, ISO-LATIN-1).",
+     "Click Export, then find the file on your computer and open it. The report data appears in the spreadsheet, where you can manipulate and print it.",
+     "Save the file as Users Not Logged in Last 7 Days Export Details."
+    ]
+   },
+   {
+    "heading": "Project logistics",
+    "points": [
+     "The project is done in your own hands-on org. Click Launch to start, or click the org name to choose a different org.",
+     "A Trail Together video (starting at 51:45) walks through this step with an expert.",
+     "The challenge is worth 100 points."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "CSV",
+    "definition": "Comma-separated values, a plain-text file format that spreadsheet software can open. In this unit it is the Comma Delimited .csv export format."
+   },
+   {
+    "term": "Details Only export",
+    "definition": "An export option that outputs the report's row-level data without formatting, groupings, or subtotals."
+   },
+   {
+    "term": "Encoding",
+    "definition": "The character set used in the exported file. This unit uses ISO-8859-1 (General US & Western European, ISO-LATIN-1)."
+   },
+   {
+    "term": "Users Not Logged in Last 7 Days",
+    "definition": "The report that you run and export in this project."
+   },
+   {
+    "term": "Trail Together",
+    "definition": "A video series in which an expert follows along with the project steps."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can state why you would export a report (spreadsheet manipulation and printing).",
+   "I know that the export supports .CSV and .XLS.",
+   "I know that exports lose formatting, groupings, and subtotals.",
+   "I can find Export under the arrow next to Edit.",
+   "I remember to choose Details Only, Comma Delimited .csv, and ISO-8859-1 encoding.",
+   "I know to save the file as Users Not Logged in Last 7 Days Export Details."
+  ],
+  "quiz": [
+   {
+    "question": "Which file formats can Salesforce report details be exported to, according to this unit?",
+    "options": [
+     ".CSV",
+     "PDF",
+     "XLS",
+     ".DOCX"
+    ],
+    "correct": [
+     0,
+     2
+    ],
+    "explanation": "The unit says report details can be exported in .CSV or .XLS formats. PDF and .DOCX are not mentioned."
+   },
+   {
+    "question": "Which of these is NOT included in an exported report?",
+    "options": [
+     "Formatting",
+     "Groupings",
+     "Subtotals",
+     "Report data rows"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The export does not include formatting, groupings, or subtotals. The row data is exported."
+   },
+   {
+    "question": "Where do you find the Export option for a report that you have run?",
+    "options": [
+     "From the arrow next to Edit",
+     "From the Setup menu",
+     "From the Dashboards tab",
+     "From the App Launcher"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Click the arrow next to Edit, then click Export."
+   },
+   {
+    "question": "Which export view should you choose in this project?",
+    "options": [
+     "Formatted Report",
+     "Details Only",
+     "Summary Only",
+     "Dashboard Snapshot"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The project instructs you to click Details Only."
+   },
+   {
+    "question": "Which format and encoding do you select for the export?",
+    "options": [
+     "Comma Delimited .csv with ISO-8859-1",
+     "Excel .xls with UTF-8",
+     "Comma Delimited .csv with UTF-16",
+     "Tab Delimited with ISO-8859-1"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The project uses Comma Delimited .csv and ISO-8859-1 (General US & Western European, ISO-LATIN-1)."
+   },
+   {
+    "question": "Which report do you export in this project?",
+    "options": [
+     "Users Not Logged in Last 7 Days",
+     "Opportunities by Stage",
+     "Open Leads by Source",
+     "Cases by Status"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The CEO wants a printable, adjustable output of the Users Not Logged in Last 7 Days report."
+   },
+   {
+    "question": "What should the saved file be named?",
+    "options": [
+     "Users Not Logged in Last 7 Days Export Details",
+     "Export",
+     "Users Report",
+     "Report Details CSV"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The last step is to save the file as Users Not Logged in Last 7 Days Export Details."
+   },
+   {
+    "question": "Why would you export a report instead of just using it in Salesforce?",
+    "options": [
+     "To manipulate the data in spreadsheet software and print it",
+     "To keep groupings and subtotals unchanged",
+     "To automatically create a dashboard",
+     "To increase the number of Salesforce licenses"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Exporting gives a printable, adjustable copy for spreadsheet software. The export loses groupings and subtotals, and it does not create dashboards."
+   },
+   {
+    "question": "What is the first step before exporting?",
+    "options": [
+     "Click the Reports tab and open the report",
+     "Create a new dashboard",
+     "Open the spreadsheet software",
+     "Change the encoding in Setup"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "You first click the Reports tab and run the Users Not Logged in Last 7 Days report. Then you can export it."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

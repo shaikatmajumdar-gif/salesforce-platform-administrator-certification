@@ -1,0 +1,244 @@
+{
+ "guide": {
+  "overview": "This unit shows how to turn on Entitlement Management in a Service Cloud org for Ursa Major Solar and set up the pieces reps need to see a customer's support level. You enable entitlements and set the lookup filters. You then add the Entitlements and Service Contracts tabs to the Service app. Next you update the page layouts for Service Contract, Account, Contact and Case, and set field-level security on the new case fields. Last, you create an entitlement for Edge Communications and open a case to check that the Remaining Cases count goes down by one. The unit takes about 15 minutes and ends with a hands-on challenge worth 100 points.",
+  "key_learnings": [
+   {
+    "heading": "Why entitlements matter",
+    "points": [
+     "Entitlements tell customer service reps what level of support a customer is entitled to, based on their service level agreements (SLAs).",
+     "Service contracts represent the SLAs. Entitlements detail the level of support each customer should receive.",
+     "Setting up entitlements is a prerequisite for the next step in the project, creating an Entitlement Process."
+    ]
+   },
+   {
+    "heading": "Enable Entitlement Management",
+    "points": [
+     "Go to Setup, enter `Entitlement Settings` in Quick Find, and select Entitlement Settings.",
+     "Select the Enable Entitlement Management checkbox and click Save. If it is already selected, skip ahead to the lookup settings.",
+     "Under Limit the Asset lookup field to only return assets with, select Same account on the case.",
+     "Under Limit the Entitlement lookup field to only return entitlements with, select Active Status.",
+     "Click Save. You stay on the same Entitlement Management Settings page, and the setting is still saved.",
+     "Refresh the page so entitlements are loaded and available."
+    ]
+   },
+   {
+    "heading": "Add tabs to the Service app",
+    "points": [
+     "In Setup, open App Manager. Click the dropdown next to Service and click Edit.",
+     "In the Available tabs list, select Entitlements and Service Contracts and click Add.",
+     "Select Overwrite Users' Personal Custom App Customizations and click Save.",
+     "Verify that the Entitlements and Service Contracts tabs are visible in the Service app."
+    ]
+   },
+   {
+    "heading": "Modify page layouts",
+    "points": [
+     "Service Contract (Object Manager > Service Contract > Page Layouts > Service Contract Layout > Edit): from Related Lists, select Entitlements, Notes & Attachments and Approval History using CTRL/command-click. Drop them just below the Contract Line Items related list, then Save and click Yes.",
+     "Account Layout: drag the Entitlements related list above the Cases related list. Save and click Yes to overwrite users' related list customizations.",
+     "Contact Layout: do the same as for Account, adding the Entitlements related list.",
+     "Case (Product Support Case Layout): drag Entitlement Name, Sla Policy Start Time and Sla End Time into the right column of the Case Details section. Drag the Case Milestones related list into the related lists section. Save and click Yes."
+    ]
+   },
+   {
+    "heading": "Set field-level security",
+    "points": [
+     "Go to the Case object, Fields & Relationships, select Entitlement Name, and click Set Field-Level Security.",
+     "Click the checkbox in the Visible column header to select all profiles, then Save.",
+     "Click Back to Case Fields and repeat for Sla Policy End Time and Sla Policy Start Time."
+    ]
+   },
+   {
+    "heading": "Create an entitlement",
+    "points": [
+     "In the App Launcher, select Service, open the Entitlements tab, and click New.",
+     "Enter an Entitlement Name. Set Account Name to Edge Communications, Start Date to today and End Date to one year from today.",
+     "Select Per Incident. Set Cases Per Entitlement to a number, which becomes the Remaining Cases count.",
+     "Click Save."
+    ]
+   },
+   {
+    "heading": "Create a case using the entitlement",
+    "points": [
+     "On the entitlement record, click the Related tab. In the Cases related list, click New.",
+     "Select the Product Support record type and click Next.",
+     "Fill in Type = Problem, Case Reason = Performance, Account Name = Edge Communications, Case Origin = Phone, a Subject and Description, and Product = Batteries. Click Save.",
+     "Click the Details tab and refresh the browser. The Remaining Cases number has decreased by one."
+    ]
+   },
+   {
+    "heading": "Further resources",
+    "points": [
+     "The Service Level Agreements and Entitlements Setup badge covers a faster, simplified way to set up entitlements with milestones built in.",
+     "See the Salesforce Help articles Entitlements and Set Up Entitlements."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Entitlement",
+    "definition": "A record that defines the support a customer is entitled to, such as the number of cases allowed and the dates it is valid."
+   },
+   {
+    "term": "Service Contract",
+    "definition": "A record representing a service level agreement (SLA) between the company and a customer."
+   },
+   {
+    "term": "Entitlement Management",
+    "definition": "The Service Cloud feature, enabled in Entitlement Settings, that lets you track and enforce customer support levels."
+   },
+   {
+    "term": "Per Incident",
+    "definition": "An entitlement option that limits support by the number of cases. Remaining Cases goes down as cases are created."
+   },
+   {
+    "term": "Remaining Cases",
+    "definition": "The count of cases left on a per-incident entitlement. It decreases by one when a case is created against it."
+   },
+   {
+    "term": "Case Milestones",
+    "definition": "A related list on the case that shows milestones tied to the entitlement process."
+   },
+   {
+    "term": "Field-Level Security",
+    "definition": "A setting that controls which profiles can see or edit a field. Here the case entitlement fields are made Visible for all profiles."
+   },
+   {
+    "term": "App Manager",
+    "definition": "The Setup tool for editing apps. It is used here to add the Entitlements and Service Contracts tabs to the Service app."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can enable Entitlement Management and set the Asset and Entitlement lookup limits.",
+   "I can add the Entitlements and Service Contracts tabs to the Service app in App Manager.",
+   "I know which related lists go on the Service Contract, Account and Contact layouts.",
+   "I know which fields and related list go on the Case layout.",
+   "I can set field-level security to Visible for the Entitlement Name and SLA policy fields.",
+   "I can create a Per Incident entitlement for Edge Communications.",
+   "I can create a case and verify that Remaining Cases decreases by one."
+  ],
+  "quiz": [
+   {
+    "question": "Where do you enable Entitlement Management?",
+    "options": [
+     "Setup > Entitlement Settings",
+     "Setup > Case Settings",
+     "App Manager > Service > Edit",
+     "Object Manager > Entitlement"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Entitlement Management is enabled with the Enable Entitlement Management checkbox on the Entitlement Settings page in Setup. The other locations don't hold that setting."
+   },
+   {
+    "question": "Which Asset lookup limit does this unit select in Entitlement Settings?",
+    "options": [
+     "Same account on the case",
+     "Same contact on the case",
+     "Active status",
+     "No limit"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The Asset lookup is limited to assets with Same account on the case. Active Status is the choice for the Entitlement lookup."
+   },
+   {
+    "question": "Which Entitlement lookup limit is selected?",
+    "options": [
+     "Same account on the case",
+     "Active Status",
+     "Same contact",
+     "Per Incident"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Entitlement lookup field is limited to entitlements with Active Status, so only active entitlements can be chosen on cases."
+   },
+   {
+    "question": "Which tool adds the Entitlements and Service Contracts tabs to the Service app?",
+    "options": [
+     "Object Manager",
+     "App Manager",
+     "Tab Settings in Profiles",
+     "Flow Builder"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The tabs are added by editing the Service app in App Manager and moving them from Available tabs to Selected tabs."
+   },
+   {
+    "question": "Which related lists are added to the Service Contract page layout? Select all that apply.",
+    "options": [
+     "Entitlements",
+     "Notes & Attachments",
+     "Approval History",
+     "Case Milestones"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The Service Contract layout gets Entitlements, Notes & Attachments and Approval History. Case Milestones is added to the Case layout."
+   },
+   {
+    "question": "Where is the Entitlements related list placed on the Account layout?",
+    "options": [
+     "Below Contract Line Items",
+     "Above the Cases related list",
+     "At the top of the layout",
+     "In the Case Details section"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "On the Account layout, Entitlements is dropped above the Cases related list. Below Contract Line Items is the placement on the Service Contract layout."
+   },
+   {
+    "question": "Which fields are added to the Product Support Case Layout?",
+    "options": [
+     "Entitlement Name, Sla Policy Start Time, Sla End Time",
+     "Asset, Product, Case Origin",
+     "Milestone Status, Priority, Owner",
+     "Service Contract, Account, Contact"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Entitlement Name and the SLA policy start and end time fields are dragged into the right column of Case Details. The Case Milestones related list is added as well."
+   },
+   {
+    "question": "How do you make the new case fields visible to all profiles?",
+    "options": [
+     "Select the Visible column header checkbox in Set Field-Level Security",
+     "Edit each profile's tab settings",
+     "Add them to a permission set only",
+     "Mark them as required"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "On each field, click Set Field-Level Security, select the Visible header checkbox to select all profiles, and Save."
+   },
+   {
+    "question": "After saving a Product Support case for Edge Communications, what should you see on the entitlement's Details tab after a refresh?",
+    "options": [
+     "Remaining Cases is unchanged",
+     "Remaining Cases has decreased by one",
+     "The entitlement is deleted",
+     "End Date has moved forward by a day"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The entitlement is Per Incident, so each case created against it uses up one incident and the Remaining Cases number goes down by one."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

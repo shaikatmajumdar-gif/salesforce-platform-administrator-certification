@@ -1,0 +1,253 @@
+{
+ "guide": {
+  "overview": "This unit explains how Salesforce controls data access in layers. Permission sets, permission set groups and profiles control object-level and field-level security. Organization-wide sharing settings, role hierarchies, territory hierarchies, sharing rules, manual sharing, user sharing, Apex managed sharing, restriction rules and scoping rules control which individual records users can see and edit. The usual order is to set object access first, then field access, then lock records down with organization-wide defaults, then open access up selectively.",
+  "key_learnings": [
+   {
+    "heading": "Object-level security",
+    "points": [
+     "Object permissions are the bluntest way to control access. They decide whether a user can see, create, edit or delete any record of an object type, such as lead or opportunity.",
+     "You can hide tabs and objects from users, so they don't know that type of data exists.",
+     "Object permissions are set in permission sets and profiles. Both are collections of settings and permissions that determine what a user can do in the app.",
+     "Profiles are typically defined by job function, such as Salesforce admin or sales representative. A profile can be assigned to many users, but each user has only one profile.",
+     "Permission sets grant extra permissions and access settings. A user can have multiple permission sets."
+    ]
+   },
+   {
+    "heading": "Field-level security",
+    "points": [
+     "Field permissions control whether a user can see, edit and delete the value of a particular field on an object. They protect sensitive fields without hiding the whole object.",
+     "Field permissions are set in permission sets and profiles.",
+     "Field permissions apply everywhere in the app: related lists, list views, reports and search results.",
+     "To make sure a user can't access a field, use field permissions. No other setting protects a field as well.",
+     "Page layouts only control field visibility on detail and edit pages, so they are not a security tool for fields."
+    ]
+   },
+   {
+    "heading": "Record-level security basics",
+    "points": [
+     "Record-level security is configured after object and field access. It lets users access some records of an object but not others.",
+     "Every record is owned by a user or a queue. The owner has full access to the record.",
+     "Users higher in a hierarchy always have the same access as users below them. This applies to records owned by those users and records shared with them.",
+     "The three main steps are to set organization-wide sharing settings, define a hierarchy and create sharing rules.",
+     "Organization-wide sharing settings set the default access users have to each other's records. Use them to lock data down to the most restrictive level, then open access up with the other tools.",
+     "Example: users have object permission to read and edit opportunities, but the organization-wide default is Read-Only. They can read all opportunities but can't edit any they don't own, unless they are granted other permissions."
+    ]
+   },
+   {
+    "heading": "Ways to open up record access",
+    "points": [
+     "Role hierarchy is the first way to give wider access after organization-wide defaults. Users higher in the hierarchy can always access the same data as users below them, regardless of the defaults. Roles represent the level of data access a user or group needs, not necessarily the org chart.",
+     "A territory hierarchy can also be used to share access to records.",
+     "Sharing rules make automatic exceptions to organization-wide defaults for sets of users. They give access to records users don't own or can't normally see. Like role hierarchies, they can only give more access and can't be stricter than the organization-wide defaults.",
+     "Manual sharing lets record owners give read and edit access to users who have no other access. It isn't automated and is useful when no consistent group of users can be defined.",
+     "User sharing shows or hides an internal or external user from another user. User sharing rules are based on membership of a public group, role or territory, so create those first. Each rule shares members of a source group with members of a target group.",
+     "Apex managed sharing lets developers programmatically share custom objects when sharing rules and manual sharing aren't enough. Only users with Modify All Data can add or change the sharing on the record. The sharing access is kept when the record owner changes or is deactivated."
+    ]
+   },
+   {
+    "heading": "Restriction rules and scoping rules",
+    "points": [
+     "A restriction rule further limits the records a user can access, which they would otherwise read via sharing settings, to only records matching the criteria you set. It is similar to filtering a list view or report, except that it is permanent.",
+     "Scoping rules set criteria so users see only records relevant to them. They don't restrict access users already have. Users can still open and report on all records they have access to under the sharing settings."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Object permissions",
+    "definition": "Settings in profiles and permission sets that control whether users can see, create, edit or delete records of an object type."
+   },
+   {
+    "term": "Field-level security",
+    "definition": "Field permissions that control whether a user can see, edit and delete a field's value everywhere in the app."
+   },
+   {
+    "term": "Profile",
+    "definition": "A collection of settings and permissions, typically based on job function. Each user has exactly one."
+   },
+   {
+    "term": "Permission set",
+    "definition": "A collection of settings and permissions that grants extra access. A user can have many."
+   },
+   {
+    "term": "Organization-wide sharing settings",
+    "definition": "The default level of access users have to each other's records. They set the most restrictive baseline."
+   },
+   {
+    "term": "Role hierarchy",
+    "definition": "A structure that gives users higher in the hierarchy the same record access as users below them."
+   },
+   {
+    "term": "Sharing rule",
+    "definition": "An automatic exception to organization-wide defaults that gives more users access to records."
+   },
+   {
+    "term": "Manual sharing",
+    "definition": "Record owners granting read or edit access to specific users who lack access by other means."
+   },
+   {
+    "term": "User sharing",
+    "definition": "Settings that show or hide users from other users, based on public group, role or territory membership."
+   },
+   {
+    "term": "Apex managed sharing",
+    "definition": "Programmatic sharing of custom objects by developers."
+   },
+   {
+    "term": "Restriction rule",
+    "definition": "A rule that permanently scopes the records a user can access to those matching set criteria."
+   },
+   {
+    "term": "Scoping rule",
+    "definition": "A rule that sets criteria so users see only relevant records, without removing access they already have."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Explain the difference between object-level, field-level and record-level security.",
+   "State that each user has one profile but can have many permission sets.",
+   "Explain why field permissions, not page layouts, are used to secure fields.",
+   "Describe the order: organization-wide defaults first, then role hierarchy, sharing rules, manual sharing and Apex managed sharing.",
+   "Remember that role hierarchies and sharing rules only grant more access.",
+   "Explain what user sharing rules are based on (public group, role or territory).",
+   "Distinguish restriction rules from scoping rules."
+  ],
+  "quiz": [
+   {
+    "question": "Which tool provides the most protection for ensuring a user cannot access a particular field?",
+    "options": [
+     "Page layouts",
+     "Field permissions",
+     "Sharing rules",
+     "Role hierarchy"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Field permissions apply everywhere, including related lists, list views, reports and search. Page layouts only control detail and edit pages. Sharing rules and role hierarchy control records, not fields."
+   },
+   {
+    "question": "How many profiles can be assigned to a single user?",
+    "options": [
+     "One",
+     "Two",
+     "Unlimited",
+     "One per object"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "A profile can be assigned to many users, but each user can have only one profile. Permission sets are the way to add more access."
+   },
+   {
+    "question": "Which of the following can specify object permissions?",
+    "options": [
+     "Profiles",
+     "Permission sets",
+     "Sharing rules",
+     "Organization-wide defaults"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "Object and field permissions are set in profiles and permission sets. Sharing rules and organization-wide defaults work at the record level."
+   },
+   {
+    "question": "What is the purpose of organization-wide sharing settings?",
+    "options": [
+     "To give extra access to specific groups",
+     "To set the default, most restrictive level of record access",
+     "To hide tabs from users",
+     "To let developers share custom objects"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Organization-wide defaults lock data to the most restrictive level. Other tools such as roles and sharing rules are then used to open access up."
+   },
+   {
+    "question": "Users can read and edit opportunities through object permissions, and the organization-wide default for opportunities is Read-Only. What can they do with opportunities they don't own?",
+    "options": [
+     "Read and edit them",
+     "Read them but not edit them",
+     "Neither read nor edit them",
+     "Edit them but not read them"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Read-Only default lets them read all opportunity records. They can't edit records they don't own unless another mechanism grants it."
+   },
+   {
+    "question": "Can a sharing rule make access stricter than the organization-wide default?",
+    "options": [
+     "Yes, always",
+     "Yes, but only for custom objects",
+     "No, sharing rules can only give more access",
+     "Only with Modify All Data"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Sharing rules, like role hierarchies, are used only to give more users access to records. They can't be stricter than the organization-wide defaults."
+   },
+   {
+    "question": "When is manual sharing most appropriate?",
+    "options": [
+     "When a consistent group of users who need access can be defined",
+     "When a record owner must share with users who can't get access any other way",
+     "To restrict access to a field",
+     "To automate sharing for all records"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Manual sharing lets owners give read and edit access to users when no consistent group can be defined. It isn't automated."
+   },
+   {
+    "question": "Which statements about Apex managed sharing are true?",
+    "options": [
+     "It lets developers programmatically share custom objects",
+     "Only users with Modify All Data can add or change the sharing",
+     "Sharing access is lost when the record owner changes",
+     "It is used when sharing rules and manual sharing don't give enough control"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "Apex managed sharing is for programmatic sharing of custom objects when other tools fall short, and it needs Modify All Data to change. The sharing access is maintained when the owner changes or is deactivated."
+   },
+   {
+    "question": "How do scoping rules differ from restriction rules?",
+    "options": [
+     "Scoping rules remove access users already have",
+     "Scoping rules scope the records users see without removing their access, while restriction rules limit the records a user can access",
+     "They are identical",
+     "Restriction rules only give more access"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Scoping rules don't restrict existing access, and users can still open and report on all records they have access to. Restriction rules further limit the accessible records to those matching the criteria."
+   },
+   {
+    "question": "Which statement about the role hierarchy is true?",
+    "options": [
+     "Users higher in the hierarchy always have the same access as users below them",
+     "It must match the org chart exactly",
+     "It can make access stricter than the defaults",
+     "It only applies to custom objects"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The hierarchy ensures higher users can access the same data as lower users, regardless of defaults. Roles can represent data access needs rather than the org chart, and they only open access up."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

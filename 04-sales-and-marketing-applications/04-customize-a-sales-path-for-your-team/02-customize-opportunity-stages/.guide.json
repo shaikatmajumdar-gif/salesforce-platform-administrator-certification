@@ -1,0 +1,216 @@
+{
+ "guide": {
+  "overview": "This unit is a hands-on project step in building a Sales Path for an opportunity team. You customize the stages of a path named North American Sales Path in Path Settings. For the Prospecting, Qualification and Need Analysis stages, you choose key fields and add Guidance for Success text. You then activate the path and enable celebrations for Closed Won. Finally, you test it in the Sales app. You change an opportunity's record type to B2B Opportunities so the guidance appears, then close it as Closed Won to see the confetti. The unit takes about 10 minutes and ends with a +100 point challenge.",
+  "key_learnings": [
+   {
+    "heading": "Purpose of customizing stages",
+    "points": [
+     "Customizing qualification stages lets you give reps guidance for success at each stage of the path.",
+     "Guidance can include tips, policy reminders, best practices, links, Chatter posts and videos, which are any material that helps reps close deals quickly.",
+     "Key fields on each stage show the reps the data that matters at that point."
+    ]
+   },
+   {
+    "heading": "Create the path in Path Settings",
+    "points": [
+     "In Setup, click the Home tab, enter `Path Settings` in the Quick Find box, then select Path Settings.",
+     "Path Name: `North American Sales Path`. The API Reference Name auto-populates.",
+     "Object: `Opportunity`. Record Type: B2B Opportunities (the unit's text spells it 'Opportunitues'). Picklist: `Stage`. Then click Next."
+    ]
+   },
+   {
+    "heading": "Configure each stage",
+    "points": [
+     "For each stage, click its tab, click Add/Update Fields under Fields, drag fields from Available Fields to Selected Fields, click Done, then enter text under Guidance for Success.",
+     "Prospecting: add Account Name, Expected Revenue, Lead Source and Next Step. The guidance is a link to the trail Optimize Sales Features for Lightning Experience: https://trailhead.salesforce.com/trails/sales_admin.",
+     "Qualification: add Close Date and Amount. The guidance asks the rep to qualify the opportunity and confirm budget (what problems are they solving, how does solving them help, what is their budget).",
+     "Need Analysis: add Expected Revenue, Forecast Category and Main Competitors. The guidance is a link to the Salesforce video '3 Steps to Reduce Time to Close': https://www.youtube.com/watch?v=6KgdZZ5wOzM.",
+     "After the last stage, click Next."
+    ]
+   },
+   {
+    "heading": "Activate the path and enable celebrations",
+    "points": [
+     "Toggle Activate Your Path to ON.",
+     "Toggle Enable Celebrations to ON.",
+     "Select Closed Won from the Available list and click the arrow to move it to Selected for Celebration.",
+     "Set Celebration Frequency to Always, then click Finish."
+    ]
+   },
+   {
+    "heading": "Test the path in the Sales app",
+    "points": [
+     "Open the App Launcher, select Sales, click the Opportunities tab and choose the My Opportunities list view. Open United Oil Office Portable Generators.",
+     "At first the stages show no guidance, because the opportunity does not have the record type the path was built for.",
+     "Click the arrow next to the action buttons, select Change Record Type, make sure B2B Opportunities is selected, click Next, then Save. The guidance for success now appears on the applicable stages.",
+     "If you move the stage around to test the guidance, set it back to Negotiation/Review before progressing.",
+     "Click Select Closed Stage, choose Closed Won and click Save to see the confetti celebration.",
+     "The next step in the project covers the Kanban view."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Path",
+    "definition": "A visual guide on a record that shows the stages a record moves through, with key fields and guidance for each stage."
+   },
+   {
+    "term": "Path Settings",
+    "definition": "The Setup page where you create and manage paths. Find it with Quick Find."
+   },
+   {
+    "term": "Guidance for Success",
+    "definition": "Text on a stage that helps reps, such as tips, policy reminders, best practices, links or videos."
+   },
+   {
+    "term": "Key fields",
+    "definition": "Fields added to a stage with Add/Update Fields so reps see them while working in that stage."
+   },
+   {
+    "term": "Record Type",
+    "definition": "Determines which path applies to a record. Here the path is tied to B2B Opportunities."
+   },
+   {
+    "term": "Celebrations",
+    "definition": "A path option that shows virtual confetti when a chosen stage, such as Closed Won, is selected."
+   },
+   {
+    "term": "Celebration Frequency",
+    "definition": "Setting that controls how often the celebration appears. Always shows it every time."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Open Path Settings from the Setup Home tab using Quick Find.",
+   "Recall the path name, object (Opportunity), record type (B2B Opportunities) and picklist (Stage).",
+   "Remember the fields for Prospecting, Qualification and Need Analysis.",
+   "Remember what guidance goes in each of those three stages.",
+   "Activate the path and enable celebrations for Closed Won with a frequency of Always.",
+   "Change the record type of the test opportunity to B2B Opportunities so guidance shows.",
+   "Close the opportunity as Closed Won to see the confetti."
+  ],
+  "quiz": [
+   {
+    "question": "Where do you create the North American Sales Path?",
+    "options": [
+     "Setup > Path Settings",
+     "Setup > Object Manager > Opportunity > Fields",
+     "App Launcher > Opportunities",
+     "Setup > Flow Builder"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "From the Home tab in Setup, enter Path Settings in Quick Find and select Path Settings. The other locations are not used to create a path."
+   },
+   {
+    "question": "Which object and picklist is the path built on?",
+    "options": [
+     "Lead / Status",
+     "Opportunity / Stage",
+     "Case / Status",
+     "Account / Type"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The path uses the Opportunity object and the Stage picklist."
+   },
+   {
+    "question": "Which fields are added to the Prospecting stage?",
+    "options": [
+     "Account Name, Expected Revenue, Lead Source, Next Step",
+     "Close Date, Amount",
+     "Expected Revenue, Forecast Category, Main Competitors",
+     "Account Name, Amount"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Prospecting gets Account Name, Expected Revenue, Lead Source and Next Step. Close Date and Amount belong to Qualification. The third option's fields belong to Need Analysis."
+   },
+   {
+    "question": "Which fields are added to the Qualification stage?",
+    "options": [
+     "Lead Source and Next Step",
+     "Close Date and Amount",
+     "Forecast Category and Main Competitors",
+     "Account Name and Expected Revenue"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Qualification uses Close Date and Amount."
+   },
+   {
+    "question": "After enabling celebrations, which stage is moved to Selected for Celebration?",
+    "options": [
+     "Prospecting",
+     "Qualification",
+     "Closed Won",
+     "Need Analysis"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Closed Won is selected, so the confetti appears when a rep closes a deal as won."
+   },
+   {
+    "question": "Why does United Oil Office Portable Generators show no guidance at first?",
+    "options": [
+     "The path has not been saved",
+     "It is not the B2B Opportunities record type that the path was built for",
+     "Guidance only appears in Salesforce Classic",
+     "The stage is Closed Won"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The path is tied to the B2B Opportunities record type. Changing the record type makes the guidance visible."
+   },
+   {
+    "question": "Which steps are required to make the path live and show confetti? Select all that apply.",
+    "options": [
+     "Toggle Activate Your Path to ON",
+     "Toggle Enable Celebrations to ON",
+     "Add Closed Won to Selected for Celebration",
+     "Delete the Stage picklist"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The path must be activated, celebrations enabled and a stage chosen for celebration. Deleting the Stage picklist is not part of the process and would break the path."
+   },
+   {
+    "question": "What Celebration Frequency does the project use?",
+    "options": [
+     "Rarely",
+     "Sometimes",
+     "Always",
+     "Once"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The project sets the frequency to Always."
+   },
+   {
+    "question": "What should you do before progressing the test opportunity to a closed stage?",
+    "options": [
+     "Delete the guidance",
+     "Set the stage back to Negotiation/Review if you changed it while testing",
+     "Switch to Salesforce Classic",
+     "Deactivate the path"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit says to adjust the stage back to Negotiation/Review before progressing, then use Select Closed Stage to choose Closed Won."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

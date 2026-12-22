@@ -1,0 +1,246 @@
+{
+ "guide": {
+  "overview": "This unit explains the layered Salesforce architecture and the key terms you need to know: trust, multitenancy, Data 360, metadata and the API. Everything Salesforce offers lives in the trusted, multitenant cloud. The platform sits at the foundation and is powered by metadata. It includes low-code tools, workflow automation, AI and robust APIs. Data 360 is built into the platform. Salesforce apps such as Sales Cloud and Marketing Cloud Engagement, and the apps you build, sit on top of the platform. Platform technologies such as predictive and generative AI and the development framework are integrated into everything. The unit takes about 10 minutes. Its learning objectives are to define key architecture terms, find trust information, and explain at least one use case for Salesforce APIs.",
+  "key_learnings": [
+   {
+    "heading": "What Is the Salesforce Architecture?",
+    "points": [
+     "Think of the architecture as layers stacked on top of each other, like a many-layered cake.",
+     "Salesforce is a cloud company. Everything it offers resides in the trusted, multitenant cloud.",
+     "The platform is the foundation of the services. It is powered by metadata and includes low-code tools, workflow automation, AI and robust APIs for development.",
+     "Data 360 is a data engine designed for massive scale. It is built into the platform and is part of the metadata framework, so you can connect data and take action on it.",
+     "All Salesforce apps sit on top of the platform. This includes prebuilt offerings like Sales Cloud and Marketing Cloud Engagement, and apps you build yourself. All of them have consistent, powerful functionality.",
+     "Everything is integrated. Predictive and generative AI and the development framework are built into everything Salesforce offers and everything you build. They can be used with conversational AI like Salesforce Agents, and in Slack.",
+     "The five extra-important terms are trust, multitenancy, data, metadata and the API."
+    ]
+   },
+   {
+    "heading": "Why Trust the Cloud?",
+    "points": [
+     "Trust is Salesforce's top priority. Customers keep sensitive data in their org and also build business-critical functionality on the platform.",
+     "trust.salesforce.com is the trust site. Use it to view performance data and learn how Salesforce secures your data. It also shows planned maintenance that might affect your access to Salesforce.",
+     "The Einstein Trust Layer focuses on AI safety. It adds security guardrails so you can use generative AI with company and customer data without compromising data privacy or governance."
+    ]
+   },
+   {
+    "heading": "Sharing Is Caring in the Multitenant Cloud",
+    "points": [
+     "Salesforce is like an apartment building. Your company has its own space, and your neighbors range from small shops to multinationals.",
+     "Multitenancy means sharing resources. All customers get a core set of services in the multitenant cloud. Whatever your business size, you get the same computing power, data storage and core features.",
+     "Trust and multitenancy go hand in hand. Your data stays secure even though you share space with other companies.",
+     "Multitenancy makes automatic, seamless upgrades throughout the year possible. You never install new features or worry about hardware."
+    ]
+   },
+   {
+    "heading": "The Data 360 Difference",
+    "points": [
+     "Data 360 is a hyperscale data engine natively built into the Salesforce platform and usable across it.",
+     "It is not a traditional database. It is a data lakehouse, an architecture that handles both structured and unstructured data and harmonizes it so all platform tools can use it.",
+     "It does three main things. First, it connects and surfaces data to make every Salesforce Cloud better, using data inside and outside Salesforce. Second, it unlocks data trapped in other warehouses or lakes through zero copy integrations, so you connect to other systems without duplicating data. Third, it powers trusted predictive and generative AI by grounding AI in your complete business context.",
+     "Examples from Dreamhouse Realty: surfacing web interactions, such as a buyer favoriting properties, in a real-time activity feed. It also gives service agents broader, more accurate client and support history, and it fuels new apps such as embedded AI prompts.",
+     "It complements CRM data like cases and opportunities with data that arrives instantly and at much higher volumes, accessible and actionable on the same platform."
+    ]
+   },
+   {
+    "heading": "The Magic of Metadata",
+    "points": [
+     "Metadata is data about data. It is the shell that holds the content for any information you collect in your org.",
+     "Example: on a Property record, the values Boston, $500,000 and 3 are data. The Property object and its empty fields (address, price, number of bedrooms) are metadata.",
+     "Metadata also includes page layouts, security settings and other customizations to the structure of your org. All standard and custom configurations, functionality and code in your org are metadata.",
+     "Salesforce knows how to store and serve metadata immediately after you create it, which is part of why you can move fast.",
+     "Metadata gives structure to your org. It determines whether you enter a price or a number, lets an address reference a map using geolocation, and lets a contact relate to multiple objects."
+    ]
+   },
+   {
+    "heading": "All About That API",
+    "points": [
+     "An application programming interface (API) lets different pieces of software connect and exchange information. It is like a USB-C port: you don't need to know how it works internally.",
+     "When you add a custom object or field, the platform automatically creates an API name, such as `{!Contact.Name}`. It is an access point between your org and the database and is used to retrieve metadata and data.",
+     "Because of the API name, you can use a contact's Name field in many places, such as the Salesforce mobile app, a custom page or an email template.",
+     "All your data and metadata is API enabled. Every time you use Salesforce, standard or custom, you interact with the API.",
+     "The API gives Salesforce great flexibility to build unique, creative solutions beyond normal business software."
+    ]
+   },
+   {
+    "heading": "Resources",
+    "points": [
+     "Salesforce Trust, Trailhead: The Einstein Trust Layer, Trailhead: Data 360-Powered Experiences, and Salesforce Help: Data 360 Glossary of Terms."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Multitenancy",
+    "definition": "A model in which many customers share resources such as computing power, data storage and core features in the same cloud, like tenants in an apartment building."
+   },
+   {
+    "term": "Metadata",
+    "definition": "Data about data. It covers the structure and configuration of your org: objects, fields, page layouts, security settings, customizations and code."
+   },
+   {
+    "term": "Data 360",
+    "definition": "A hyperscale data engine built natively into the Salesforce platform. It is a data lakehouse that harmonizes structured and unstructured data."
+   },
+   {
+    "term": "Data lakehouse",
+    "definition": "An architecture that handles both structured and unstructured data and harmonizes it so platform tools can use it."
+   },
+   {
+    "term": "Zero copy integration",
+    "definition": "A way to connect to data in other warehouses or lakes and work with it in Salesforce without duplicating it."
+   },
+   {
+    "term": "API (application programming interface)",
+    "definition": "A way for different pieces of software to connect to each other and exchange information."
+   },
+   {
+    "term": "API name",
+    "definition": "An identifier the platform creates automatically for a custom object or field, for example `{!Contact.Name}`. It is an access point between your org and the database."
+   },
+   {
+    "term": "Einstein Trust Layer",
+    "definition": "Security guardrails that let you use generative AI with company and customer data without compromising data privacy or governance."
+   },
+   {
+    "term": "trust.salesforce.com",
+    "definition": "The Salesforce trust site, with performance data, security information and planned maintenance."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can describe the layers: the multitenant cloud, the metadata-powered platform with Data 360, and the apps on top.",
+   "I know trust.salesforce.com shows performance data, security information and planned maintenance.",
+   "I can explain what the Einstein Trust Layer does.",
+   "I can define multitenancy and why it enables automatic upgrades.",
+   "I can explain Data 360 as a data lakehouse and name its three main functions.",
+   "I can define metadata and tell metadata apart from data, using the Property example.",
+   "I can explain what an API name is and give a use case, such as reusing `{!Contact.Name}` in mobile, custom pages and email templates.",
+   "I know all data and metadata in Salesforce is API enabled."
+  ],
+  "quiz": [
+   {
+    "question": "Where can you find information about how we secure your data, planned maintenance, and performance data?",
+    "options": [
+     "In a multitenant apartment building",
+     "trust.salesforce.com",
+     "Data 360",
+     "In the Salesforce API"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "trust.salesforce.com is the Salesforce trust site. It shows performance data, how data is secured and planned maintenance. The apartment building is only an analogy for multitenancy, Data 360 is a data engine, and the API connects software."
+   },
+   {
+    "question": "Metadata refers to what?",
+    "options": [
+     "Everything in your Salesforce org, including your customer and user data",
+     "A representation of your standard functionality, without customizations",
+     "Data about data",
+     "Configuration-based modifications only"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Metadata is data about data: the structure and configuration of the org. It covers standard and custom configurations, functionality and code. So it is not the customer data itself, and it is not limited to standard functionality or to configuration."
+   },
+   {
+    "question": "What does multitenancy mean in Salesforce?",
+    "options": [
+     "Each customer has its own dedicated hardware",
+     "Customers share resources such as computing power, storage and core features in the cloud",
+     "Only large companies can share services",
+     "Customers must install upgrades themselves"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Multitenancy means sharing resources. All customers, whatever their size, get the same core services. Upgrades are automatic and seamless, and there is no hardware to manage."
+   },
+   {
+    "question": "Which of these are metadata? Select all that apply.",
+    "options": [
+     "The Property object and its empty price field",
+     "A page layout",
+     "The value $500,000 in a price field",
+     "Security settings"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "Objects, fields, page layouts and security settings give structure to the org, so they are metadata. The value $500,000 is data stored in a field."
+   },
+   {
+    "question": "Which statements about Data 360 are true? Select all that apply.",
+    "options": [
+     "It is a data lakehouse handling structured and unstructured data",
+     "It is a traditional database",
+     "It uses zero copy integrations to connect to other systems without duplicating data",
+     "It helps ground AI in your complete business context"
+    ],
+    "correct": [
+     0,
+     2,
+     3
+    ],
+    "explanation": "Data 360 is a hyperscale data lakehouse, not a traditional database. It supports zero copy integrations and grounds predictive and generative AI in business context."
+   },
+   {
+    "question": "What is the purpose of the Einstein Trust Layer?",
+    "options": [
+     "To schedule maintenance windows",
+     "To add security guardrails so generative AI can be used without compromising data privacy or governance",
+     "To create API names for custom fields",
+     "To store unstructured data"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Einstein Trust Layer focuses on AI safety. It protects data privacy and governance when generative AI is used with company and customer data."
+   },
+   {
+    "question": "What happens when you add a custom object or field?",
+    "options": [
+     "You must write an API manually",
+     "The platform automatically creates an API name that serves as an access point to the database",
+     "Nothing is stored until you deploy",
+     "It becomes visible on trust.salesforce.com"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The platform automatically creates an API name, such as `{!Contact.Name}`. Salesforce uses it to retrieve the metadata and data, which lets you reuse the field in many places."
+   },
+   {
+    "question": "Why does the unit compare APIs to a USB-C port?",
+    "options": [
+     "APIs only work with hardware",
+     "You can connect things without knowing the internal details of how information passes",
+     "APIs are limited to mobile devices",
+     "APIs make data unstructured"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Like plugging a phone into a USB-C port, APIs let you connect apps and systems without knowing the specifics. The underlying technology handles how information passes."
+   },
+   {
+    "question": "Which is the best description of where Salesforce apps like Sales Cloud sit in the architecture?",
+    "options": [
+     "Below the platform as the foundation",
+     "On top of the platform, along with apps you build",
+     "Outside the multitenant cloud",
+     "Inside Data 360 only"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The platform is the foundation. All Salesforce apps, prebuilt ones like Sales Cloud and Marketing Cloud Engagement and the ones you build, sit on top of it."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

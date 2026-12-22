@@ -1,0 +1,265 @@
+{
+ "guide": {
+  "overview": "This unit explains how to create custom buttons and links in Lightning Experience and add them to page layouts. Custom buttons and links connect users to external URLs, Visualforce pages, your intranet, or back-office systems, and they can pass Salesforce data to the target through merge fields. There are three types: list buttons (on related lists), detail page links (in the Links section of the record details) and detail page buttons (in the actions menu of the highlights panel). In every case you define the button or link in Object Manager under Buttons, Links, and Actions, and then add it to the page layout so that users can see it.",
+  "key_learnings": [
+   {
+    "heading": "Custom buttons and links: purpose",
+    "points": [
+     "Custom buttons and links let you add shortcuts to pages inside or outside your org on object and record detail pages. They integrate Salesforce data with external URLs, applications, your company intranet, or back-office systems.",
+     "Custom links can point to an external URL (such as www.google.com), a Visualforce page, or your intranet. Custom buttons can connect users to external applications such as web pages and can launch custom links.",
+     "You can choose display window properties that determine how the target of a link or button is displayed.",
+     "Custom links can include Salesforce fields as merge-field tokens in the URL, for example https://search.yahoo.com/bin/search?p={!Account_Name}.",
+     "If the button or link needs to launch a custom page or other code, consider a Visualforce page.",
+     "In Lightning Experience, custom buttons and links live on page layouts and appear in different areas of a Lightning page."
+    ]
+   },
+   {
+    "heading": "The three types and where they appear",
+    "points": [
+     "List button: appears on a related list on an object record page.",
+     "Detail page link: appears in the Links section of the record details on an object record page.",
+     "Detail page button: appears in the actions menu in the highlights panel of a record page.",
+     "Detail page buttons and links can do the same things, so choose based on where and how you want them to appear.",
+     "Buttons and links must be added to a page layout before users can see them."
+    ]
+   },
+   {
+    "heading": "Creating a custom list button",
+    "points": [
+     "A list button created for an object can be added to that object's related list when the list appears on other objects. For example, an Energy Audits related list appears on accounts because of a lookup relationship field.",
+     "Example: Maria uploads a guidelines PDF to Files, shares it, and creates a public link (Password toggle Off, Create Link, Create, Copy Link, Done).",
+     "In Setup, go to Object Manager, then the object (Energy Audit), then Buttons, Links, and Actions, then New Button or Link. Name it Audit Guidelines and select List Button.",
+     "Paste the file URL into the formula editor. Because the file is local to your org, use only the part after the domain, such as /sfc/p/....",
+     "The formula editor lets you add merge fields and operators to include Salesforce data. Save, then click OK.",
+     "The button does not appear until you add it to the page layout: Object Manager, Account, Page Layouts, Account Layout, then the wrench icon on the Energy Audits related list. Expand Buttons, add Audit Guidelines to Selected Buttons, click OK, then Save.",
+     "To check it, open an account, click the Related tab and scroll to the Energy Audits related list."
+    ]
+   },
+   {
+    "heading": "Creating a custom detail page link",
+    "points": [
+     "Example: a link called Google This Account on Account. In Object Manager, Account, Buttons, Links, and Actions, click New Button or Link, and name it Google This Account.",
+     "Select Detail Page Link as the display type and leave the next two fields as they are.",
+     "In the formula editor enter https://www.google.com/search?q={!Account.Name}, then Save and OK. Quick Save saves and lets you keep editing. Saving validates the URL if the content source is URL.",
+     "Add it to the layout: Page Layouts, Account Layout, drag Google This Account from the Custom Links palette category into the Custom Links section.",
+     "Hover over the Custom Links section, click the wrench icon, select Detail Page in Section Properties, click OK, then save the layout.",
+     "To see it, open an account, click the Details tab and scroll to the bottom.",
+     "Custom detail page links are supported only on record pages that do not use Dynamic Forms."
+    ]
+   },
+   {
+    "heading": "Creating a custom detail page button",
+    "points": [
+     "Example: a button called Map Location on Account that shows the account's address in Google Maps. Select Detail Page Button as the display type.",
+     "The URL is http://maps.google.com/maps?q={!Account_BillingStreet}%20{!Account_BillingCity}%20{!Account_BillingState}%20{!Account_BillingPostalCode}. The merge fields pass data from the record the button is clicked on into the URL.",
+     "Save, then add it to Account Layout by dragging Map Location from the Buttons palette category into the Custom Buttons area, then Save.",
+     "On an account record, the highlights panel shows compact layout fields and an actions menu. The menu combines standard buttons, custom buttons and actions from the page layout. Selecting Map Location opens a new window or tab with Google Maps.",
+     "Troubleshooting: if the button is missing from the actions menu, you may have overridden the default settings of the Salesforce Mobile and Lightning Experience Actions section. Fix it by dragging the missing buttons from the Mobile & Lightning Actions palette category into that section."
+    ]
+   },
+   {
+    "heading": "Challenge",
+    "points": [
+     "Create a custom button on Contact with Label Google Info and Name Google_Info. It opens https://www.google.com/search?q={!Contact.Name}. Add it to the Contact Layout page layout."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "List button",
+    "definition": "A custom button that appears on a related list on an object record page."
+   },
+   {
+    "term": "Detail page link",
+    "definition": "A custom link that appears in the Links section of the record details on a record page."
+   },
+   {
+    "term": "Detail page button",
+    "definition": "A custom button that appears in the actions menu in the highlights panel of a record page."
+   },
+   {
+    "term": "Merge field",
+    "definition": "A placeholder such as `{!Account.Name}` that inserts data from the record into a URL or formula."
+   },
+   {
+    "term": "Formula editor",
+    "definition": "The large text area used to define the target of a button or link, for example a URL, with merge fields and operators."
+   },
+   {
+    "term": "Content source",
+    "definition": "The setting that defines what the button or link opens, such as a URL or Visualforce page."
+   },
+   {
+    "term": "Dynamic Forms",
+    "definition": "A Lightning App Builder feature. Custom detail page links are not supported on record pages that use it."
+   },
+   {
+    "term": "Highlights panel",
+    "definition": "The top area of a record page, showing compact layout fields and the actions menu."
+   }
+  ],
+  "code_examples": [
+   {
+    "title": "Detail page link URL",
+    "language": "text",
+    "code": "https://www.google.com/search?q={!Account.Name}"
+   },
+   {
+    "title": "Detail page button URL with merge fields",
+    "language": "text",
+    "code": "http://maps.google.com/maps?q={!Account_BillingStreet}%20{!Account_BillingCity}%20{!Account_BillingState}%20{!Account_BillingPostalCode}"
+   },
+   {
+    "title": "Challenge button URL",
+    "language": "text",
+    "code": "https://www.google.com/search?q={!Contact.Name}"
+   }
+  ],
+  "revision_checklist": [
+   "I can name the three types of custom buttons and links and say where each appears.",
+   "I can create a button or link in Object Manager under Buttons, Links, and Actions.",
+   "I can use merge fields such as `{!Account.Name}` in a URL.",
+   "I can add a list button to a related list on a page layout.",
+   "I can add a detail page link to the Custom Links section and set it to Detail Page.",
+   "I can add a detail page button to the Custom Buttons area of a page layout.",
+   "I know that detail page links do not work on Dynamic Forms pages.",
+   "I know how to fix a custom button missing from the actions menu."
+  ],
+  "quiz": [
+   {
+    "question": "Where does a custom list button appear?",
+    "options": [
+     "On a related list on an object record page",
+     "In the Links section of the record details",
+     "In the actions menu of the highlights panel",
+     "In the global header"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "List buttons appear on related lists. Detail page links appear in the Links section, and detail page buttons appear in the highlights panel actions menu."
+   },
+   {
+    "question": "Where does a detail page button appear in Lightning Experience?",
+    "options": [
+     "On a related list",
+     "In the Links section of the record details",
+     "In the actions menu in the highlights panel",
+     "Only in Salesforce Classic"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Detail page buttons appear in the actions menu in the highlights panel of a record page."
+   },
+   {
+    "question": "Which are valid targets for a custom link?",
+    "options": [
+     "An external URL",
+     "A Visualforce page",
+     "Your company intranet",
+     "Only standard Salesforce pages"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Custom links can link to an external URL, a Visualforce page or your intranet, so they are not limited to standard Salesforce pages."
+   },
+   {
+    "question": "What must you do before users can see a new custom button or link?",
+    "options": [
+     "Nothing; it appears automatically",
+     "Add it to the object's page layout",
+     "Restart the org",
+     "Create a Visualforce page"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Custom buttons and links must be added to an object's page layout before they can be used."
+   },
+   {
+    "question": "What does {!Account.Name} do in a custom link URL?",
+    "options": [
+     "Searches for the text Account.Name",
+     "Is a merge field replaced with the name of the current account",
+     "Creates a new account",
+     "Is ignored by Salesforce"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Merge fields pass data from the current record into the URL."
+   },
+   {
+    "question": "Which record pages do NOT support custom detail page links?",
+    "options": [
+     "Pages using Dynamic Forms",
+     "Pages with a compact layout",
+     "Account pages",
+     "Pages with related lists"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Custom detail page links are supported only on record pages that don't use Dynamic Forms."
+   },
+   {
+    "question": "The Map Location button is on the page layout but is not in the actions menu. What is a likely fix?",
+    "options": [
+     "Delete and recreate the object",
+     "Drag it from the Mobile & Lightning Actions palette category into the Salesforce Mobile and Lightning Experience Actions section",
+     "Change it to a list button",
+     "Enable Dynamic Forms"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "If you overrode the default Salesforce Mobile and Lightning Experience Actions section, missing buttons must be added there as actions."
+   },
+   {
+    "question": "For the public file link example, what do you put in the custom list button's formula editor?",
+    "options": [
+     "The full URL including domain",
+     "Only the part after the domain, such as /sfc/p/...",
+     "The file name only",
+     "The file's Salesforce ID"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The file is local to the org, so you use everything after the domain portion of the URL."
+   },
+   {
+    "question": "How do you add a list button to a related list on a page layout?",
+    "options": [
+     "Drag it into the Custom Links section",
+     "Click the wrench icon on the related list and add it to Selected Buttons",
+     "Add it in Flow Builder",
+     "Use the Files tab"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "You edit the related list with the wrench icon, expand Buttons, and add the button to Selected Buttons."
+   },
+   {
+    "question": "For the challenge, which values are required for the Contact button?",
+    "options": [
+     "Label Google Info, Name Google_Info, URL https://www.google.com/search?q={!Contact.Name}, added to Contact Layout",
+     "Label Google_Info, Name Google Info, added to Account Layout",
+     "Detail page link on Account",
+     "List button on Lead"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The challenge asks for a Contact button with label Google Info and name Google_Info that opens the Google search URL. It must be added to the Contact Layout."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

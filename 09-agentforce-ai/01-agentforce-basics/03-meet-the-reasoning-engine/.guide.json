@@ -1,0 +1,268 @@
+{
+ "guide": {
+  "overview": "This unit introduces the reasoning engine that powers Agentforce, called the Atlas reasoning engine. It explains what the engine does, walks through how a user message is processed step by step, and then introduces Agentforce Builder, the workspace in Agentforce Studio where agents are created, customized and tested. By the end you should be able to define the reasoning engine, explain how it works, navigate to Agentforce Builder, and describe its main features (Explorer, Canvas, Preview, Canvas/Script toggle and Agentforce Assistant).",
+  "key_learnings": [
+   {
+    "heading": "What a reasoning engine is",
+    "points": [
+     "The reasoning engine is like the conductor of an orchestra. It orchestrates how subagents and actions handle a user's request.",
+     "Subagents and actions are the building blocks of an agent. The reasoning engine decides when to launch them during a conversation.",
+     "The reasoning engine behind Agentforce is the Atlas reasoning engine, which is graph-based. Think of it as a flowchart of nodes, variables and transitions, so agents can follow specific, predictable paths.",
+     "Unlike strictly prompt-based reasoning engines, Atlas separates an agent's big-picture workflow from its conversational skills.",
+     "Atlas uses Agent Script, the language for building agents, to combine programmatic expressions with natural language instructions.",
+     "The result is hybrid reasoning. It gives the predictability and control that enterprises demand, plus the flexibility and creativity of large language models (LLMs)."
+    ]
+   },
+   {
+    "heading": "How a user message flows through Atlas",
+    "points": [
+     "Step 1: A user enters a question or request.",
+     "Step 2: The agent routes to the subagent defined as the starting subagent.",
+     "Step 3: The agent resolves the subagent's reasoning instructions in the order they are written. This part is deterministic: programmatic expressions are resolved before the agent talks to the LLM. If the agent transitions to a different subagent, it redirects the conversation immediately.",
+     "Step 4: Once reasoning is complete, the agent builds a prompt from the resulting instructions. The prompt includes agent-level instructions, the recent conversation history, the resolved instructions, and the actions available to the subagent.",
+     "Step 5: The agent sends the prompt to the LLM, which analyzes the information and decides the next step. The LLM either responds to the user, which completes the reasoning loop, or calls an action. If it calls an action, the agent fires that action and any after-action logic tied to it.",
+     "When the user replies with a follow-up or a new topic, that response restarts the journey behind the scenes."
+    ]
+   },
+   {
+    "heading": "Getting to Agentforce Builder",
+    "points": [
+     "Agentforce Studio is the central hub for creating and managing AI agents. It provides tools to build, customize, test and monitor them.",
+     "To open it, click the App Launcher, search for and select Agentforce Studio, then click Agents if you don't see the All Agents page.",
+     "To start an agent, click New Agent and describe in natural language what you want it to do. Agentforce then creates a new agent in the builder, which gives you a head start.",
+     "The unit's example is Linda building an agent for Cloud Kicks, a custom sneaker retailer. The agent handles general questions, order management, shipping management, product recommendations, nearby store lookup, and trail recommendations for hikers and runners."
+    ]
+   },
+   {
+    "heading": "Main features of Agentforce Builder",
+    "points": [
+     "Explorer: view and navigate all of the agent's assets and components in one place. This includes agent settings, subagents and their actions, data sources and connections, and more.",
+     "Canvas: a document-style editor for modifying the agent or viewing its details. You can build in natural language in Canvas view.",
+     "Script view: toggle to it to see the scripting language with syntax highlighting and real-time validation.",
+     "Canvas/Script switch: moves between the natural-language Canvas view and the code-based Script view.",
+     "Preview: test the agent by entering utterances. For each message you can see a summary of the agent's reasoning and behavior.",
+     "Agentforce Assistant: a built-in AI assistant that helps you build, debug and refine your agent.",
+     "Further learning: the New Agentforce Builder: Quick Look badge, the Quick Start: Assemble Your First Agent with Agentforce badge, and the Agentforce implementation guides."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Reasoning engine",
+    "definition": "The component that orchestrates how subagents and actions handle a user's request, much like an orchestra conductor."
+   },
+   {
+    "term": "Atlas reasoning engine",
+    "definition": "The graph-based reasoning engine that powers Agentforce. It uses hybrid reasoning."
+   },
+   {
+    "term": "Hybrid reasoning",
+    "definition": "Combining programmatic expressions with natural language instructions. It gives predictability and control along with LLM flexibility."
+   },
+   {
+    "term": "Agent Script",
+    "definition": "The language for building agents. It combines programmatic expressions with natural language instructions."
+   },
+   {
+    "term": "Starting subagent",
+    "definition": "The subagent the agent routes to first when a user message arrives."
+   },
+   {
+    "term": "Deterministic",
+    "definition": "Describes the step where programmatic expressions in the reasoning instructions are resolved in order before the LLM is called."
+   },
+   {
+    "term": "Agentforce Studio",
+    "definition": "The central hub, opened from the App Launcher, for creating, customizing, testing and monitoring AI agents."
+   },
+   {
+    "term": "Agentforce Builder",
+    "definition": "The one-stop workspace for creating, customizing and testing agents. It has Explorer, Canvas, Script view, Preview and Agentforce Assistant."
+   },
+   {
+    "term": "Explorer",
+    "definition": "The builder panel for viewing and navigating all the agent's assets and components."
+   },
+   {
+    "term": "Canvas",
+    "definition": "A document-style editor for building and viewing an agent in natural language."
+   },
+   {
+    "term": "Script view",
+    "definition": "The code-based view with syntax highlighting and real-time validation."
+   },
+   {
+    "term": "Preview",
+    "definition": "The builder panel for testing the agent with utterances. It shows a summary of the agent's reasoning for each message."
+   },
+   {
+    "term": "Agentforce Assistant",
+    "definition": "The built-in AI assistant that helps build, debug and refine an agent."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can describe the reasoning engine as the orchestra conductor of subagents and actions.",
+   "I know Atlas is graph-based and uses hybrid reasoning through Agent Script.",
+   "I can list the five steps a user message follows through Atlas.",
+   "I can name the four things included in the prompt sent to the LLM.",
+   "I know the instruction-resolution step is deterministic and happens before the LLM is called.",
+   "I can explain that the LLM either responds or calls an action.",
+   "I can navigate App Launcher > Agentforce Studio > Agents > New Agent.",
+   "I can state what Explorer, Canvas, Script view, Preview and Agentforce Assistant do."
+  ],
+  "quiz": [
+   {
+    "question": "What’s the primary role of the reasoning engine in Agentforce?",
+    "options": [
+     "To store user data",
+     "To interpret user requests and select the right subagents and actions",
+     "To design the user interface",
+     "To manage the agent’s schedule"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The reasoning engine is like an orchestra conductor. It orchestrates how subagents and actions handle a user's request. It doesn't store data, design the UI or manage schedules."
+   },
+   {
+    "question": "What does the Explorer in Agentforce Builder allow you to do?",
+    "options": [
+     "Test and debug your AI agent.",
+     "Switch between Script View and Canvas View.",
+     "Interact with an AI assistant that can help you build your AI agent.",
+     "View and navigate all the assets of your AI agent."
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Explorer shows all of the agent's assets and components in one place. Testing is Preview, switching views is the Canvas/Script toggle, and the AI helper is Agentforce Assistant."
+   },
+   {
+    "question": "What is the name of the reasoning engine that powers Agentforce?",
+    "options": [
+     "Atlas reasoning engine",
+     "Einstein Trust Layer",
+     "Data Cloud engine",
+     "Flow Orchestrator"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Agentforce is powered by the graph-based Atlas reasoning engine."
+   },
+   {
+    "question": "What does hybrid reasoning combine?",
+    "options": [
+     "Programmatic expressions and natural language instructions",
+     "Two different LLMs",
+     "Apex and SOQL",
+     "Canvas and Preview"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Atlas uses Agent Script to combine programmatic expressions with natural language instructions. This gives predictability plus LLM flexibility."
+   },
+   {
+    "question": "In the Atlas reasoning flow, what happens immediately after a user enters a request?",
+    "options": [
+     "The prompt is sent to the LLM",
+     "The agent routes to the subagent defined as the starting subagent",
+     "The action fires",
+     "The agent deletes the conversation history"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Step 2 routes the request to the starting subagent. Resolving instructions, building the prompt and calling the LLM come later."
+   },
+   {
+    "question": "Which items are included in the prompt the agent sends to the LLM?",
+    "options": [
+     "Agent-level instructions",
+     "Recent conversation history",
+     "Resolved instructions",
+     "Actions available to the subagent",
+     "The org's full database"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "The prompt contains agent-level instructions, recent conversation history, resolved instructions and the subagent's available actions. It doesn't contain the whole database."
+   },
+   {
+    "question": "Why is the instruction-resolution step described as deterministic?",
+    "options": [
+     "The LLM generates the same text every time",
+     "Programmatic expressions are resolved in order before the agent talks to the LLM",
+     "Users can't change the subagent",
+     "It happens after the response is sent"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The agent resolves reasoning instructions in the order they are written, and it resolves programmatic expressions before involving the LLM."
+   },
+   {
+    "question": "After the LLM analyzes the prompt, what can it do?",
+    "options": [
+     "Only respond to the user",
+     "Only call an action",
+     "Either respond to the user or call an action",
+     "Edit the Agent Script"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The LLM can respond to the user, which completes the reasoning loop, or execute an action along with any after-action logic."
+   },
+   {
+    "question": "How do you reach Agentforce Builder?",
+    "options": [
+     "Setup > Users",
+     "App Launcher > Agentforce Studio > Agents > New Agent, or open an existing agent",
+     "Developer Console > File > New",
+     "AppExchange > Install"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Open the App Launcher, select Agentforce Studio, click Agents if the All Agents page isn't showing, and click New Agent or open an agent."
+   },
+   {
+    "question": "Which Agentforce Builder feature lets you test the agent with utterances and see a summary of its reasoning?",
+    "options": [
+     "Explorer",
+     "Preview",
+     "Script view",
+     "Agentforce Assistant"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Preview is for testing with utterances. It shows a summary of the agent's reasoning and behavior for each message."
+   },
+   {
+    "question": "Which statements about Canvas and Script views are true?",
+    "options": [
+     "Canvas is a document-style, natural-language editor",
+     "Script view offers syntax highlighting and real-time validation",
+     "You can toggle between them",
+     "Script view is only available after deployment"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Canvas is natural language and Script is code-based with syntax highlighting and real-time validation. You can switch between them at any time."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

@@ -1,0 +1,235 @@
+{
+ "guide": {
+  "overview": "This unit is the exam overview page for the Salesforce Certified Platform Administrator certification. It describes who the credential is for, the exam format, time limit, fees, prerequisites, skills assessed, recommended preparation and related certifications. It does not teach technical Salesforce features. It tells you what to expect on exam day and how to prepare. Certified Platform Administrators build and manage trusted solutions on the Salesforce Platform. They administer and secure the lifecycle of users, data, apps and agents to ensure org health and maximize value.",
+  "key_learnings": [
+   {
+    "heading": "Certification at a glance",
+    "points": [
+     "The credential is the Salesforce Certified Platform Administrator.",
+     "Role: Administrator. Level: Intermediate.",
+     "Available languages: English, Japanese, French and Spanish.",
+     "Price: $200.00 (USD) or ¥30,000 (JPY).",
+     "Holders build and manage trusted solutions on the Salesforce Platform. They administer and secure the lifecycle of users, data, apps and agents to ensure org health and maximize value."
+    ]
+   },
+   {
+    "heading": "Who the exam is for and what it covers",
+    "points": [
+     "It is designed for people who have experience with Salesforce. They continuously look for ways to help their companies get more from additional features and capabilities.",
+     "It covers the breadth of applications, the features and functions available to an end user, and the configuration and management options available to an administrator.",
+     "Coverage spans the Sales, Service and Collaboration Clouds."
+    ]
+   },
+   {
+    "heading": "Exam details",
+    "points": [
+     "Content: 60 multiple-choice/multiple-select questions plus five non-scored questions.",
+     "Time allotted: 105 minutes.",
+     "Registration fee: USD 200 plus applicable taxes as required by local law, or JPY 30,000.",
+     "Retake fee: USD 100 plus applicable taxes as required by local law, or JPY 15,000. This is half the registration fee.",
+     "Prerequisite: none."
+    ]
+   },
+   {
+    "heading": "Skills needed",
+    "points": [
+     "App and Web Design",
+     "Data Analysis",
+     "Collaboration",
+     "Configuration Management",
+     "Customer Service"
+    ]
+   },
+   {
+    "heading": "Preparation and scheduling resources",
+    "points": [
+     "Skill up on Trailhead with the curated trailmix 'Prepare for your Salesforce Platform Administrator Exam'.",
+     "Instructor-led option: CRT101, 'Prepare for your Administrator Certification Exam' (1 day). It is an exam readiness class.",
+     "Instructor-led option: ADX201, 'Essentials for New Platform System Administrators' (5 days). It teaches how to administer custom Salesforce solutions using key platform features.",
+     "Scheduling resources: a video on scheduling an online-proctored exam (about 3 min 10 s), the article 'Schedule a Salesforce Certification Exam', and the Voucher Policies FAQ.",
+     "Policy resources: the Salesforce Certification Program Agreement and Code of Conduct, and the Program Terms for Learning and Certification Programs."
+    ]
+   },
+   {
+    "heading": "Related certifications",
+    "points": [
+     "Salesforce Certified Platform Administrator II: for seasoned administrators using advanced features. Prerequisites are required.",
+     "Salesforce Certified Platform App Builder: designs, builds and deploys custom apps using declarative customization.",
+     "Salesforce Certified Agentforce Sales Consultant: designs and implements Agentforce Sales solutions. Prerequisites are required.",
+     "Salesforce Certified Agentforce Service Consultant: designs and implements Agentforce Service solutions. Prerequisites are required."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Non-scored questions",
+    "definition": "Five extra questions on the exam, in addition to the 60 scored questions, that do not count toward your result."
+   },
+   {
+    "term": "Multiple-choice/multiple-select",
+    "definition": "The question formats on the exam. Some questions have one correct answer and others require selecting several."
+   },
+   {
+    "term": "Retake fee",
+    "definition": "The cost to retake the exam: USD 100 plus taxes, or JPY 15,000."
+   },
+   {
+    "term": "CRT101",
+    "definition": "A 1-day expert-led class that prepares you for the Administrator certification exam."
+   },
+   {
+    "term": "ADX201",
+    "definition": "A 5-day expert-led class, Essentials for New Platform System Administrators."
+   },
+   {
+    "term": "Online-proctored exam",
+    "definition": "An exam taken remotely under supervision. Salesforce provides a video and articles on how to schedule one."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Recall the exam format: 60 scored questions plus five non-scored, and 105 minutes.",
+   "Recall the fees: registration USD 200 / JPY 30,000, retake USD 100 / JPY 15,000.",
+   "Remember there is no prerequisite.",
+   "List the four languages: English, Japanese, French, Spanish.",
+   "List the five skills needed.",
+   "Know that the exam covers the Sales, Service and Collaboration Clouds.",
+   "Distinguish CRT101 (1 day) from ADX201 (5 days).",
+   "Name the four related certifications and which require prerequisites.",
+   "Know where to find scheduling, voucher and code of conduct resources."
+  ],
+  "quiz": [
+   {
+    "question": "How many questions does the Platform Administrator exam contain, according to the exam details?",
+    "options": [
+     "60 scored questions only",
+     "60 multiple-choice/multiple-select questions plus five non-scored questions",
+     "65 scored questions",
+     "100 scored questions"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The exam has 60 multiple-choice/multiple-select questions plus five non-scored questions. The non-scored ones do not count toward the result."
+   },
+   {
+    "question": "How much time is allotted to complete the exam?",
+    "options": [
+     "60 minutes",
+     "90 minutes",
+     "105 minutes",
+     "120 minutes"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The time allotted is 105 minutes."
+   },
+   {
+    "question": "What is the USD retake fee for this exam?",
+    "options": [
+     "$50",
+     "$100",
+     "$200",
+     "There is no retake fee"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The retake fee is USD 100 plus applicable taxes (JPY 15,000). The $200 figure is the initial registration fee."
+   },
+   {
+    "question": "What is the prerequisite for taking the Platform Administrator exam?",
+    "options": [
+     "Platform App Builder certification",
+     "Platform Administrator II certification",
+     "Completion of ADX201",
+     "None"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "The page states the prerequisite is none. Administrator II requires prerequisites, but Administrator is not one of them."
+   },
+   {
+    "question": "Which languages is the exam offered in?",
+    "options": [
+     "English",
+     "Japanese",
+     "French",
+     "Spanish",
+     "German"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "The exam is offered in English, Japanese, French and Spanish. German is not listed."
+   },
+   {
+    "question": "Which skills are listed as needed for this exam?",
+    "options": [
+     "App and Web Design",
+     "Data Analysis",
+     "Collaboration",
+     "Configuration Management",
+     "Customer Service",
+     "Mobile Hardware Engineering"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "explanation": "The five listed skills are App and Web Design, Data Analysis, Collaboration, Configuration Management and Customer Service. Mobile Hardware Engineering is not listed."
+   },
+   {
+    "question": "Which Salesforce Clouds does the exam cover?",
+    "options": [
+     "Sales, Service and Collaboration Clouds",
+     "Marketing, Commerce and Analytics Clouds only",
+     "Only Sales Cloud",
+     "Only Service Cloud"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The exam covers the applications, end-user features and admin configuration options across the Sales, Service and Collaboration Clouds."
+   },
+   {
+    "question": "Which instructor-led class is the 1-day exam preparation class?",
+    "options": [
+     "ADX201",
+     "CRT101",
+     "Both ADX201 and CRT101",
+     "Neither"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "CRT101, 'Prepare for your Administrator Certification Exam', lasts 1 day. ADX201 lasts 5 days and teaches essentials for new platform system administrators."
+   },
+   {
+    "question": "Which related certifications are listed as requiring prerequisites?",
+    "options": [
+     "Platform Administrator II",
+     "Agentforce Sales Consultant",
+     "Agentforce Service Consultant",
+     "Platform App Builder"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Administrator II and both Agentforce Consultant certifications are marked 'Prerequisites Required'. Platform App Builder is not marked that way."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

@@ -1,0 +1,212 @@
+{
+ "guide": {
+  "overview": "This unit introduces approval processes in Salesforce. An approval process automates how records are approved in your org. You define the steps a record must go through, who approves at each step, and the actions that run based on what happens. The unit walks through an example (a request for a new position) and then shows how to plan an approval process for opportunities discounted more than 40%. The main lesson is to plan the business process before you automate it.",
+  "key_learnings": [
+   {
+    "heading": "What an approval process is",
+    "points": [
+     "An approval process automates how Salesforce records are approved in your org.",
+     "You specify the steps needed for a record to be approved and who approves at each step. Example: when an employee creates a time-off request, Salesforce automatically sends an approval request to the employee's manager.",
+     "You also specify the actions to take based on what happens during the process. Example: if a time-off request is approved, update fields on the employee's record. If it is rejected, send a notification to the employee."
+    ]
+   },
+   {
+    "heading": "Key components and how a record moves through them",
+    "points": [
+     "Initial submission actions occur when a user first requests approval. The default initial submission action locks the record, so other users (except approvers and admins) can't change it while it is pending approval.",
+     "Other possible submission actions: send an email alert, update a field on a record, create a task, send an outbound message, and run a flow.",
+     "Approval steps assign approval requests to users and define the chain of approval. In the new-position example, step 1 goes to the submitter's direct manager.",
+     "If the direct manager rejects, the final rejection actions run and set the position's approval status to Rejected.",
+     "If the direct manager approves, the record moves to the next step, approval from the CEO. A CEO rejection triggers the same final rejection actions.",
+     "If the CEO approves, the final approval actions run. They set the approval status to Approved, unlock the record for future updates, and notify the employee who requested the position.",
+     "Final approval actions occur only when a record is approved and there are no further approval steps."
+    ]
+   },
+   {
+    "heading": "Preplanning the discount approval scenario",
+    "points": [
+     "Scenario: a manager must approve opportunities discounted more than 40%, and the opportunity should show its approval status as Approved or Not Approved.",
+     "Plan the business process before you automate it. Doing so makes it much easier to configure in an automation tool.",
+     "To track each opportunity's discount percent, you need a custom field on Opportunity.",
+     "To track each opportunity's approval status, you need a custom field on Opportunity.",
+     "To request manager approval when the discount is more than 40%, you need an approval process on Opportunity.",
+     "To notify managers when a discount needs approval, you need an email template.",
+     "To update the opportunity's approval status when managers respond, you need approval actions (Field Update).",
+     "The scenario is simplified for the challenge. In the real world, you can use the standard discount field on an opportunity product and a roll-up summary field to add that value to the opportunity record."
+    ]
+   },
+   {
+    "heading": "Resources",
+    "points": [
+     "Salesforce Help: Prepare to Create a Classic Approval Process.",
+     "Salesforce Help: Limits and Considerations for Classic Approval Processes."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Approval process",
+    "definition": "An automation that defines the steps needed for a record to be approved, who approves at each step, and the actions to take based on the outcome."
+   },
+   {
+    "term": "Initial submission actions",
+    "definition": "Actions that occur when a user first submits a record for approval. The default action locks the record. Others include email alerts, field updates, tasks, outbound messages, and flows."
+   },
+   {
+    "term": "Approval step",
+    "definition": "A step that assigns approval requests to users and defines the chain of approval."
+   },
+   {
+    "term": "Final approval actions",
+    "definition": "Actions that run when a record is approved and no further steps remain, such as setting status to Approved, unlocking the record, and notifying the requester."
+   },
+   {
+    "term": "Final rejection actions",
+    "definition": "Actions that run when an approver rejects the record, such as setting the approval status to Rejected."
+   },
+   {
+    "term": "Record lock",
+    "definition": "The default submission action. It prevents users other than approvers and admins from changing a record while it is pending approval."
+   },
+   {
+    "term": "Field Update",
+    "definition": "An approval action used to update a field, such as the opportunity's approval status, when managers respond."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can define an approval process.",
+   "I can name its parts: steps, approvers, and actions.",
+   "I can explain what the default initial submission action does.",
+   "I can list other submission actions.",
+   "I can describe what happens on rejection and on final approval.",
+   "I know final approval actions run only when there are no further steps.",
+   "I can list what is needed to plan the 40% discount approval scenario.",
+   "I know to plan the process before building it."
+  ],
+  "quiz": [
+   {
+    "question": "In an approval process, the parts you define are:",
+    "options": [
+     "Steps, approvers, and actions",
+     "Requests, approvers, and approvees",
+     "Submission actions and CEO approvals",
+     "Submissions, authorizations, and Lightning actions"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "You specify the steps needed for approval, who approves at each step, and the actions taken based on what happens. The other options use terms that aren't the defined components. CEO approval is only one example step."
+   },
+   {
+    "question": "True or false: there’s no reason to plan an approval process before you start creating it.",
+    "options": [
+     "True",
+     "False"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "False. Planning the business process first makes it much easier to configure with an automation tool."
+   },
+   {
+    "question": "What does the default initial submission action do?",
+    "options": [
+     "Sends an email to the CEO",
+     "Locks the record so others (except approvers and admins) can't change it",
+     "Sets the status to Approved",
+     "Deletes the record"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The default submission action locks the record while it is pending approval. Approvers and admins can still change it."
+   },
+   {
+    "question": "Which are possible initial submission actions? Select all that apply.",
+    "options": [
+     "Send an email alert",
+     "Update a field on a record",
+     "Create a task",
+     "Run a flow"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "The unit lists email alerts, field updates, tasks, outbound messages, and running a flow as possible submission actions."
+   },
+   {
+    "question": "When do final approval actions occur?",
+    "options": [
+     "As soon as the first approver approves",
+     "Only when the record is approved and there are no further approval steps",
+     "When the record is submitted",
+     "Only when a record is rejected"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Final approval actions run only after approval with no remaining steps. Earlier approvals just move the record to the next step."
+   },
+   {
+    "question": "In the new-position example, what happens if the CEO rejects the request?",
+    "options": [
+     "The request goes back to the direct manager as a new step",
+     "The final rejection actions run, setting the approval status to Rejected",
+     "The final approval actions run",
+     "The record is deleted"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A rejection at any step triggers the same final rejection actions, which set the status to Rejected."
+   },
+   {
+    "question": "In the discount scenario, what is needed to request manager approval when the discount is more than 40%?",
+    "options": [
+     "An email template",
+     "A custom field (Opportunity)",
+     "An approval process (Opportunity)",
+     "A roll-up summary field"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "An approval process on Opportunity requests the approval. The email template only notifies managers, and the custom fields only track discount percent and approval status."
+   },
+   {
+    "question": "Which approval action updates the opportunity's approval status when managers respond?",
+    "options": [
+     "Field Update",
+     "Email template",
+     "Record lock",
+     "Roll-up summary"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The plan uses approval actions (Field Update) to update the approval status. Email templates are for notifying managers."
+   },
+   {
+    "question": "Which are final approval actions in the new-position example? Select all that apply.",
+    "options": [
+     "Set the approval status to Approved",
+     "Unlock the record for future updates",
+     "Notify the employee who requested the position",
+     "Set the approval status to Rejected"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Final approval sets the status to Approved, unlocks the record, and notifies the requester. Setting Rejected is a final rejection action."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

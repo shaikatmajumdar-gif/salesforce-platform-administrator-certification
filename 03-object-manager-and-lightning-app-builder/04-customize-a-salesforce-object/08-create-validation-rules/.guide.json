@@ -1,0 +1,209 @@
+{
+ "guide": {
+  "overview": "This unit is a hands-on project in which you create two validation rules to meet requests from Noah Larkin and Allison Wheeler. Validation rules let you specify your own criteria that prevent users from saving invalid data in one or more fields. The first rule is on Account. It requires a Support Plan Expiration Date when Has Support Plan is selected. The second rule is on Opportunity. It requires a Close Reason when the Stage is Closed Lost. An important point is that validation rules apply to both future and current data. An admin may need to populate data on existing records so that future integrations aren't blocked.",
+  "key_learnings": [
+   {
+    "heading": "Purpose of validation rules",
+    "points": [
+     "Validation rules let you specify your own criteria that prevent users from saving invalid data in one or more fields.",
+     "Noah Larkin wants all users to enter the support plan expiration date when the Has Support Plan checkbox is selected on an account.",
+     "Allison Wheeler wants sales reps to enter a Close Reason whenever an opportunity is lost.",
+     "Validation rules apply to both future data and current data. The admin may need to populate required data on existing records so future integrations aren't blocked."
+    ]
+   },
+   {
+    "heading": "Account validation rule steps",
+    "points": [
+     "From Setup, click Object Manager, select Account, select Validation Rules, then click New.",
+     "Rule Name: `Support_plan_expiration_date_required`. Ensure Active is selected.",
+     "Description: Support plan expiration date is required when account is marked as having support plan.",
+     "Error Condition Formula: `Has_Support_Plan__c = True && ISBLANK(Support_Plan_Expiration_Date__c)`. The rule fires (shows the error) when the formula evaluates to true.",
+     "Click Check Syntax to ensure there are no errors.",
+     "Error Message: You must enter an expiration date when an account has a support plan.",
+     "Error Location: Field, with Support Plan Expiration Date as the Field. Then click Save."
+    ]
+   },
+   {
+    "heading": "Opportunity validation rule steps",
+    "points": [
+     "From Setup, click Object Manager, select Opportunity, select Validation Rules, then click New.",
+     "Rule Name: `Close_reason_required_when_lost`. Ensure Active is selected.",
+     "Description: A close reason is required when opportunity is closed lost.",
+     "Error Condition Formula: `ISPICKVAL( StageName ,\"Closed Lost\") && ISBLANK(Close_Reason__c)`.",
+     "`ISPICKVAL` is used because `StageName` is a picklist field. You can't compare a picklist to text with `=`.",
+     "Click Check Syntax. Error Message: You must enter a close reason when opportunity is closed lost.",
+     "Error Location: Field, with Close Reason as the Field. Then click Save."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Validation rule",
+    "definition": "A rule with an error condition formula that prevents users from saving a record when the data is invalid."
+   },
+   {
+    "term": "Error Condition Formula",
+    "definition": "The formula that returns true when the data is invalid, which triggers the error message."
+   },
+   {
+    "term": "Error Location",
+    "definition": "Where the error message appears: at the top of the page or next to a specific field."
+   },
+   {
+    "term": "ISBLANK",
+    "definition": "A formula function that returns true if a field has no value."
+   },
+   {
+    "term": "ISPICKVAL",
+    "definition": "A formula function that checks whether a picklist field's value equals a given text value."
+   },
+   {
+    "term": "Check Syntax",
+    "definition": "A button that tests the formula for errors before you save."
+   }
+  ],
+  "code_examples": [
+   {
+    "title": "Account rule formula",
+    "language": "apex",
+    "code": "Has_Support_Plan__c = True && ISBLANK(Support_Plan_Expiration_Date__c)"
+   },
+   {
+    "title": "Opportunity rule formula",
+    "language": "apex",
+    "code": "ISPICKVAL( StageName ,\"Closed Lost\") && ISBLANK(Close_Reason__c)"
+   }
+  ],
+  "revision_checklist": [
+   "Explain what a validation rule does.",
+   "Know that validation rules affect existing and future data.",
+   "Recall the account rule name and formula.",
+   "Recall the opportunity rule name and formula.",
+   "Explain why `ISPICKVAL` is used for `StageName`.",
+   "Know the Error Location is Field for both rules.",
+   "Use Check Syntax before saving."
+  ],
+  "quiz": [
+   {
+    "question": "What is the purpose of a validation rule?",
+    "options": [
+     "To prevent users from saving invalid data based on criteria you specify",
+     "To automatically populate field values",
+     "To control which fields appear on a page layout",
+     "To track changes to field values over time"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Validation rules specify criteria that prevent users from saving invalid data in one or more fields. The other options describe defaults, page layouts and field history tracking."
+   },
+   {
+    "question": "Which formula enforces an expiration date when Has Support Plan is selected on an account?",
+    "options": [
+     "`Has_Support_Plan__c = True && ISBLANK(Support_Plan_Expiration_Date__c)`",
+     "`Has_Support_Plan__c = False && ISBLANK(Support_Plan_Expiration_Date__c)`",
+     "`Has_Support_Plan__c = True && NOT(ISBLANK(Support_Plan_Expiration_Date__c))`",
+     "`ISBLANK(Has_Support_Plan__c)`"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The formula must return true when the data is invalid: the checkbox is selected and the date is blank. The other options test the wrong conditions."
+   },
+   {
+    "question": "Why does the opportunity rule use ISPICKVAL?",
+    "options": [
+     "StageName is a picklist field",
+     "StageName is a checkbox",
+     "Close_Reason__c is a formula field",
+     "ISPICKVAL is required for all text comparisons"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Picklist values must be compared using ISPICKVAL, not with =."
+   },
+   {
+    "question": "What is the effect of validation rules on existing records?",
+    "options": [
+     "They apply only to new records",
+     "They apply to current and future data, so the admin may need to fix existing records",
+     "They never affect integrations",
+     "They delete invalid records"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Validation rules apply to both future and current data. Existing records may need data populated so that integrations aren't blocked."
+   },
+   {
+    "question": "Which Error Location setting is used in both rules in this project?",
+    "options": [
+     "Top of Page",
+     "Field",
+     "Page footer",
+     "Related list"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Both rules use Field as the Error Location, with Support Plan Expiration Date and Close Reason as the respective fields."
+   },
+   {
+    "question": "Where do you navigate to create the account validation rule?",
+    "options": [
+     "Setup > Object Manager > Account > Validation Rules > New",
+     "Setup > Process Automation > Flows",
+     "Setup > Object Manager > Opportunity > Fields",
+     "Setup > Users > Profiles"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "From Setup, open Object Manager, select Account, choose Validation Rules, and click New."
+   },
+   {
+    "question": "When does the opportunity rule display its error?",
+    "options": [
+     "When Stage is Closed Lost and Close Reason is blank",
+     "When Stage is Closed Won and Close Reason is blank",
+     "When Close Reason is filled in",
+     "Whenever an opportunity is saved"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The formula is true only when StageName is Closed Lost and Close_Reason__c is blank."
+   },
+   {
+    "question": "What should you do before saving a validation rule to confirm the formula is valid?",
+    "options": [
+     "Click Check Syntax",
+     "Click Deactivate",
+     "Delete the description",
+     "Run a report"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Check Syntax verifies the formula has no errors before saving."
+   },
+   {
+    "question": "Which are the rule names used in this project?",
+    "options": [
+     "`Support_plan_expiration_date_required`",
+     "`Close_reason_required_when_lost`",
+     "`Has_support_plan_rule`",
+     "`Stage_closed_lost_check`"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "The account rule is Support_plan_expiration_date_required and the opportunity rule is Close_reason_required_when_lost. The others are invented."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

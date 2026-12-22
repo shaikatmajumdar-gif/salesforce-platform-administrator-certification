@@ -1,0 +1,228 @@
+{
+ "guide": {
+  "overview": "This unit wraps up the AgentExchange badge. It shows Ursa Major using the Adoption Dashboards app in production to monitor user adoption. It then covers how to join the AgentExchange community (newsletter, Trailblazer Community, LinkedIn and X), where to get support for an installed solution, how to manage installs and subscriptions on the My Installs & Subscriptions page, and how to write a helpful review. It takes about 5 minutes and ends with a +100 point challenge.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives",
+    "points": [
+     "Describe how to connect with other experts on AgentExchange.",
+     "List the elements of a helpful review.",
+     "Discuss ways to manage your solutions.",
+     "Explain how to connect with AgentExchange on social media."
+    ]
+   },
+   {
+    "heading": "Monitor and improve adoption at Ursa Major",
+    "points": [
+     "A week after installing Adoption Dashboards in the test org, the app met Ursa Major's needs in its default configuration, so it was installed in production.",
+     "The User Adoption dashboard with live data shows who logs in to Salesforce regularly. It also shows people who could use a gentle nudge.",
+     "Those users can be contacted for hands-on training and shown how to sign up for Trailhead.",
+     "Ursa Major adds to its sales team every quarter, so the dashboard stays in place to monitor adoption on an ongoing basis."
+    ]
+   },
+   {
+    "heading": "Connect with AgentExchange",
+    "points": [
+     "Sign up for the AgentExchange newsletter for periodic updates.",
+     "Join the AgentExchange group on the Trailblazer Community to share success stories and learn how others use solutions such as Adoption Dashboards.",
+     "Connect with AgentExchange on LinkedIn and X to share with and learn from other audiences."
+    ]
+   },
+   {
+    "heading": "Get support",
+    "points": [
+     "For questions about an installed solution, first check the listing's Need help? section on the More Details tab.",
+     "Many providers offer email, phone, or self-service resources.",
+     "Support options depend on the solution provider. For issues with an installed solution, contact the provider directly."
+    ]
+   },
+   {
+    "heading": "Manage your solutions",
+    "points": [
+     "Log in to AgentExchange with an account that has permission to install apps and is connected to your Trailblazer profile, for example your Trailhead playground.",
+     "Click your profile image in the top right corner, then click My Installs & Subscriptions. The link can take a few moments to appear after you log in.",
+     "The page shows all accounts connected to your Trailblazer account, the solutions installed in them, and details about the installs.",
+     "Viewing as (A) switches between connected accounts. Only accounts with install permissions appear, so check permissions if an account is missing.",
+     "Filters (B) filter installs and subscriptions by status, such as Free Installs.",
+     "The arrow (C) lets you uninstall a solution or write a review.",
+     "More Info (D) gives details about connected accounts and the Account Switcher."
+    ]
+   },
+   {
+    "heading": "Write a review",
+    "points": [
+     "After you try or buy a solution, or work with a consultant, share your experience in a review. Reviews help newcomers and other experts decide whether a solution or consultant fits. They also help providers see what works and what doesn't, which drives improvements.",
+     "To write one, go to the Reviews tab on a listing and click Write Review. Anyone can write a review.",
+     "A great review is specific about your experience and gives detail for clarity and context.",
+     "A great review mentions what the solution does well and what it can improve.",
+     "A great review ties your experience to your business outcomes.",
+     "A great review is positive, friendly, and courteous."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "My Installs & Subscriptions",
+    "definition": "The AgentExchange page, reached from your profile image, that lists your connected accounts and the solutions installed in them. You can switch accounts, filter, uninstall, and write reviews from it."
+   },
+   {
+    "term": "Viewing as",
+    "definition": "The control on My Installs & Subscriptions that switches between your connected accounts."
+   },
+   {
+    "term": "Need help? section",
+    "definition": "The part of a listing's More Details tab that lists the provider's support options."
+   },
+   {
+    "term": "Trailblazer Community",
+    "definition": "The place to join the AgentExchange group to share success stories and learn from others."
+   },
+   {
+    "term": "Reviews tab",
+    "definition": "The tab on a listing where you click Write Review to share your experience."
+   },
+   {
+    "term": "User Adoption dashboard",
+    "definition": "A dashboard in the Adoption Dashboards app. It shows who logs in regularly and who may need a nudge."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can name three ways to connect with AgentExchange: the newsletter, the Trailblazer Community, and LinkedIn and X.",
+   "I know to check the Need help? section on the More Details tab for support, and to contact the provider directly.",
+   "I can navigate to My Installs & Subscriptions through my profile image.",
+   "I know what Viewing as, Filters, the arrow, and More Info do.",
+   "I know only accounts with install permissions show up on that page.",
+   "I can list the five elements of a helpful review.",
+   "I know reviews are written from a listing's Reviews tab with Write Review."
+  ],
+  "quiz": [
+   {
+    "question": "As you find more solutions for your production and sandbox orgs, how can you manage all of them?",
+    "options": [
+     "Ask your Salesforce admin to manage everything for you.",
+     "Go to the My Installs & Subscriptions page.",
+     "Browse AgentExchange collections.",
+     "Click the Reviews tab."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "My Installs & Subscriptions lists your connected accounts and the solutions installed in them. The Reviews tab is for writing reviews, and collections are for browsing. Asking an admin is not the described method."
+   },
+   {
+    "question": "There are many ways to engage with AgentExchange. What are ways you can connect with AgentExchange?",
+    "options": [
+     "Sign up for the AgentExchange newsletter.",
+     "Search for us in the phone book after AAA Towing.",
+     "Find us on LinkedIn and X.",
+     "A and B",
+     "A and C"
+    ],
+    "correct": [
+     4
+    ],
+    "explanation": "You can subscribe to the newsletter (A) and connect on LinkedIn and X (C). The phone book (B) is not a channel."
+   },
+   {
+    "question": "Where should you first look for support options for an installed solution?",
+    "options": [
+     "The Need help? section on the listing's More Details tab",
+     "The Reviews tab",
+     "The Filters menu on My Installs & Subscriptions",
+     "The AgentExchange newsletter"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The listing's Need help? section on the More Details tab shows the provider's support options, such as email, phone, or self-service."
+   },
+   {
+    "question": "Who is responsible for support of a solution you installed?",
+    "options": [
+     "The solution provider",
+     "Trailhead",
+     "Your Trailblazer Community group",
+     "Other reviewers"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Support options depend on the solution provider, so you contact the provider directly."
+   },
+   {
+    "question": "Which are elements of a helpful review? Select all that apply.",
+    "options": [
+     "Be specific about your experience",
+     "Tie your experience to business outcomes",
+     "Mention what the solution does well and what it can improve",
+     "Be positive, friendly, and courteous",
+     "Keep it vague to stay neutral"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "A helpful review is specific, detailed, balanced, tied to business outcomes, and courteous. Vague reviews don't give the clarity and context that readers need."
+   },
+   {
+    "question": "How do you write a review for a listing?",
+    "options": [
+     "Go to the listing's Reviews tab and click Write Review",
+     "Email the provider",
+     "Post on the Trailblazer Community",
+     "Click Uninstall"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Reviews are written from the Reviews tab on a listing by clicking Write Review. You can also reach the review option from the arrow on My Installs & Subscriptions."
+   },
+   {
+    "question": "You can't see one of your orgs on My Installs & Subscriptions. What is the most likely thing to check?",
+    "options": [
+     "Your account permissions for installing apps",
+     "Whether you subscribed to the newsletter",
+     "Whether you wrote a review",
+     "Your LinkedIn profile"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Only connected accounts where you have install permissions are displayed."
+   },
+   {
+    "question": "What can you do from My Installs & Subscriptions? Select all that apply.",
+    "options": [
+     "Switch between connected accounts with Viewing as",
+     "Filter by status, such as Free Installs",
+     "Uninstall a solution or write a review",
+     "Edit the provider's listing"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Viewing as, Filters, and the arrow (uninstall or write a review) are available. You can't edit a provider's listing."
+   },
+   {
+    "question": "Why did Ursa Major keep the User Adoption dashboard after reaching its goal?",
+    "options": [
+     "The sales team grows every quarter, so adoption needs ongoing monitoring",
+     "It's required by AgentExchange",
+     "It replaces Trailhead",
+     "It automatically trains users"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Ursa Major keeps adding to its sales team every quarter, so the dashboard keeps showing who needs a nudge."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

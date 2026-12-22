@@ -1,0 +1,222 @@
+{
+ "guide": {
+  "overview": "This unit is a short hands-on project (about 15 minutes) in which you add a custom summary formula to a report. You modify the existing Opportunities by Rep report so it shows only closed opportunities, add a summary formula called Win Rate (won divided by closed), and save the result as a new report called Sales Rep Win Rates in the Global Sales Reports folder. The goal is to show a VP of Sales how well each rep is closing deals, not just what is in their pipelines. The project is done in your own hands-on org.",
+  "key_learnings": [
+   {
+    "heading": "What summary formulas are",
+    "points": [
+     "Summary formulas calculate additional totals based on the numerical values in your report.",
+     "They go beyond the standard summaries (sum, average, max, min) used in an earlier step.",
+     "You can add up to five summary formulas to a summary report or a matrix report.",
+     "They create calculated summaries of numerical fields, for example a ratio such as win rate."
+    ]
+   },
+   {
+    "heading": "Business scenario",
+    "points": [
+     "The VP of Sales already knows what is in each rep's pipeline. She now wants to see how reps are closing deals.",
+     "The report shows what percentage of closed opportunities were actually won, by sales rep."
+    ]
+   },
+   {
+    "heading": "Step 1: Filter to closed opportunities",
+    "points": [
+     "Click the Reports tab.",
+     "Click the arrow next to the Opportunities by Rep report and select Edit.",
+     "In the Filters pane, click Opportunity Status, select Closed, then click Apply."
+    ]
+   },
+   {
+    "heading": "Step 2: Add the Win Rate summary formula",
+    "points": [
+     "Open the Outline pane. If options do not fit on screen, zoom out in your browser settings.",
+     "Click the arrow next to Columns and click Add Summary Formula.",
+     "Set Column Name to Win Rate.",
+     "Set Description to Ratio of won to closed opportunities.",
+     "Set Formula Output Type to Percent.",
+     "Set Decimal Points to 2.",
+     "On the Fields tab, search for won, select Won under Opportunity Information, choose Sum, and click Insert.",
+     "Place the cursor after SUM, type /, then search for and select Closed, choose Sum, and click Insert.",
+     "The formula must read `WON:SUM/CLOSED:SUM`.",
+     "Click Validate to check for errors, then click Apply.",
+     "At the bottom of the Preview pane, turn the Detail Rows toggle off."
+    ]
+   },
+   {
+    "heading": "Step 3: Save as a new report",
+    "points": [
+     "Click the arrow next to Save and choose Save As.",
+     "Report Name: Sales Rep Win Rates.",
+     "Click in the Report Unique Name box to auto-populate it. The unique name is not checked for this project.",
+     "Report Description: How well are my sales reps closing?",
+     "Make sure the folder is Global Sales Reports.",
+     "Click Save, then click Run."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Summary formula",
+    "definition": "A custom calculation on the numeric summaries of a summary or matrix report. A report can have up to five."
+   },
+   {
+    "term": "Formula Output Type",
+    "definition": "The data type of the formula result, such as Percent. This project uses Percent."
+   },
+   {
+    "term": "Validate",
+    "definition": "The button that checks the formula for errors before you apply it."
+   },
+   {
+    "term": "Detail Rows toggle",
+    "definition": "A Preview pane control that shows or hides individual record rows. Turn it off to see only the summaries."
+   },
+   {
+    "term": "Outline pane",
+    "definition": "The report builder pane where you manage columns, groupings and summary formulas."
+   },
+   {
+    "term": "Win Rate",
+    "definition": "The custom formula `WON:SUM/CLOSED:SUM`, the ratio of won to closed opportunities."
+   }
+  ],
+  "code_examples": [
+   {
+    "title": "Win Rate summary formula",
+    "language": "",
+    "code": "WON:SUM/CLOSED:SUM"
+   }
+  ],
+  "revision_checklist": [
+   "Summary formulas: up to five per summary or matrix report",
+   "Filter Opportunity Status = Closed",
+   "Formula Win Rate, Percent, 2 decimals",
+   "Formula is `WON:SUM/CLOSED:SUM`",
+   "Validate, then Apply, then turn Detail Rows off",
+   "Save As Sales Rep Win Rates in Global Sales Reports, then Run"
+  ],
+  "quiz": [
+   {
+    "question": "What is the maximum number of summary formulas you can add to a summary or matrix report?",
+    "options": [
+     "One",
+     "Three",
+     "Five",
+     "Ten"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The project states you can add up to five summary formulas to summary and matrix reports."
+   },
+   {
+    "question": "Which formula calculates the Win Rate in this project?",
+    "options": [
+     "`CLOSED:SUM/WON:SUM`",
+     "`WON:SUM/CLOSED:SUM`",
+     "`WON:SUM*CLOSED:SUM`",
+     "`WON:SUM-CLOSED:SUM`"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Win rate is the ratio of won to closed opportunities, so won is divided by closed. The reverse ratio would give a value over 100%."
+   },
+   {
+    "question": "Which Formula Output Type and decimal setting are used for the Win Rate formula?",
+    "options": [
+     "Number, 0",
+     "Currency, 2",
+     "Percent, 2",
+     "Percent, 0"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The project sets Formula Output Type to Percent and Decimal Points to 2."
+   },
+   {
+    "question": "Which filter change limits the Opportunities by Rep report to closed opportunities?",
+    "options": [
+     "Set Opportunity Status to Closed",
+     "Set Opportunity Status to Open",
+     "Remove all filters",
+     "Group by Stage"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "In the Filters pane you click Opportunity Status, select Closed, and click Apply."
+   },
+   {
+    "question": "Where do you start adding the summary formula?",
+    "options": [
+     "Outline pane, arrow next to Columns, Add Summary Formula",
+     "Filters pane, Add Filter",
+     "Dashboard editor",
+     "Setup, Formulas"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Open the Outline pane, click the arrow next to Columns, and choose Add Summary Formula."
+   },
+   {
+    "question": "What does clicking Validate do?",
+    "options": [
+     "Saves the report",
+     "Checks the formula for errors",
+     "Runs the report in a dashboard",
+     "Turns off Detail Rows"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Validate checks that the formula has no errors before you click Apply."
+   },
+   {
+    "question": "Why turn the Detail Rows toggle off?",
+    "options": [
+     "To delete the records",
+     "To show only the summarized values per rep instead of every record",
+     "To change the output type",
+     "To enable the formula"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Turning off Detail Rows hides the individual records so the Preview shows the grouped summaries, including Win Rate."
+   },
+   {
+    "question": "How should you save the modified report, and where?",
+    "options": [
+     "Save over Opportunities by Rep in the private folder",
+     "Save As a new report named Sales Rep Win Rates in the Global Sales Reports folder",
+     "Export it as a CSV",
+     "Clone it to a dashboard"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The project uses Save As to create a new report, Sales Rep Win Rates, in the Global Sales Reports folder. The original report stays unchanged."
+   },
+   {
+    "question": "Which statements about summary formulas are true? (Select all that apply.)",
+    "options": [
+     "They work on numeric fields in the report",
+     "They can be added to summary and matrix reports",
+     "They can be added to tabular reports",
+     "They extend the standard summaries"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "Summary formulas calculate on numeric values and extend the standard summaries. They are for summary and matrix reports, and the project does not offer them for tabular reports."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

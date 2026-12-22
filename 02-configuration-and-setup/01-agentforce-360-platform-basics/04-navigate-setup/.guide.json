@@ -1,0 +1,242 @@
+{
+ "guide": {
+  "overview": "This unit introduces Setup, the one-stop area where Salesforce admins customize, configure and support their org. You learn how to open Setup, what its main parts are (Object Manager, Setup Menu, Main Window), the three Setup menu categories (Administration, Platform Tools, Settings), how to use Quick Find, and five Setup pages every admin should know: Company Information, Users, Profiles, View Setup Audit Trail and Login History.",
+  "key_learnings": [
+   {
+    "heading": "Getting to Setup",
+    "points": [
+     "Setup is where you customize, configure and support your org. Admins spend a lot of time there.",
+     "You can open Setup from any page in your org. Click the gear menu at the top of the screen, then click Setup."
+    ]
+   },
+   {
+    "heading": "Key elements of the Setup area",
+    "points": [
+     "Object Manager: where you view and customize standard and custom objects in your org.",
+     "Setup Menu: quick links to pages for everything from managing users to changing security settings.",
+     "Main Window: shows the page you're working on. It starts on the Setup home page.",
+     "The Setup Menu is the trickiest part to navigate because it holds so many pages."
+    ]
+   },
+   {
+    "heading": "Finding pages: browse or Quick Find",
+    "points": [
+     "There are two ways to find a page. If you know where it is, expand the menu and select the page. If you don't, search in the Quick Find box.",
+     "Example: permission sets are in the Users menu under Administration, so you can open that menu and click Permission Sets. Otherwise, type permission sets in Quick Find.",
+     "Typing the first few letters of what you want into Quick Find is the easy way to find a page when you're unsure where it lives."
+    ]
+   },
+   {
+    "heading": "The three Setup menu categories",
+    "points": [
+     "Administration: manage users and data. You can add users, change permissions, import and export data, and create email templates.",
+     "Platform Tools: where most customization happens. You manage your data model, create apps, modify the user interface and deploy new features. If you do programmatic development, you manage your code here too.",
+     "Settings: manage company information and org security. You can add business hours, change your locale and view your org's history."
+    ]
+   },
+   {
+    "heading": "Top five Setup pages to know",
+    "points": [
+     "Company Information: an at-a-glance view of your org. It shows your org ID and licensing information, and lets you monitor limits such as data and file usage.",
+     "Users: reset passwords, create users, deactivate or freeze users, and view user information.",
+     "Profiles: manage who can see what with user profiles, and create custom profiles.",
+     "View Setup Audit Trail: shows 6 months of change history. It tells you who made changes and when, and helps you troubleshoot configuration issues.",
+     "Login History: shows 6 months of login history, including date, time, user and IP address. Use it for security tracking and adoption monitoring."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Setup",
+    "definition": "The area where admins customize, configure and support their org. You open it from the gear menu."
+   },
+   {
+    "term": "Object Manager",
+    "definition": "The part of Setup for viewing and customizing standard and custom objects."
+   },
+   {
+    "term": "Setup Menu",
+    "definition": "The menu of quick links to Setup pages, grouped into Administration, Platform Tools and Settings."
+   },
+   {
+    "term": "Main Window",
+    "definition": "The area of Setup that shows the page you're currently working on."
+   },
+   {
+    "term": "Quick Find",
+    "definition": "A search box in the Setup Menu for finding pages by typing part of their name."
+   },
+   {
+    "term": "Administration",
+    "definition": "Setup menu category for managing users and data."
+   },
+   {
+    "term": "Platform Tools",
+    "definition": "Setup menu category for most customization, such as the data model, apps, UI, deployment and code."
+   },
+   {
+    "term": "Settings",
+    "definition": "Setup menu category for company information and org security."
+   },
+   {
+    "term": "Company Information",
+    "definition": "Setup page with an org overview, org ID, licensing information and data and file usage limits."
+   },
+   {
+    "term": "View Setup Audit Trail",
+    "definition": "Setup page showing 6 months of org configuration changes, including who made them and when."
+   },
+   {
+    "term": "Login History",
+    "definition": "Setup page showing 6 months of login data, such as date, time, user and IP address."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can open Setup from the gear menu.",
+   "I can name the three parts of the Setup area: Object Manager, Setup Menu and Main Window.",
+   "I can name the three Setup menu categories and what each is for.",
+   "I can use Quick Find to locate a page such as Permission Sets.",
+   "I can say what each of the top five Setup pages is used for.",
+   "I know that Setup Audit Trail and Login History both cover 6 months."
+  ],
+  "quiz": [
+   {
+    "question": "What are the three main categories in the Setup menu?",
+    "options": [
+     "Object Management, Preferences, Groups",
+     "User Management, Settings, Security",
+     "Administration, Platform Tools, Settings",
+     "AppExchange, Profiles, Customizations"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The Setup menu is organized into Administration, Platform Tools and Settings. The other options mix in names that are not Setup menu categories."
+   },
+   {
+    "question": "What is an easy way to find what you're looking for in the Setup menu?",
+    "options": [
+     "Type the first few letters of what you're looking for in the Quick Find box.",
+     "Click headings and subheadings until you find what you're looking for.",
+     "Memorize what's in each category.",
+     "Click one of the main categories in the Setup menu, then look at the page to the right."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Quick Find searches the Setup menu as you type. Clicking through headings or memorizing the menu is slow, and the category pages don't list everything."
+   },
+   {
+    "question": "How do you open Setup from any page in your org?",
+    "options": [
+     "Click the gear menu at the top of the screen, then click Setup.",
+     "Open the App Launcher and search for Setup.",
+     "Click your profile photo and choose Settings.",
+     "Open Object Manager first."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The gear menu at the top of any page has the Setup link."
+   },
+   {
+    "question": "Which category would you use to import and export data or create email templates?",
+    "options": [
+     "Administration",
+     "Platform Tools",
+     "Settings",
+     "Object Manager"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Administration covers managing users and data, including adding users, changing permissions, importing and exporting data and creating email templates."
+   },
+   {
+    "question": "Where do you do most of your customization, such as creating apps and modifying the user interface?",
+    "options": [
+     "Administration",
+     "Platform Tools",
+     "Settings",
+     "Login History"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Platform Tools covers the data model, apps, UI and deploying features. It also holds code management."
+   },
+   {
+    "question": "Which Setup page would you use to find your org ID and monitor data and file usage?",
+    "options": [
+     "Company Information",
+     "Profiles",
+     "Login History",
+     "Users"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Company Information gives an at-a-glance view of the org, including the org ID, licensing information and usage limits."
+   },
+   {
+    "question": "Which Setup page helps you find out who changed a configuration and when, going back 6 months?",
+    "options": [
+     "Login History",
+     "View Setup Audit Trail",
+     "Company Information",
+     "Profiles"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "View Setup Audit Trail shows 6 months of change history. Login History shows logins, not configuration changes."
+   },
+   {
+    "question": "Which of these are shown in Login History? (Select all that apply.)",
+    "options": [
+     "Date and time of login",
+     "User",
+     "IP address",
+     "Who changed a profile setting"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Login History shows the date, time, user, IP address and more. Who changed a setting is in the Setup Audit Trail."
+   },
+   {
+    "question": "Which are the three key elements of the Setup area described in this unit? (Select all that apply.)",
+    "options": [
+     "Object Manager",
+     "Setup Menu",
+     "Main Window",
+     "Dashboard Builder"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The Setup area includes Object Manager, the Setup Menu and the Main Window. Dashboard Builder is not one of them."
+   },
+   {
+    "question": "Which Setup page would you use to reset a password or freeze a user?",
+    "options": [
+     "Users",
+     "Company Information",
+     "Login History",
+     "View Setup Audit Trail"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The Users page is for resetting passwords, creating users, deactivating or freezing users and viewing user information."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

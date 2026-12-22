@@ -1,0 +1,255 @@
+{
+ "guide": {
+  "overview": "In this unit, you act on a request from VP of Sales Allison Wheeler by creating custom formula fields on the Opportunity object. A formula field calculates its value from other fields. It can return a number, currency, text, date or checkbox value. You build three things. The first is a `Commission` currency field that pays 10 percent of `Amount`, but only when the opportunity is Closed Won. The second is a `Region/Zone` text field that pulls the Region and Zone values from the related account. The third is a `Discount Percentage` percent field plus an `Amount After Discount` currency formula that uses it. You work in Setup > Object Manager > Opportunity > Fields & Relationships.",
+  "key_learnings": [
+   {
+    "heading": "Formula field basics",
+    "points": [
+     "A custom formula field defines a calculation that references other fields. It displays a numeric, text, date or checkbox value that fits a business need.",
+     "You create one in Setup: Object Manager > the object > Fields & Relationships > New > Data Type Formula > Next.",
+     "You choose the Formula Return Type (for example Currency or Text) on the first screen, before you write the formula.",
+     "The formula editor has a Simple Formula tab and an Advanced Formula tab. It also has an Insert Field picklist, an Insert Operator picklist, a Functions list, and a Check Syntax button.",
+     "Always click Check Syntax before you continue, to catch errors.",
+     "Each field has a Description and Help Text. You also set field-level security (the Visible column) and then Save."
+    ]
+   },
+   {
+    "heading": "Commission field (Currency)",
+    "points": [
+     "Create the field on Opportunity with Field Label `Commission` and Field Name `Commission`. Set the return type to Currency.",
+     "The first version of the formula is `Amount * 0.1`. You build it by choosing Amount from Insert Merge Field, choosing the Multiply operator, and typing 0.1.",
+     "Description: Calculates sales rep commission of 10 percent when opportunity is won. Help Text: Sales rep commission when opportunity is won.",
+     "Field-level security: clear all the Visible checkboxes (select and deselect the Visible header), then select only Sales User and System Administrator. Click Next and Save.",
+     "Then edit the field and wrap the formula in an IF so commission is only calculated for won deals.",
+     "The final formula is `IF( ISPICKVAL( StageName , \"Closed Won\") , Amount * 0.1, 0)`.",
+     "`ISPICKVAL` is needed because Stage is a picklist field. A picklist field cannot be compared with `=` directly.",
+     "If the stage is Closed Won, the formula returns Amount times 0.1. Otherwise it returns 0."
+    ]
+   },
+   {
+    "heading": "Region/Zone field (Text)",
+    "points": [
+     "Create a formula field on Opportunity with Field Label `Region/Zone` and Field Name `Region_Zone`. Set the return type to Text.",
+     "The formula uses the Advanced Formula tab: `TEXT( Account.Region__c ) & \"/\" & TEXT( Account.Zone__c )`.",
+     "`TEXT()` converts the picklist values Region and Zone into text. These are custom fields on Account, reached through the Account relationship with Insert Field > Account>.",
+     "The `&` operator (Concatenate) joins the text pieces. The `\"/\"` literal goes between the two values.",
+     "Description: Displays the Region and Zone values from the account record. Help Text: Account region and zone.",
+     "Click Next, Next and Save. The field is visible to everyone because you keep the default field-level security."
+    ]
+   },
+   {
+    "heading": "Discount Percentage and Amount After Discount",
+    "points": [
+     "First create a custom Percent field on Opportunity called `Discount Percentage`, with Length 3. Make it visible only to Sales User and System Administrator, then click Next and Save.",
+     "Next create a formula field with Field Label `Amount After Discount` and Field Name `Amount_After_Discount`. Set the return type to Currency.",
+     "Use the Simple Formula tab: `Amount * ( 1 - Discount_Percentage__c )`.",
+     "You build it with Insert Field (Amount), Multiply, Open Parenthesis, 1, Subtract, Insert Field (Discount Percentage), and Close Parenthesis.",
+     "Description: Calculates the opportunity amount after any discount has been applied. Help Text: Opportunity amount after discount has been applied.",
+     "Click Next, Next and Save. The next step in the project after this one is creating record types."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Formula field",
+    "definition": "A read-only custom field whose value is calculated from a formula that references other fields."
+   },
+   {
+    "term": "Formula Return Type",
+    "definition": "The data type the formula result is returned as, such as Currency, Text, Date or Checkbox."
+   },
+   {
+    "term": "ISPICKVAL",
+    "definition": "A function that checks whether a picklist field's value equals a given text literal. Example: `ISPICKVAL( StageName , \"Closed Won\")`."
+   },
+   {
+    "term": "IF",
+    "definition": "A function that takes a logical test, a value if true and a value if false, and returns one of the two values."
+   },
+   {
+    "term": "TEXT",
+    "definition": "A function that converts a value, such as a picklist, number or date, into text."
+   },
+   {
+    "term": "Concatenate (&)",
+    "definition": "An operator that joins text values together."
+   },
+   {
+    "term": "Check Syntax",
+    "definition": "A button in the formula editor that validates the formula and reports errors."
+   },
+   {
+    "term": "Percent field",
+    "definition": "A custom field type that stores a percentage, such as `Discount Percentage`."
+   }
+  ],
+  "code_examples": [
+   {
+    "title": "Initial commission formula",
+    "language": "apex",
+    "code": "Amount * 0.1"
+   },
+   {
+    "title": "Commission only for Closed Won opportunities",
+    "language": "apex",
+    "code": "IF( ISPICKVAL( StageName , \"Closed Won\") , Amount * 0.1, 0)"
+   },
+   {
+    "title": "Region/Zone text formula",
+    "language": "apex",
+    "code": "TEXT( Account.Region__c ) & \"/\" & TEXT( Account.Zone__c )"
+   },
+   {
+    "title": "Amount After Discount formula",
+    "language": "apex",
+    "code": "Amount * ( 1 - Discount_Percentage__c )"
+   }
+  ],
+  "revision_checklist": [
+   "I can open the formula field wizard from Object Manager > Opportunity > Fields & Relationships > New.",
+   "I know to pick the return type before writing the formula.",
+   "I can write `Amount * 0.1` and then wrap it in `IF( ISPICKVAL( StageName , \"Closed Won\") , Amount * 0.1, 0)`.",
+   "I know why `ISPICKVAL` is used with Stage.",
+   "I can build `TEXT( Account.Region__c ) & \"/\" & TEXT( Account.Zone__c )`.",
+   "I can create the `Discount Percentage` percent field with Length 3.",
+   "I can write `Amount * ( 1 - Discount_Percentage__c )`.",
+   "I remember to click Check Syntax and to set field-level security to Sales User and System Administrator where required."
+  ],
+  "quiz": [
+   {
+    "question": "What formula return type should the Commission field use?",
+    "options": [
+     "Text",
+     "Currency",
+     "Percent",
+     "Checkbox"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Commission is a money amount calculated from `Amount`, so Currency is the right return type. Text would not hold a numeric money value."
+   },
+   {
+    "question": "Which formula calculates commission only when the opportunity is Closed Won?",
+    "options": [
+     "`Amount * 0.1`",
+     "`IF( StageName = \"Closed Won\", Amount * 0.1, 0)`",
+     "`IF( ISPICKVAL( StageName , \"Closed Won\") , Amount * 0.1, 0)`",
+     "`ISPICKVAL( Amount , \"Closed Won\")`"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Stage is a picklist, so `ISPICKVAL` is needed inside an `IF`. Option A applies to all stages. Option B compares a picklist with `=`, which is not valid. Option D tests the wrong field."
+   },
+   {
+    "question": "Why is ISPICKVAL used in the commission formula?",
+    "options": [
+     "Stage is a picklist field",
+     "Amount is a text field",
+     "It converts numbers to text",
+     "It concatenates strings"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "A picklist value cannot be compared directly with a text literal, so `ISPICKVAL` is used to test it."
+   },
+   {
+    "question": "Which operator joins the Region and Zone text values in the Region/Zone formula?",
+    "options": [
+     "`*`",
+     "`&`",
+     "`-`",
+     "`/`"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "`&` is the Concatenate operator. The `\"/\"` is just a text literal placed between the two values."
+   },
+   {
+    "question": "What is the Field Name for the field labeled Region/Zone?",
+    "options": [
+     "Region/Zone",
+     "RegionZone",
+     "Region_Zone",
+     "Region-Zone"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Field names cannot contain a slash, so the project uses `Region_Zone`."
+   },
+   {
+    "question": "Which function converts the Account Region and Zone picklist values into text in the formula?",
+    "options": [
+     "`TEXT`",
+     "`ISPICKVAL`",
+     "`IF`",
+     "`VALUE`"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "`TEXT( Account.Region__c )` converts the picklist value to text so it can be concatenated."
+   },
+   {
+    "question": "Which formula correctly calculates Amount After Discount?",
+    "options": [
+     "`Amount * Discount_Percentage__c`",
+     "`Amount + ( 1 - Discount_Percentage__c )`",
+     "`Amount * ( 1 - Discount_Percentage__c )`",
+     "`Amount - 1`"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Multiplying `Amount` by one minus the discount percentage leaves the remaining portion of the amount. Option A returns only the discount."
+   },
+   {
+    "question": "Which are true about the Discount Percentage field created in this unit?",
+    "options": [
+     "It is a Percent data type",
+     "It has Length 3",
+     "It is a formula field",
+     "It is made visible to Sales User and System Administrator"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "It is a custom Percent field with Length 3, visible to Sales User and System Administrator. It is not a formula field. The `Amount After Discount` formula references it."
+   },
+   {
+    "question": "Which profiles are given visibility to the Commission field?",
+    "options": [
+     "Every profile",
+     "Sales User and System Administrator",
+     "Only Standard User",
+     "Only System Administrator"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "You clear all the Visible checkboxes and then select Sales User and System Administrator, so commission is visible only to those profiles."
+   },
+   {
+    "question": "What should you do after writing a formula to make sure it has no errors?",
+    "options": [
+     "Click Check Syntax",
+     "Click Insert Operator",
+     "Delete the Description",
+     "Change the return type"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Check Syntax validates the formula and reports any errors before you save."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

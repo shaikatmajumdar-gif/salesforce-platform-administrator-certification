@@ -1,0 +1,222 @@
+{
+ "guide": {
+  "overview": "In this unit, you add two elements to a simple screen flow. First, a Get Records element named `Find_a_Match` looks in your org for an existing Contact whose Email equals the email the user entered on the Contact Info screen. Second, a Decision element named `Match_Found` checks whether a record came back. It has two paths: a `Found` outcome and a default outcome labeled `Not Found`. The unit takes about 10 minutes and ends with a hands-on challenge worth 100 points. The next unit builds on the Found path by adding a screen and another decision to confirm what the user wants to do.",
+  "key_learnings": [
+   {
+    "heading": "Find a Matching Contact With a Get Records Element",
+    "points": [
+     "Purpose: query the org for any existing Contact whose email matches the email the user entered in the flow.",
+     "Placement: after the Contact Info element, click the add (+) icon on the canvas and select Get Records.",
+     "Label is `Find a Match`. The API Name is set automatically to `Find_a_Match`.",
+     "Object is `Contact`.",
+     "In Filter Contact Records, Condition Requirements is `All Conditions Are Met (AND)`. Verify this is selected.",
+     "The filter is Field `Email`, Operator `Equals`, Value `contact > Email`. The value is a flow resource that holds the email the user entered.",
+     "Leave all other fields at their default values, then click Save."
+    ]
+   },
+   {
+    "heading": "Determine If a Matching Contact Was Found",
+    "points": [
+     "The flow must check whether Get Records found a contact with the same email. It then takes different actions depending on the result, so you use a Decision element to create multiple paths.",
+     "Placement: after the `Find a Match` element, click the add (+) icon and select Decision.",
+     "Decision Label is `Match Found?`. The API Name is set automatically to `Match_Found`.",
+     "Outcome Label is `Found`. The API Name is `Found`.",
+     "Condition Requirements to Execute Outcome is `All Conditions Are Met (AND)`.",
+     "The condition is Resource `Contact from Find a Match > Entire Resource`, Operator `Is Blank`, Value `False`. Read this as: the found contact record is NOT blank, so a match exists.",
+     "For the default outcome, set its Label to `Not Found`. This path runs when no matching contact is found.",
+     "Save the flow. The Decision element now has two paths on the canvas, one for a found match and one for no match."
+    ]
+   },
+   {
+    "heading": "What comes next",
+    "points": [
+     "If a matching contact is found, the flow must confirm what the user wants to do.",
+     "The next unit adds another screen and another decision to handle that confirmation.",
+     "This project is done in your own hands-on org. Click Launch to start, or choose a different org by its name."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Get Records",
+    "definition": "A Flow element that queries Salesforce records of a chosen object, using filter conditions, and stores the result for later use in the flow."
+   },
+   {
+    "term": "Decision element",
+    "definition": "A Flow element that evaluates conditions and sends the flow down one of several paths (outcomes), including a default outcome."
+   },
+   {
+    "term": "Outcome",
+    "definition": "A path out of a Decision element, defined by a label and conditions. Here the custom outcome is `Found`."
+   },
+   {
+    "term": "Default outcome",
+    "definition": "The path taken when no custom outcome's conditions are met. In this project it is labeled `Not Found`."
+   },
+   {
+    "term": "Entire Resource",
+    "definition": "A way to reference the whole record (or record collection) stored by an element, rather than a single field. Here it is `Contact from Find a Match > Entire Resource`."
+   },
+   {
+    "term": "Is Blank",
+    "definition": "An operator that checks whether a resource has no value. Setting it to `False` means the resource must have a value."
+   },
+   {
+    "term": "API Name",
+    "definition": "The unique name for an element or resource, set automatically from the label with underscores for spaces and special characters removed. For example, `Find_a_Match`."
+   }
+  ],
+  "code_examples": [
+   {
+    "title": "Conceptual equivalent of the Get Records filter",
+    "language": "soql",
+    "code": "// Conceptual only: the flow builds this query for you.\n// The email value comes from the flow resource contact > Email.\nSELECT Id, Email FROM Contact WHERE Email = :contactEmailFromFlow"
+   }
+  ],
+  "revision_checklist": [
+   "I can describe what the Get Records element `Find a Match` queries and why.",
+   "I can recall its settings: Object Contact, Email Equals contact > Email, All Conditions Are Met (AND), other fields left at defaults.",
+   "I know the Decision label `Match Found?` (`Match_Found`) and outcome `Found`.",
+   "I can explain the condition: Contact from Find a Match > Entire Resource, Is Blank, False.",
+   "I know the default outcome is labeled `Not Found`.",
+   "I know the flow must be saved after each element is added.",
+   "I know the next unit adds a screen and another decision to confirm the user's choice when a match is found."
+  ],
+  "quiz": [
+   {
+    "question": "What is the purpose of the `Find a Match` Get Records element in this flow?",
+    "options": [
+     "To create a new Contact record",
+     "To query the org for an existing Contact whose email matches the one the user entered",
+     "To send an email to the user",
+     "To delete duplicate contacts"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Get Records retrieves existing records. Here it looks for a Contact whose Email equals the email the user entered. It does not create, email, or delete anything."
+   },
+   {
+    "question": "What API Name is automatically assigned when you enter the label `Find a Match`?",
+    "options": [
+     "Find a Match",
+     "FindAMatch",
+     "Find_a_Match",
+     "find-a-match"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Flow Builder replaces spaces with underscores to build the API Name, giving `Find_a_Match`."
+   },
+   {
+    "question": "Which filter configuration is used in the Get Records element?",
+    "options": [
+     "Field Email, Operator Equals, Value contact > Email",
+     "Field Name, Operator Contains, Value contact > Name",
+     "Field Id, Operator Equals, Value Find_a_Match",
+     "Field Email, Operator Is Null, Value True"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The flow matches on the Contact Email field using Equals against the email the user entered, referenced as `contact > Email`."
+   },
+   {
+    "question": "Which object do you select in the Get Records element?",
+    "options": [
+     "Lead",
+     "Account",
+     "Contact",
+     "User"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The flow checks for an existing Contact, so Object is set to `Contact`."
+   },
+   {
+    "question": "Why is a Decision element added after the Get Records element?",
+    "options": [
+     "To save the flow automatically",
+     "To create multiple paths depending on whether a matching contact was found",
+     "To filter the Contact records",
+     "To display a screen to the user"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The flow needs to take different actions depending on whether a match exists. A Decision element provides those separate paths. It does not query records and is not a screen."
+   },
+   {
+    "question": "Which resource does the `Found` outcome condition evaluate?",
+    "options": [
+     "Email from the Contact Info screen",
+     "Contact from Find a Match > Entire Resource",
+     "The Decision element's API Name",
+     "The running user's Contact"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The condition checks the whole Contact record that `Find a Match` stored (`Contact from Find a Match > Entire Resource`) to see whether it is blank."
+   },
+   {
+    "question": "The `Found` outcome uses the operator Is Blank with the value False. What does this mean?",
+    "options": [
+     "The contact record is empty, so no match was found",
+     "The contact record is not blank, so a match was found",
+     "The email field is hidden",
+     "The condition is always ignored"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Is Blank = False means the resource is NOT blank. A contact record was returned, so a match exists. Is Blank = True would mean no match."
+   },
+   {
+    "question": "What label do you give the default outcome of the Decision element?",
+    "options": [
+     "Not Found",
+     "No Match",
+     "Default Outcome",
+     "Create New"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The project has you set the default outcome's label to `Not Found`. It runs when the `Found` conditions are not met."
+   },
+   {
+    "question": "Which statements about the Decision element after this unit are correct?",
+    "options": [
+     "It is labeled `Match Found?` with API Name `Match_Found`",
+     "It has two paths coming from it",
+     "It has only one path",
+     "Its custom outcome is labeled `Found`"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "The Decision is `Match Found?` (`Match_Found`). It has the custom outcome `Found` plus the default `Not Found`, so it has two paths, not one."
+   },
+   {
+    "question": "For Condition Requirements in the Get Records filter and the Decision outcome, which setting is used?",
+    "options": [
+     "Any Condition Is Met (OR)",
+     "All Conditions Are Met (AND)",
+     "Custom Condition Logic",
+     "Formula Evaluates to True"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Both elements use `All Conditions Are Met (AND)`. The project has you verify or select it."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

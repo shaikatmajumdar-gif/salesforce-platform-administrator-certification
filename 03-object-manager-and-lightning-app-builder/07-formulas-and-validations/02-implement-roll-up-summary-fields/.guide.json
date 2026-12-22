@@ -1,0 +1,231 @@
+{
+ "guide": {
+  "overview": "This unit introduces roll-up summary fields. These fields calculate values from a set of related detail records and display the result on the master record. They work only across a master-detail relationship. The unit covers what they are, the four roll-up types (COUNT, SUM, MIN, MAX), the steps to create one on Account, some further examples, and the hands-on challenge, which creates a `Potential_Value` field on Account. The unit's learning objectives also include applying field-level security to the field. In the field-creation wizard, that is the step you reach when you click Next after choosing the field options.",
+  "key_learnings": [
+   {
+    "heading": "What a roll-up summary field is",
+    "points": [
+     "Formula fields calculate values using fields within a single record. Roll-up summary fields calculate values from a set of related records, such as those in a related list.",
+     "The value is displayed automatically on the master record and is based on the detail records.",
+     "The detail records must be directly related to the master through a master-detail relationship.",
+     "You can count the detail records, or calculate the sum, minimum or maximum of a field in the detail records.",
+     "Example uses: a custom account field that totals all related pending opportunities, or a custom order field that sums unit prices of products whose description you specify."
+    ]
+   },
+   {
+    "heading": "Master-detail relationships and where the field lives",
+    "points": [
+     "A master-detail relationship closely links objects so that the master record controls specific behaviors of the detail and subdetail records.",
+     "You define a roll-up summary field on the object on the master side of the relationship. For example, you can create one on Account to summarize related opportunities."
+    ]
+   },
+   {
+    "heading": "Roll-up types",
+    "points": [
+     "COUNT totals the number of related records.",
+     "SUM totals the values in the Field to Aggregate. Only number, currency and percent fields are available.",
+     "MIN displays the lowest value of the Field to Aggregate across all directly related records. Number, currency, percent, date and date/time fields are available.",
+     "MAX displays the highest value of the Field to Aggregate across all directly related records. Number, currency, percent, date and date/time fields are available.",
+     "The type of calculation determines which field types you can aggregate. Date and date/time fields are available only for MIN and MAX."
+    ]
+   },
+   {
+    "heading": "Creating the field (steps)",
+    "points": [
+     "From Setup, open Object Manager and click Account. Then click Fields & Relationships and click New.",
+     "Choose the Roll-Up Summary field type and click Next.",
+     "Enter the Field Label (for example, Sum of Opportunities) and click Next.",
+     "Choose the Summarized Object, which is the detail object you want to summarize (for example, Opportunities).",
+     "Choose the roll-up type (SUM) and the Field to Aggregate (Amount).",
+     "If Amount does not appear in Field to Aggregate, disable Advanced Currency Management in Currency Setup.",
+     "Click Next, Next, and Save. The Next screens include field-level security, which controls who can see the field."
+    ]
+   },
+   {
+    "heading": "Further examples",
+    "points": [
+     "Date opportunity first created: on Account, use MIN of the Created Date field on Opportunities to show the earliest date an opportunity was created for the account.",
+     "Total price of all products on an opportunity: on Opportunity, summarize Total Price on the Opportunity Product object to get the grand total of products.",
+     "Minimum list price on an opportunity: on Opportunity, use MIN of List Price on Opportunity Product to find the lowest-priced product."
+    ]
+   },
+   {
+    "heading": "Challenge",
+    "points": [
+     "Create a roll-up summary field on Account with Field Label `Potential Value` and Field Name `Potential_Value`.",
+     "It should calculate the total expected revenue of all the opportunities related to the account. Use the Opportunities summarized object, the SUM type and the Expected Amount field (expected revenue), which is a currency field."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Roll-up summary field",
+    "definition": "A field on a master record that calculates COUNT, SUM, MIN or MAX over related detail records."
+   },
+   {
+    "term": "Master-detail relationship",
+    "definition": "A relationship in which the master record controls specific behaviors of the detail records. It is required for roll-up summary fields."
+   },
+   {
+    "term": "Summarized Object",
+    "definition": "The detail object whose records are rolled up."
+   },
+   {
+    "term": "Field to Aggregate",
+    "definition": "The detail-object field that SUM, MIN or MAX operates on."
+   },
+   {
+    "term": "COUNT",
+    "definition": "A roll-up type that totals the number of related records."
+   },
+   {
+    "term": "SUM",
+    "definition": "A roll-up type that totals values of a number, currency or percent field."
+   },
+   {
+    "term": "MIN / MAX",
+    "definition": "Roll-up types that give the lowest or highest value of a number, currency, percent, date or date/time field."
+   },
+   {
+    "term": "Formula field",
+    "definition": "A field that calculates a value using fields within a single record."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain how roll-up summary fields differ from formula fields.",
+   "I know the field is defined on the master object and needs a master-detail relationship.",
+   "I can name the four roll-up types and say which field types each supports.",
+   "I can list the steps to create a roll-up summary field on Account.",
+   "I know the fix when Amount is missing from Field to Aggregate.",
+   "I can describe the example roll-ups (earliest created date, total price, minimum list price).",
+   "I know the challenge: Potential Value, API name Potential_Value, total expected revenue of the account's opportunities.",
+   "I remember that field-level security is applied during field creation."
+  ],
+  "quiz": [
+   {
+    "question": "How does a roll-up summary field differ from a formula field?",
+    "options": [
+     "It calculates values from a set of related records rather than from a single record",
+     "It can only be created on detail objects",
+     "It can only be created on custom objects",
+     "It requires a lookup relationship"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Formula fields use fields within one record. Roll-up summary fields calculate from a set of related detail records. They are defined on the master object and need a master-detail relationship, not a lookup."
+   },
+   {
+    "question": "On which object do you define a roll-up summary field?",
+    "options": [
+     "The detail object",
+     "The master object",
+     "Either object",
+     "A junction object only"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The field is defined on the master side of the master-detail relationship and summarizes the detail records."
+   },
+   {
+    "question": "What relationship must exist between the summarized object and the object holding the roll-up field?",
+    "options": [
+     "Lookup",
+     "Master-detail",
+     "Hierarchical",
+     "External lookup"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Detail records must be directly related to the master through a master-detail relationship."
+   },
+   {
+    "question": "Which roll-up types are available?",
+    "options": [
+     "COUNT",
+     "SUM",
+     "AVERAGE",
+     "MIN",
+     "MAX"
+    ],
+    "correct": [
+     0,
+     1,
+     3,
+     4
+    ],
+    "explanation": "The unit lists COUNT, SUM, MIN and MAX. AVERAGE is not a roll-up type."
+   },
+   {
+    "question": "Which field types can you aggregate with SUM?",
+    "options": [
+     "Number, currency and percent",
+     "Date and date/time",
+     "Text",
+     "Number, currency, percent, date and date/time"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "SUM supports only number, currency and percent fields. Date and date/time are available only with MIN and MAX."
+   },
+   {
+    "question": "You want to show the earliest date an opportunity was created for each account. Which setup is correct?",
+    "options": [
+     "SUM of Created Date on Opportunities",
+     "COUNT of Opportunities",
+     "MIN of Created Date on Opportunities, defined on Account",
+     "MAX of Created Date on Accounts, defined on Opportunity"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "MIN works on date fields and returns the lowest (earliest) value. The field is defined on the master, Account, and summarizes Opportunities. SUM cannot be used on dates."
+   },
+   {
+    "question": "When creating Sum of Opportunities on Account, Amount is missing from Field to Aggregate. What does the unit suggest?",
+    "options": [
+     "Change the field to a formula",
+     "Disable Advanced Currency Management in Currency Setup",
+     "Change the Account to a custom object",
+     "Choose the COUNT type"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit states that if Amount isn't visible, you should disable Advanced Currency Management in your Currency Setup."
+   },
+   {
+    "question": "Which tool finds the product with the lowest price related to an opportunity?",
+    "options": [
+     "A roll-up on Opportunity using MIN of List Price on Opportunity Product",
+     "A roll-up on Opportunity Product using MAX of Opportunity",
+     "A roll-up on Account using SUM of List Price",
+     "A formula on Opportunity Product"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "A MIN roll-up on the Opportunity (master) summarizing List Price on Opportunity Product (detail) gives the lowest price."
+   },
+   {
+    "question": "In the challenge, which roll-up configuration fits the Potential Value field?",
+    "options": [
+     "On Account, SUM of the Expected Amount field on Opportunities",
+     "On Opportunity, SUM of Account Amount",
+     "On Account, COUNT of Contacts",
+     "On Account, MAX of Close Date"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Potential Value totals the expected revenue of all related opportunities. That is a SUM roll-up on Account over Opportunities, aggregating Expected Amount."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

@@ -1,0 +1,175 @@
+{
+ "guide": {
+  "overview": "This unit is a Salesforce Support video that shows how to use the Upsert operation in Data Loader to sync data from an external billing system into Salesforce. By matching on an established external ID field, the records in Salesforce are updated to reflect the status of the records in the other platform. The video is split into six chapters: introduction to external IDs, preparing Salesforce data, initiating Data Loader, mapping fields, executing the update, and verification. The source gives only the chapter outline and a short summary, not a full transcript. This guide therefore covers the outline and the standard Data Loader upsert behavior, and it does not claim detailed steps beyond that.",
+  "key_learnings": [
+   {
+    "heading": "Introduction to external IDs",
+    "points": [
+     "An external ID is a custom field marked as `External ID`. It stores the unique identifier a record has in another system, such as a billing system.",
+     "Using the external ID lets Salesforce match incoming rows to existing records without needing the Salesforce record ID.",
+     "The goal in the video is to keep Salesforce records accurate and in line with the status of the same records in an external billing platform."
+    ]
+   },
+   {
+    "heading": "Preparing Salesforce data",
+    "points": [
+     "Before loading, confirm that the object has an external ID field and that existing Salesforce records have their external ID values populated.",
+     "The source CSV file needs a column holding the external ID values, plus columns for the fields to be updated, such as a status field.",
+     "Values in the external ID column must match the values stored in Salesforce, otherwise rows will not match existing records."
+    ]
+   },
+   {
+    "heading": "Initiating Data Loader",
+    "points": [
+     "Open Data Loader, log in to the org, and choose the `Upsert` operation. Upsert updates records that match the external ID and inserts the rows that have no match.",
+     "Select the Salesforce object to load into, then choose the CSV file.",
+     "In the upsert wizard, choose the external ID field that will be used to match records."
+    ]
+   },
+   {
+    "heading": "Mapping fields in Data Loader",
+    "points": [
+     "The mapping step links CSV column headers to Salesforce fields.",
+     "The external ID column must be mapped to the external ID field. Map the other columns to the fields that should be updated.",
+     "Auto-match can map columns whose names match field names, but you should review the mapping before continuing."
+    ]
+   },
+   {
+    "heading": "Executing the update and verifying",
+    "points": [
+     "Finish the wizard to run the upsert. Data Loader then produces success and error files.",
+     "Check the success file for rows that were processed and the error file for failures.",
+     "Confirm in Salesforce that the records now show the updated values, which should match the external system."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "External ID",
+    "definition": "A custom field flagged as an external ID that holds a unique record identifier from another system and can be used to match records during upsert."
+   },
+   {
+    "term": "Upsert",
+    "definition": "A Data Loader operation that updates a record if the key value matches an existing record and inserts a new record if it does not."
+   },
+   {
+    "term": "Data Loader",
+    "definition": "A Salesforce client application for bulk import, export, update, upsert and delete of records using CSV files."
+   },
+   {
+    "term": "Field mapping",
+    "definition": "The step that connects CSV columns to Salesforce fields."
+   },
+   {
+    "term": "Success and error files",
+    "definition": "CSV files that Data Loader generates after an operation, listing rows that succeeded and rows that failed."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Define an external ID and why it is used",
+   "Explain what Upsert does for matched and unmatched rows",
+   "List what to prepare before loading: external ID field, populated values, CSV column",
+   "Remember to map the external ID column to the external ID field",
+   "Know that success and error files are produced",
+   "Verify the updated records in Salesforce afterwards"
+  ],
+  "quiz": [
+   {
+    "question": "Which Data Loader operation is used in the video to sync records from an external billing system by external ID?",
+    "options": [
+     "Insert",
+     "Upsert",
+     "Export",
+     "Delete"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Upsert matches rows on an external ID field and updates matching records. Insert always creates new records, Export only reads data, and Delete removes records."
+   },
+   {
+    "question": "What is the main benefit of using an external ID for the update?",
+    "options": [
+     "It lets Salesforce match rows to existing records without the Salesforce record ID",
+     "It makes the CSV file load faster",
+     "It removes the need for field mapping",
+     "It automatically creates the fields in the object"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The external ID holds the identifier from the other system, so rows can be matched without Salesforce IDs. Mapping is still required, and fields are not created automatically."
+   },
+   {
+    "question": "What happens in an upsert to a row whose external ID does not match any existing record?",
+    "options": [
+     "It is ignored silently",
+     "A new record is inserted",
+     "An existing record is deleted",
+     "The whole job is cancelled"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Upsert inserts a new record when there is no match and updates the record when there is one."
+   },
+   {
+    "question": "In the mapping step, which column must be mapped to the external ID field?",
+    "options": [
+     "The column holding the external system's unique identifier",
+     "Any column with text",
+     "Only the Salesforce record ID column",
+     "The column with the status"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The matching column, which holds the external identifiers, must be mapped to the external ID field so Data Loader can find the records."
+   },
+   {
+    "question": "Which are good preparation steps before running the upsert? Select all that apply.",
+    "options": [
+     "Make sure the object has an external ID field",
+     "Make sure existing records have external ID values filled in",
+     "Include a CSV column with external ID values",
+     "Delete all existing records first"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The external ID field, its populated values and the CSV column are all needed for matching. Deleting records is unnecessary and would lose data."
+   },
+   {
+    "question": "After the job finishes, where do you check which rows failed?",
+    "options": [
+     "In the error file generated by Data Loader",
+     "In the Setup audit trail only",
+     "In the original CSV file",
+     "In the Recycle Bin"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Data Loader writes the failed rows and their error messages to an error file. Successful rows go to the success file."
+   },
+   {
+    "question": "What is the final step shown in the video?",
+    "options": [
+     "Verifying in Salesforce that the records were updated",
+     "Uninstalling Data Loader",
+     "Creating a new external ID field",
+     "Exporting all data"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The last chapter is verification and conclusion, which confirms that the Salesforce records match the external system."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

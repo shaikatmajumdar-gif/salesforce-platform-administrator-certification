@@ -1,0 +1,220 @@
+{
+ "guide": {
+  "overview": "This unit is a hands-on project for AW Computing. Head of Sales Operations Yuko Ishikawa says her team uses the Account Rating field for sales prospecting, but account owners don't understand what it is for. As the admin, you clone profiles, relabel the standard Rating field, add help text and a picklist value, restrict who can edit the field with field-level security, and create two new custom fields on Account: a checkbox (`Has_Support_Plan`) and a date field (`Support_Plan_Expiration_Date`). The wider project objectives cover custom fields (formulas, picklists, lookups), page layouts, record types and business processes, history tracking and validation. This unit covers the first steps of that work.",
+  "key_learnings": [
+   {
+    "heading": "Create Sales and Support profiles",
+    "points": [
+     "Profiles are created by cloning. In Setup, enter Profiles in Quick Find, select Profiles, and click Clone next to Standard User.",
+     "Name the first clone `Sales User` and save it. Then click Clone again and name the second profile `Support User`.",
+     "These two profiles are used later to control field-level security, so that only sales and support users can edit certain fields."
+    ]
+   },
+   {
+    "heading": "Rename a standard field label",
+    "points": [
+     "Standard fields can't be renamed in Object Manager, so use Rename Tabs and Labels. In Setup, enter Rename Tabs in Quick Find and select Rename Tabs and Labels.",
+     "Click Edit next to Accounts, click Next, find Rating in the list of standard fields, and change it to `Prospect Rating` in the Singular column. Then click Save.",
+     "Only the label changes. The field's API name stays the same."
+    ]
+   },
+   {
+    "heading": "Add help text, a picklist value and field-level security to Prospect Rating",
+    "points": [
+     "In Setup, open Object Manager, select Account, then Fields & Relationships. Click Prospect Rating, then Edit.",
+     "Help text guides users. The text used here explains that the field shows the likelihood of a sale in the next six months: Cold means not likely, Warm means quite likely, and Hot means very likely.",
+     "In the Account Rating Picklist Values section, click New and add the value `Not Known`.",
+     "Click Set Field-Level Security. Select the Read-Only checkbox in the column header, which makes the field read-only for all profiles. Then deselect Read-Only for Sales User, so only the Sales User profile can edit the field."
+    ]
+   },
+   {
+    "heading": "Create the Has Support Plan checkbox field",
+    "points": [
+     "In Object Manager, go to Account, then Fields & Relationships, and click New. Choose the Checkbox data type.",
+     "Field Label is `Has Support Plan`, Field Name is `Has_Support_Plan`, and Default Value is unchecked.",
+     "Add a description (Sales users use this field to indicate to Support which customers have support plans) and help text (Does this customer have a current support plan? Check this box when you sell a support plan to this customer).",
+     "On the field-level security step, select Read-Only in the column header, then deselect Read-Only for both Sales User and Support User. Click Next, then Save & New."
+    ]
+   },
+   {
+    "heading": "Create the Support Plan Expiration Date field",
+    "points": [
+     "Use the Date data type. Field Label is `Support Plan Expiration Date` and Field Name is `Support_Plan_Expiration_Date`.",
+     "Description: Expiration date of current support plan. Help text: When is the current support plan due for renewal?",
+     "Set field-level security the same way as for the checkbox. Read-Only is selected for all profiles except Sales User and Support User. Click Next and Save."
+    ]
+   },
+   {
+    "heading": "Playground and verification",
+    "points": [
+     "The project is completed in your own Trailhead Playground. Log in to Trailhead and click Launch, and keep the playground window open.",
+     "After finishing the steps, return to Trailhead and click Verify step to complete the challenge (+100 points). The unit takes about 15 minutes."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Profile",
+    "definition": "A Salesforce setting that controls what users can do and see, including field-level security. New profiles are created by cloning an existing one."
+   },
+   {
+    "term": "Rename Tabs and Labels",
+    "definition": "The Setup tool used to change the labels of standard objects, tabs and standard fields, such as renaming Rating to Prospect Rating."
+   },
+   {
+    "term": "Field-level security",
+    "definition": "Controls whether each profile can see or edit a field. The Read-Only setting prevents editing."
+   },
+   {
+    "term": "Help text",
+    "definition": "Hover text next to a field that explains its purpose to users."
+   },
+   {
+    "term": "Picklist value",
+    "definition": "One of the selectable options in a picklist field, such as Hot, Warm, Cold or Not Known."
+   },
+   {
+    "term": "Checkbox field",
+    "definition": "A custom field type that stores true or false, with a default of checked or unchecked."
+   },
+   {
+    "term": "Object Manager",
+    "definition": "The Setup area where you manage an object's fields, page layouts, record types and more."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Clone Standard User to create Sales User and Support User",
+   "Rename Rating to Prospect Rating using Rename Tabs and Labels",
+   "Add help text and the Not Known picklist value to Prospect Rating",
+   "Make Prospect Rating read-only except for Sales User",
+   "Create the Has_Support_Plan checkbox with description, help text and an unchecked default",
+   "Create the Support_Plan_Expiration_Date date field",
+   "Set both new fields editable only for Sales User and Support User",
+   "Click Verify step in the playground challenge"
+  ],
+  "quiz": [
+   {
+    "question": "Which Setup tool do you use to change the label of the standard Rating field on Account to Prospect Rating?",
+    "options": [
+     "Rename Tabs and Labels",
+     "Schema Builder",
+     "Edit the field's API name in Object Manager",
+     "Process Builder"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Standard field labels are changed in Rename Tabs and Labels. Object Manager does not let you rename standard field labels directly, and renaming changes only the label, not the API name."
+   },
+   {
+    "question": "How do you create the Sales User and Support User profiles in this project?",
+    "options": [
+     "Clone the Standard User profile",
+     "Create them from permission sets",
+     "Import them from a CSV",
+     "Clone the System Administrator profile"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The steps clone Standard User to make Sales User, then clone again to make Support User."
+   },
+   {
+    "question": "Which picklist value is added to the Prospect Rating field?",
+    "options": [
+     "Not Known",
+     "Unknown Hot",
+     "Very Hot",
+     "Not Rated"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The project adds the value `Not Known` in the Account Rating Picklist Values section."
+   },
+   {
+    "question": "To make Prospect Rating editable only by the Sales User profile, what do you do in field-level security?",
+    "options": [
+     "Select Read-Only in the column header, then deselect it for Sales User",
+     "Deselect Visible for Sales User",
+     "Select Read-Only for Sales User only",
+     "Delete the field from the page layout"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Selecting the header makes the field read-only for all profiles. Deselecting Sales User then gives that profile edit access."
+   },
+   {
+    "question": "What is the API name of the checkbox field created on Account?",
+    "options": [
+     "Has_Support_Plan__c",
+     "Has_Support_Plan",
+     "Support_Plan",
+     "HasSupportPlan"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The project enters the Field Name `Has_Support_Plan`. Salesforce adds the `__c` suffix automatically, but the Field Name you type is `Has_Support_Plan`, so `Has_Support_Plan__c` is not what you enter."
+   },
+   {
+    "question": "Which profiles should be able to edit the Has Support Plan and Support Plan Expiration Date fields?",
+    "options": [
+     "Sales User and Support User",
+     "Sales User only",
+     "Support User only",
+     "All profiles"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Read-Only is set for all profiles in the header, then deselected for both Sales User and Support User."
+   },
+   {
+    "question": "What is the purpose of the help text on Prospect Rating?",
+    "options": [
+     "To explain the likelihood of a sale in the next six months and what Cold, Warm and Hot mean",
+     "To restrict who can edit the field",
+     "To add a new picklist value",
+     "To make the field required"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Help text is guidance shown to users. It does not control access, values or whether the field is required."
+   },
+   {
+    "question": "Which data types are used for the two new Account fields?",
+    "options": [
+     "Checkbox and Date",
+     "Text and Number",
+     "Picklist and Lookup",
+     "Formula and Roll-Up Summary"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Has Support Plan is a checkbox with a default of unchecked, and Support Plan Expiration Date is a date field."
+   },
+   {
+    "question": "Which are default settings or steps used when creating Has Support Plan?",
+    "options": [
+     "Default value unchecked",
+     "Add a description and help text",
+     "Select Read-Only in the header, then deselect for Sales and Support User",
+     "Make it a formula field"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The field is a checkbox, not a formula field. The other three options are steps from the project."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

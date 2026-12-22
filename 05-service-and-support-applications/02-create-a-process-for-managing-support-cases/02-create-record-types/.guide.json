@@ -1,0 +1,206 @@
+{
+ "guide": {
+  "overview": "This unit is a hands-on project in which you create two Case record types for AW Computing: Product Support and Inquiry. Each record type is tied to one of the support processes built in the previous step. Record types determine the business processes, page layouts, and picklist values that agents use. You make both record types available to all profiles, so any support agent can create a case of either type. You also trim the Type picklist for each record type so agents only see relevant values. The project ends with a hint at the next step: an escalation rule for product support cases, so Noah's support team meets its service level agreement.",
+  "key_learnings": [
+   {
+    "heading": "Why record types matter here",
+    "points": [
+     "Record types determine the business processes, page layouts, and picklist values that agents use.",
+     "AW Computing needs two Case record types, one for each support process created in the previous step: Product Support Process and Inquiry Process.",
+     "Both record types are enabled for all profiles so any support agent can create a case for either record type."
+    ]
+   },
+   {
+    "heading": "Create the Product Support record type",
+    "points": [
+     "In Object Manager, open Case and select Record Types, then create a new record type.",
+     "Existing Record Type: Master. Record Type Label: Product Support. Support Process: Product Support Process. Description: Record type for product support cases.",
+     "Ensure Active is selected.",
+     "Select the Make Available checkbox so that all profile checkboxes in the column are selected, then click Next.",
+     "Ensure Apply one layout for all profiles is selected, choose Case Layout from the picklist, and click Save.",
+     "In the Picklists Available for Editing section, click Edit next to the Type field.",
+     "Hold down Control or Command and select Mechanical, Electrical, and Structural in the Selected Values list, then click remove to move them out of Selected Values. Click Save.",
+     "Result: Product Support cases keep Product Specifications, Shipping, and Warranty as Type values."
+    ]
+   },
+   {
+    "heading": "Create the Inquiry record type",
+    "points": [
+     "In Object Manager, open Case and select Record Types, then create a new record type.",
+     "Existing Record Type: Master. Record Type Label: Inquiry. Support Process: Inquiry Process. Description: Record type for inquiries.",
+     "Ensure Active is selected.",
+     "Select the Make Available checkbox so all profile checkboxes are selected, then click Next.",
+     "Ensure Apply one layout for all profiles is selected, choose Case Layout, and click Save.",
+     "In Picklists Available for Editing, click Edit next to the Type field.",
+     "Hold down Control or Command and select Product Specifications, Shipping, and Warranty in the Selected Values list, then click remove to move them to the Available Values list. Click Save.",
+     "Result: Inquiry cases keep Mechanical, Electrical, and Structural as Type values."
+    ]
+   },
+   {
+    "heading": "What comes next",
+    "points": [
+     "After the record types are set up, the next step is to create an escalation rule for product support cases so the support team adheres to its service level agreement.",
+     "The project is completed in your own hands-on org, and the unit has a Challenge worth 100 points."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Record type",
+    "definition": "A configuration that determines the business process, page layouts, and picklist values available to users creating a record."
+   },
+   {
+    "term": "Support process",
+    "definition": "A Case business process that defines which Status picklist values are available. Each record type here is linked to one (Product Support Process or Inquiry Process)."
+   },
+   {
+    "term": "Make Available",
+    "definition": "A checkbox in the record type setup that makes the record type available to profiles. Selecting it in the header column selects all profiles."
+   },
+   {
+    "term": "Apply one layout for all profiles",
+    "definition": "A record type option that assigns a single page layout (here, Case Layout) to all profiles."
+   },
+   {
+    "term": "Picklists Available for Editing",
+    "definition": "A section on the record type detail page where you choose which picklist values, such as Type, are available for that record type."
+   },
+   {
+    "term": "Escalation rule",
+    "definition": "A rule that escalates cases that are not resolved in time. It is the next step after this unit, for product support cases."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Record types determine business processes, page layouts, and picklist values.",
+   "Create two Case record types, Product Support and Inquiry, both from Master.",
+   "Product Support uses Product Support Process, and Inquiry uses Inquiry Process.",
+   "Make both active and available to all profiles.",
+   "Use one layout for all profiles: Case Layout.",
+   "For Product Support, remove Mechanical, Electrical, and Structural from Type.",
+   "For Inquiry, remove Product Specifications, Shipping, and Warranty from Type.",
+   "Next step: an escalation rule for product support cases."
+  ],
+  "quiz": [
+   {
+    "question": "Which three things do record types determine for agents?",
+    "options": [
+     "Business processes, page layouts, and picklist values",
+     "Sharing rules, field-level security, and validation rules",
+     "Email templates, queues, and escalation rules",
+     "Profiles, roles, and permission sets"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Record types determine the business processes, page layouts, and picklist values that agents use. The other options describe different features."
+   },
+   {
+    "question": "Which support process should the Product Support record type use?",
+    "options": [
+     "Inquiry Process",
+     "Product Support Process",
+     "Master",
+     "Standard Process"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Product Support uses Product Support Process. Inquiry Process belongs to the Inquiry record type. Master is the existing record type to clone from."
+   },
+   {
+    "question": "What value do you choose for Existing Record Type when creating either record type?",
+    "options": [
+     "Master",
+     "Product Support",
+     "Inquiry",
+     "None"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Both record types are created from the Master existing record type."
+   },
+   {
+    "question": "How do you make the new record types available to every agent?",
+    "options": [
+     "Select Make Available and ensure all checkboxes in the column are selected",
+     "Assign a permission set to each agent",
+     "Create a queue for each profile",
+     "Add the record type to a Lightning app only"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Selecting the Make Available checkbox, with all profile checkboxes in the column selected, enables the record type for all profiles."
+   },
+   {
+    "question": "Which Type picklist values are removed from the Product Support record type?",
+    "options": [
+     "Product Specifications, Shipping, Warranty",
+     "Mechanical, Electrical, Structural",
+     "Mechanical, Shipping, Structural",
+     "None are removed"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "For Product Support you remove Mechanical, Electrical, and Structural, so only Product Specifications, Shipping, and Warranty remain."
+   },
+   {
+    "question": "Which Type picklist values are removed from the Inquiry record type?",
+    "options": [
+     "Mechanical, Electrical, Structural",
+     "Product Specifications, Shipping, Warranty",
+     "Electrical and Warranty only",
+     "All values"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "For Inquiry you remove Product Specifications, Shipping, and Warranty, so only Mechanical, Electrical, and Structural remain."
+   },
+   {
+    "question": "Which keys do you hold to select multiple values in the Selected Values list?",
+    "options": [
+     "Shift only",
+     "Control or Command",
+     "Alt or Tab",
+     "Escape"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The project instructs you to hold Control (Windows) or Command (Mac) while selecting multiple values."
+   },
+   {
+    "question": "Which page layout settings do you use for both record types?",
+    "options": [
+     "Apply one layout for all profiles, with Case Layout",
+     "Assign a different layout to each profile",
+     "Use a Lightning page only",
+     "Leave the layout unassigned"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Both record types use Apply one layout for all profiles and select Case Layout from the picklist."
+   },
+   {
+    "question": "What is the next step after creating the record types?",
+    "options": [
+     "Create an escalation rule for product support cases",
+     "Create a Web-to-Case form",
+     "Delete the Master record type",
+     "Create a new Case object"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit ends by pointing to an escalation rule for product support cases so the team meets its service level agreement."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

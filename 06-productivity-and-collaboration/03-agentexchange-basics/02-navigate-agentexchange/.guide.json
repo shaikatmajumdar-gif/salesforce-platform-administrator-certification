@@ -1,0 +1,208 @@
+{
+ "guide": {
+  "overview": "This unit shows you how to find your way around AgentExchange, the Salesforce marketplace. It covers why logging in with your Trailblazer profile helps, what the home page navigation bar and search bar do, how the Explore page surfaces popular solutions, and how to combine search with filters to narrow thousands of listings to a short, relevant list. The running scenario is Ursa Major, which needs a free, Lightning Experience-compatible app to track user adoption. The search ends at the Salesforce Adoption Dashboards listing, which is used in the next unit. Time: about 10 minutes.",
+  "key_learnings": [
+   {
+    "heading": "Personalize your experience by logging in",
+    "points": [
+     "Trailblazer is your unified Salesforce profile. If you log in to one Salesforce site, such as Trailhead, you are automatically logged in to another, such as AgentExchange.",
+     "It is worth logging in to AgentExchange whatever your reason for visiting, because logging in saves you time if you decide to try or install a solution."
+    ]
+   },
+   {
+    "heading": "Home page: navigation bar and search bar",
+    "points": [
+     "The navigation bar gives quick access to popular pages: Explore, Collections, Consultants and Learn.",
+     "Explore guides you to highly rated solutions for common business challenges, industries and Salesforce products.",
+     "Collections offers solutions handpicked by Salesforce experts.",
+     "Consultants shows specialists with deep industry knowledge and proven Salesforce expertise.",
+     "Learn provides AgentExchange news, tips and customer success stories.",
+     "The search bar is the best tool if you arrive with a strategy. Enter keywords from your strategy and let AgentExchange do the rest."
+    ]
+   },
+   {
+    "heading": "Explore",
+    "points": [
+     "If you are not sure what you want, Explore is the best place to start.",
+     "First choose an area of interest, such as a business need, industry, agentic solution or Salesforce product. Explore then shows popular, highly rated solutions for that area.",
+     "To refine the results, apply a filter. You can search all the available filters with the filter search field."
+    ]
+   },
+   {
+    "heading": "Search and filter the expert way",
+    "points": [
+     "Scenario: find a free app for Ursa Major that is compatible with Lightning Experience and helps track user adoption.",
+     "Steps: open the AgentExchange website, search for `dashboard`, and press Enter or Return.",
+     "Set the Pricing filter to Free.",
+     "Set the Supported Features filter to Lightning App Builder and Lightning Experience.",
+     "Searching and filtering takes you from thousands of offerings to a much shorter list.",
+     "The top result, Salesforce Adoption Dashboards, is free, highly rated and recently updated. Open this listing, because the next unit uses it."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Trailblazer profile",
+    "definition": "Your unified Salesforce profile. It gives you single sign-on across Salesforce sites such as Trailhead and AgentExchange."
+   },
+   {
+    "term": "Navigation bar",
+    "definition": "The AgentExchange bar with links to Explore, Collections, Consultants and Learn."
+   },
+   {
+    "term": "Explore",
+    "definition": "The AgentExchange page where you choose an area of interest, such as a business need, industry, agentic solution or Salesforce product, and see popular, highly rated solutions."
+   },
+   {
+    "term": "Collections",
+    "definition": "A page of solutions handpicked by Salesforce experts."
+   },
+   {
+    "term": "Consultants",
+    "definition": "A page showing specialists with deep industry knowledge and proven Salesforce expertise."
+   },
+   {
+    "term": "Learn",
+    "definition": "A page with AgentExchange news, tips and customer success stories."
+   },
+   {
+    "term": "Filter",
+    "definition": "A control that narrows search or Explore results, for example by Pricing or Supported Features."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Explain why logging in with your Trailblazer profile saves time.",
+   "Name the four navigation bar pages and what each offers.",
+   "Know when to use search versus Explore.",
+   "Describe how Explore works: choose an area of interest, then apply filters.",
+   "Recall the walkthrough: search dashboard, Pricing Free, Supported Features Lightning App Builder and Lightning Experience.",
+   "Remember the result: Salesforce Adoption Dashboards, used in the next unit."
+  ],
+  "quiz": [
+   {
+    "question": "What is one benefit of logging in to AgentExchange?",
+    "options": [
+     "You can access filters.",
+     "You save time when you install a solution.",
+     "You gain access to private developer forums.",
+     "You can directly edit Salesforce code."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Logging in with your Trailblazer profile saves you time if you decide to try or install a solution. Filters don't require login, and the unit says nothing about private developer forums or editing Salesforce code."
+   },
+   {
+    "question": "What area of AgentExchange lets you discover solutions according to your business challenge or industry?",
+    "options": [
+     "Collections",
+     "Explore",
+     "Learn",
+     "Consultants"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Explore guides you to highly rated solutions by business need, industry, agentic solution or Salesforce product. Collections are expert-handpicked, Learn holds news and tips, and Consultants lists specialists."
+   },
+   {
+    "question": "Which navigation bar page offers solutions handpicked by Salesforce experts?",
+    "options": [
+     "Collections",
+     "Explore",
+     "Consultants",
+     "Learn"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Collections is the page of expert-handpicked solutions. Explore shows popular, highly rated solutions by area of interest."
+   },
+   {
+    "question": "Where would you find specialists with deep industry knowledge and proven Salesforce expertise?",
+    "options": [
+     "Learn",
+     "Collections",
+     "Consultants",
+     "Explore"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The Consultants page lists these specialists."
+   },
+   {
+    "question": "Which navigation bar items are on the AgentExchange home page?",
+    "options": [
+     "Explore",
+     "Collections",
+     "Consultants",
+     "Learn"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "The navigation bar gives quick access to all four: Explore, Collections, Consultants and Learn."
+   },
+   {
+    "question": "You arrive at AgentExchange with a clear strategy and keywords. What is the best starting point?",
+    "options": [
+     "The search bar",
+     "Learn",
+     "Collections only",
+     "Logging out"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The search bar is described as your secret weapon when you have a strategy. You enter keywords from your strategy and then refine with filters."
+   },
+   {
+    "question": "You visit AgentExchange but don't know exactly what you want. Where should you begin?",
+    "options": [
+     "Explore",
+     "The Pricing filter",
+     "Consultants",
+     "The Learn page"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Explore is the best place to start when you are unsure. You pick an area of interest and see popular, highly rated solutions."
+   },
+   {
+    "question": "In the Ursa Major scenario, which filter selections are used after searching for dashboard?",
+    "options": [
+     "Pricing: Free",
+     "Pricing: Paid",
+     "Supported Features: Lightning App Builder and Lightning Experience",
+     "Supported Features: Salesforce Classic only"
+    ],
+    "correct": [
+     0,
+     2
+    ],
+    "explanation": "The app must be free and compatible with Lightning Experience. So you set Pricing to Free and Supported Features to Lightning App Builder and Lightning Experience."
+   },
+   {
+    "question": "Which listing is the top result in the walkthrough and is used in the next unit?",
+    "options": [
+     "Salesforce Adoption Dashboards",
+     "Sales Productivity Suite",
+     "Ursa Major Tracker",
+     "Lightning Explorer"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Salesforce Adoption Dashboards is free, highly rated and recently updated, so it fits Ursa Major's needs."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

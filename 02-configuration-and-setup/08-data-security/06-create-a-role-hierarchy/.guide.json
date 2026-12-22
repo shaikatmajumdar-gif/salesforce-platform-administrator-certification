@@ -1,0 +1,236 @@
+{
+ "guide": {
+  "overview": "This unit explains how the Salesforce role hierarchy works with organization-wide defaults (OWD) to control record-level access. It covers how a role hierarchy differs from an org chart, how to view and create roles in Setup, how to assign users to roles, and how the example Recruiting app uses roles (CEO, VPs, managers, recruiters, engineers) so that people higher in the hierarchy can see the data of those below them. It ends with the challenge: create the Recruiting Manager and Recruiter roles. Sharing rules, which handle access between separate branches, come next.",
+  "key_learnings": [
+   {
+    "heading": "Role hierarchy and record access",
+    "points": [
+     "The role hierarchy works together with organization-wide default sharing settings to determine the level of access users have to data.",
+     "Users can access the data of all users directly below them in the hierarchy.",
+     "Users at a given role level can view, edit, and report on all data owned by or shared with users below them in the hierarchy.",
+     "The only exception is custom objects. On the Organization-Wide Defaults related list, if Grant Access Using Hierarchies is disabled, only the record owner and users granted access through sharing features get access to that object's records.",
+     "Users who need to see a lot of data (CEO, executives, management) usually sit near the top of the hierarchy."
+    ]
+   },
+   {
+    "heading": "Role hierarchy vs. org chart",
+    "points": [
+     "A role hierarchy does not have to match the org chart. Each role represents a level of data access that a user or group of users needs.",
+     "Best practice: start with the company org chart, then consolidate different job titles into single roles based on record access wherever possible.",
+     "Example: a staff software engineer and a junior software engineer can be consolidated into one Software Engineer role."
+    ]
+   },
+   {
+    "heading": "Recruiting app role hierarchy example",
+    "points": [
+     "The CEO (Cynthia) can view and update every record that anyone else in the organization can view and update.",
+     "The VP of Development (Andrew) can view and update any record his managers or his managers' employees can view or update.",
+     "The VP of Human Resources (Megan) can view and update any record that Phil (recruiting manager) or Mario (Phil's recruiter) can view and update.",
+     "The Recruiting Manager (Phil) can view and update any record owned by or shared with Mario, his recruiter.",
+     "The Software Development manager (Ben) can view and update records owned by or shared with his software engineers Melissa, Tom, or Craig.",
+     "The director of QA (Clark) can view and update records owned by or shared with his QA engineers Flash or Harry.",
+     "OWD in the example let hiring managers view (not create or update) all position, job posting, and employment website records, and view and update other recruiting records they own. The role hierarchy opens up more access for those who need it."
+    ]
+   },
+   {
+    "heading": "Creating a role and assigning users",
+    "points": [
+     "From Setup, enter Roles in Quick Find and select Roles. If an Understanding Roles splash page appears, click Set Up Roles.",
+     "The default view is the tree view (dropdown at the right of the Role Hierarchy title bar). Tree view and list view make it easy to see how roles fit together. The sorted list view is best when you know a role name but not where it sits, or you don't want to open all tree nodes.",
+     "When you first define a hierarchy, the tree shows a single placeholder node with your org name. You must add the highest role first (here, the CEO). Click Expand All to see the whole hierarchy.",
+     "Click Add Role under the role it should report to (e.g., VP Human Resources). Clicking Add Role directly under the parent role auto-fills the This role reports to field.",
+     "Enter a Label (e.g., Onboarding Manager); Role Name autopopulates (Onboarding_Manager).",
+     "Role Name as displayed on reports is optional. It appears in report columns, so use a short, readable abbreviation.",
+     "Leave options like Contact Access and Opportunity Access at their defaults. They don't affect the Recruiting app; normally they configure access to child records of accounts the role owns.",
+     "Click Save, then click the role and click Assign Users to Role. Choose All Unassigned in the Available Users dropdown, select a user, click Add, then save."
+    ]
+   },
+   {
+    "heading": "Challenge and next steps",
+    "points": [
+     "Challenge role 1: Label Recruiting Manager, Role Name Recruiting_Manager, reports to VP Human Resources.",
+     "Challenge role 2: Label Recruiter, Role Name Recruiter, reports to Recruiting Manager.",
+     "After OWD and the role hierarchy, the remaining step is to share records between groups in separate branches of the hierarchy using sharing rules."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Role hierarchy",
+    "definition": "A structure of roles that determines data access: users can access data owned by or shared with users below them."
+   },
+   {
+    "term": "Organization-wide defaults (OWD)",
+    "definition": "Baseline sharing settings that, together with the role hierarchy, determine users' access to records."
+   },
+   {
+    "term": "Grant Access Using Hierarchies",
+    "definition": "Option on the OWD related list for custom objects; if disabled, only the owner and users granted access via sharing features can access the records."
+   },
+   {
+    "term": "Role Name",
+    "definition": "The API-style unique name auto-populated from the Label (e.g., Onboarding_Manager)."
+   },
+   {
+    "term": "Role Name as displayed on reports",
+    "definition": "Optional short text used to show the role in report columns."
+   },
+   {
+    "term": "Tree view",
+    "definition": "Default Roles page view showing how roles nest in the hierarchy."
+   },
+   {
+    "term": "Sharing rules",
+    "definition": "Feature used to share records between groups in separate branches of the role hierarchy."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Explain how a role hierarchy differs from an org chart.",
+   "State that users can view, edit, and report on data owned by or shared with users below them.",
+   "Remember the custom-object exception: Grant Access Using Hierarchies disabled.",
+   "Describe consolidating job titles into roles based on record access.",
+   "Navigate to Setup > Roles and know the tree, list, and sorted list views.",
+   "Create a role using Add Role, Label, This role reports to, and Save.",
+   "Assign users to a role via Assign Users to Role > All Unassigned > Add > Save.",
+   "Know the challenge: Recruiting_Manager reports to VP Human Resources; Recruiter reports to Recruiting Manager.",
+   "Know that sharing rules handle access across separate hierarchy branches."
+  ],
+  "quiz": [
+   {
+    "question": "How does a Salesforce role hierarchy differ from an org chart?",
+    "options": [
+     "It must match the org chart exactly",
+     "Each role represents a level of data access needed, so job titles can be consolidated",
+     "It controls login hours",
+     "It only applies to executives"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Roles represent data-access levels, not job titles, so they need not mirror the org chart. Several titles can be consolidated into one role."
+   },
+   {
+    "question": "What can users at a given role level do with data owned by users below them in the hierarchy?",
+    "options": [
+     "Only view it",
+     "View, edit, and report on it",
+     "Delete it only",
+     "Nothing unless a sharing rule exists"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Users can view, edit, and report on all data owned by or shared with users below them (subject to the custom object exception)."
+   },
+   {
+    "question": "For a custom object, what happens if Grant Access Using Hierarchies is disabled?",
+    "options": [
+     "Everyone can see all records",
+     "Only the record owner and users granted access through sharing features get access",
+     "Only the CEO role can see records",
+     "Records are deleted"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Disabling it prevents hierarchy-based access, leaving only the owner and users granted access through sharing features."
+   },
+   {
+    "question": "Which are good practices when designing a role hierarchy? (Select all that apply.)",
+    "options": [
+     "Start with the company org chart",
+     "Consolidate job titles into single roles based on record access",
+     "Create one role per individual employee",
+     "Treat each role as a level of data access"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "Start from the org chart, consolidate titles by access need, and think of roles as access levels. One role per employee is unnecessary."
+   },
+   {
+    "question": "In the Recruiting app, whose records can Phil, the Recruiting Manager, view and update?",
+    "options": [
+     "Every record in the org",
+     "Records owned by or shared with Mario, his recruiter",
+     "Records of Ben's engineers",
+     "Only his own records"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Phil is directly above Mario in the hierarchy, so he gets access to Mario's records. Cynthia (CEO) sees everything."
+   },
+   {
+    "question": "When creating the Onboarding Manager role, what does the Role Name field do after you enter the Label?",
+    "options": [
+     "It must be typed manually",
+     "It autopopulates as Onboarding_Manager",
+     "It is left blank",
+     "It is the report display name"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Role Name autopopulates from the Label, with underscores replacing spaces."
+   },
+   {
+    "question": "What is the fastest way to add a role so the This role reports to field is pre-filled?",
+    "options": [
+     "Use the sorted list view",
+     "Click Add Role directly under the parent role",
+     "Assign users first",
+     "Use Expand All"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Clicking Add Role under the parent role automatically fills in the reports-to field."
+   },
+   {
+    "question": "Which role setup is required in the challenge for the Recruiter role?",
+    "options": [
+     "Reports to VP Human Resources",
+     "Reports to Recruiting Manager",
+     "Reports to CEO",
+     "Role Name Recruiting_Manager"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Recruiter (Role Name Recruiter) reports to Recruiting Manager, who reports to VP Human Resources."
+   },
+   {
+    "question": "How do you share records between groups in separate branches of the role hierarchy?",
+    "options": [
+     "Add more roles",
+     "Use sharing rules",
+     "Disable OWD",
+     "Rename roles"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit says sharing rules handle sharing between separate branches."
+   },
+   {
+    "question": "After saving a new role, how do you assign a user to it?",
+    "options": [
+     "Click the role, then Assign Users to Role, choose a user, Add, and save",
+     "Edit the user's profile",
+     "Use Expand All",
+     "Change OWD"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Open the role, click Assign Users to Role, pick users (e.g., All Unassigned), click Add, and save."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

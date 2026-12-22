@@ -1,0 +1,244 @@
+{
+ "guide": {
+  "overview": "This unit shows how to customize a Lightning Experience record page using two tools: the Lightning App Builder and the page layout editor. You follow Maria at Ursa Major Solar as she builds an Energy Audit record page for her sales team. You upgrade the Record Detail component to Dynamic Forms, rearrange fields, add the Files related list in the page layout editor, activate the page for a profile, app and form factors, and then view the result. The unit ends with a hands-on challenge on the Contact record page.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives",
+    "points": [
+     "Create, customize, and manage Lightning pages.",
+     "Use the Lightning App Builder.",
+     "Assign a Lightning page to a profile."
+    ]
+   },
+   {
+    "heading": "Lightning App Builder vs. page layout editor",
+    "points": [
+     "Most pages in Lightning Experience, such as the Home page and record pages, are Lightning pages. A Lightning page is a collection of components arranged in regions.",
+     "The Lightning App Builder controls which components appear on Lightning pages, lets you create custom Lightning pages for different apps and users, and controls which fields appear on record pages.",
+     "The page layout editor controls which related lists and custom links users see, which standard and custom buttons appear on records and related lists, and which quick actions appear on the page.",
+     "In short, the App Builder handles page structure, component position, and record detail fields. The page layout editor handles buttons, links, actions, and related lists."
+    ]
+   },
+   {
+    "heading": "Parts of a record page",
+    "points": [
+     "Record highlights show key fields. You customize them with compact layouts. The area also holds buttons and actions.",
+     "The Related tab contains related lists, which are lists of other records associated with the record. For example, an account can have related contacts and opportunities.",
+     "The Details tab shows information about the record, such as fields and links."
+    ]
+   },
+   {
+    "heading": "Creating a custom Lightning record page",
+    "points": [
+     "When a custom object is created, a system default record page is created too. Until you create a custom page, everyone sees that default.",
+     "Open a record, click the gear icon, and select Edit Page. The page opens in the Lightning App Builder.",
+     "In the page properties, set the Label (Energy Audit Record Page for Sales) and the API Name (`Energy_Audit_Record_Page_for_Sales`).",
+     "On the Details tab, the Record Detail component shows all fields in one non-customizable block. Click Upgrade Now in the properties pane to start the Dynamic Forms migration wizard.",
+     "Dynamic Forms migrates fields and sections from the existing layout into individual components. You can then add, remove, and move them like other page components. Users see only the fields and sections they need.",
+     "In the wizard, select the page layout as the source (Energy Audit Layout) and click Finish.",
+     "After the migration you can drag fields, for example Audit Notes to the right column above Owner, Type of Installation above Audit Notes, and Account below Energy Audit Name.",
+     "Click Save. Choose Not Yet if the page is not ready to activate, because activation makes it available to users."
+    ]
+   },
+   {
+    "heading": "Customizing related lists",
+    "points": [
+     "Related lists are managed in the page layout editor, not the App Builder.",
+     "A custom object has no related lists by default.",
+     "Steps: in the App Builder click Back, then Setup from the gear menu. Go to Object Manager, Energy Audit, Page Layouts, Energy Audit Layout, then scroll to Related Lists.",
+     "Click Related Lists in the palette at the top and drag the Files element into the Related Lists section. Files lets reps add files to a record and see the files associated with it.",
+     "Click Quick Save, then Yes."
+    ]
+   },
+   {
+    "heading": "Activating the page",
+    "points": [
+     "Open Lightning App Builder from Setup (Quick Find: App Builder), click Edit next to the page, then click Activation.",
+     "There are four activation options. You can make the page the org default for the object. You can make it the default record page for specific Lightning apps. You can assign it to a combination of apps, record types, and profiles. You can assign it to a form factor such as desktop or phone.",
+     "In the example, use the App, Record Type, and Profile tab and click Assign to Apps, Record Types, and Profiles.",
+     "Maria assigns the page to the Energy Consultations app, the Desktop and phone form factor, the Master record type, and the Custom: Sales Profile. The System Administrator profile is added only because the learner is logged in as an admin and needs to see the page.",
+     "Review the New Page column, which shows the page being activated, then click Save."
+    ]
+   },
+   {
+    "heading": "Viewing the result and the challenge",
+    "points": [
+     "Open an Energy Audit record from the App Launcher. You may need to refresh. The Details tab is more condensed, and the Related tab shows the Files related list.",
+     "Challenge: from a contact record choose Edit Page and upgrade to Dynamic Forms using the Contact Layout as the field source. Fax, Other Phone, and Home Phone are the fields named in the challenge.",
+     "Also in the challenge, remove Notes & Attachments from the Contact Layout page layout and replace it with Files. Then save and activate as the org default for both desktop and phone."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Lightning page",
+    "definition": "A page in Lightning Experience made up of components arranged in regions, such as the Home page or a record page."
+   },
+   {
+    "term": "Lightning App Builder",
+    "definition": "The tool used to customize page structure, component placement, and record detail fields, and to create custom Lightning pages."
+   },
+   {
+    "term": "Page layout editor",
+    "definition": "The tool that controls related lists, custom links, buttons, and quick actions on a record page."
+   },
+   {
+    "term": "Dynamic Forms",
+    "definition": "A feature that migrates fields and sections from a page layout into individual components that you configure in the App Builder."
+   },
+   {
+    "term": "Related list",
+    "definition": "A list of other records associated with the record you are viewing, shown on the Related tab."
+   },
+   {
+    "term": "Activation",
+    "definition": "The step that makes a Lightning page available to users, by org default, app, record type, profile, or form factor."
+   },
+   {
+    "term": "Form factor",
+    "definition": "The device type a page is assigned to, such as desktop or phone."
+   },
+   {
+    "term": "Record Detail component",
+    "definition": "The component showing all object fields in a single non-customizable block until upgraded to Dynamic Forms."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Explain what the App Builder controls and what the page layout editor controls.",
+   "Describe the parts of a record page: record highlights, Related tab, Details tab.",
+   "Edit a record page and set its label and API name.",
+   "Upgrade a Record Detail component with the Dynamic Forms wizard.",
+   "Add the Files related list to a page layout.",
+   "Name the four activation options.",
+   "Assign a page to an app, form factor, record type, and profile.",
+   "Remember the challenge: Contact page, Dynamic Forms, replace Notes & Attachments with Files, activate as org default for desktop and phone."
+  ],
+  "quiz": [
+   {
+    "question": "Which tool do you use to add the Files related list to a record page?",
+    "options": [
+     "Lightning App Builder",
+     "Page layout editor",
+     "Compact layout editor",
+     "Schema Builder"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Related lists, buttons, links, and quick actions are controlled by the page layout editor. The App Builder controls components and fields."
+   },
+   {
+    "question": "What does clicking Upgrade Now on the Record Detail component start?",
+    "options": [
+     "The activation wizard",
+     "The Dynamic Forms migration wizard",
+     "A page layout clone",
+     "A compact layout assignment"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Upgrade Now starts the Dynamic Forms migration wizard, which turns the fields and sections from a page layout into individual components."
+   },
+   {
+    "question": "Which are activation options for a Lightning record page?",
+    "options": [
+     "Org default for the object",
+     "Default for specific Lightning apps",
+     "Combination of apps, record types, and profiles",
+     "Form factor such as desktop or phone",
+     "Assign only to a single user"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "The four options are org default, app default, app/record type/profile assignment, and form factor. Assigning to a single user is not an option."
+   },
+   {
+    "question": "Which tool controls which fields appear on a record page and where components are positioned?",
+    "options": [
+     "Lightning App Builder",
+     "Page layout editor",
+     "Process Builder",
+     "Data Import Wizard"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The Lightning App Builder controls components, page structure, and record detail fields (with Dynamic Forms)."
+   },
+   {
+    "question": "Why was the System Administrator profile also assigned in the unit's activation step?",
+    "options": [
+     "Sales users require it",
+     "So the learner, logged in as an admin, can see the new page",
+     "Required for all pages",
+     "To enable phone access"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Maria would normally assign only Custom: Sales Profile. The admin profile is added so the learner can see the result."
+   },
+   {
+    "question": "Why does a new custom object like Energy Audit show no related lists by default?",
+    "options": [
+     "Custom objects cannot have related lists",
+     "It has none until you add them in the page layout",
+     "The App Builder hides them",
+     "They need Dynamic Forms"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A custom object has no related lists until you add them, here by dragging Files into the Related Lists section of the page layout."
+   },
+   {
+    "question": "After saving the new page in the App Builder, what does choosing Not Yet mean?",
+    "options": [
+     "The page is deleted",
+     "The page is saved but not activated, so users don't see it",
+     "The page is active only for admins",
+     "The page is active on phone only"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Activating makes the page available to users. Choosing Not Yet saves it without activating it."
+   },
+   {
+    "question": "Which form factors did Maria assign the page to?",
+    "options": [
+     "Desktop only",
+     "Phone only",
+     "Desktop and phone",
+     "Tablet only"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "She assigned the Desktop and phone form factor so users can work from desktops and mobile devices."
+   },
+   {
+    "question": "Which two items can the page layout editor control on a record page?",
+    "options": [
+     "Standard and custom buttons",
+     "Quick actions",
+     "Which regions the page has",
+     "Page API name"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "The page layout editor controls buttons, quick actions, related lists, and custom links. Page structure and properties are set in the App Builder."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

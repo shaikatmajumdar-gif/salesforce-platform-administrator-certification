@@ -1,0 +1,217 @@
+{
+ "guide": {
+  "overview": "This unit finishes the flow built in earlier parts of the project by adding confirmation screens. Good UX tells users what changed, so you create a text formula resource that builds a record URL, then add a Contact Updated screen and a Contact Created screen. Each screen shows a Display Text component with a link to the affected contact record. You build the Contact Updated screen first, then copy and paste it to make the Contact Created screen. The unit takes about 15 minutes and ends with a challenge worth 100 points.",
+  "key_learnings": [
+   {
+    "heading": "Create a URL formula",
+    "points": [
+     "In the Toolbox, click New Resource and set Resource Type to Formula.",
+     "Set API Name to `contactURL` and Data Type to Text.",
+     "The formula is `\"/lightning/r/Contact/\" & {!contact.Id} & \"/view\"`.",
+     "The `&` operator concatenates several text strings into one dynamic URL.",
+     "`{!contact.Id}` inserts the ID of the contact that was updated or created.",
+     "Click Check Syntax to verify the formula, click Done, then save the flow."
+    ]
+   },
+   {
+    "heading": "Add the Contact Updated screen",
+    "points": [
+     "Go to the Update Existing path, after the Update Contact element, click the + icon and select Screen.",
+     "Set Label to `Contact Updated`. The API Name is set automatically to `Contact_Updated`."
+    ]
+   },
+   {
+    "heading": "Add a Display Text component with a link",
+    "points": [
+     "In the Components tab, search for Display and click the Display Text component to add it to the canvas.",
+     "Set the component API Name to `contactUpdatedText`.",
+     "In the text editor, enter the text `The contact has been updated.` followed on a new line by `{!contact.FirstName} {!contact.LastName}`.",
+     "Highlight `{!contact.FirstName} {!contact.LastName}` and open the link editor. The Link Title should contain that same text.",
+     "Set Link URL to `{!contactURL}` so the link opens the dynamic URL from the formula, then click Save in the link editor.",
+     "When the screen runs, the contact's first and last name appear as a clickable link to the record.",
+     "Click Done to close the Edit Screen window and save the flow."
+    ]
+   },
+   {
+    "heading": "Add the Contact Created screen by copy and paste",
+    "points": [
+     "Hover over the Contact Updated element, click its menu icon, and select Copy Element.",
+     "On the Not Found path after the Create Contact element, click the + icon and select Paste 1 Element. This creates `Copy 1 of Contact Updated`.",
+     "Click the copied element and set Label to `Contact Created` and API Name to `Contact_Created`.",
+     "Click the Display Text component and change its API Name to `contactCreatedText`. Every API name must be unique within the flow.",
+     "In the text editor, replace `updated` with `created`, then click Done and save the flow."
+    ]
+   },
+   {
+    "heading": "Running the finished flow",
+    "points": [
+     "Click Run to run the flow and confirm that contacts are created or updated.",
+     "Click Debug and then Run to get more detailed information about what the flow does when it runs.",
+     "The project is completed in your own hands-on org, and the unit ends with a challenge worth 100 points."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Formula resource",
+    "definition": "A Flow resource that calculates a value from an expression. In this unit it is a Text formula named `contactURL`."
+   },
+   {
+    "term": "`&` operator",
+    "definition": "The concatenation operator in formulas. It joins text strings together."
+   },
+   {
+    "term": "Display Text component",
+    "definition": "A screen component that shows formatted text. It can include merge fields and links."
+   },
+   {
+    "term": "Screen element",
+    "definition": "A flow element that shows information to the user or collects input from them."
+   },
+   {
+    "term": "Copy Element / Paste",
+    "definition": "A Flow Builder feature that duplicates an element so you can edit the copy instead of building it from scratch."
+   },
+   {
+    "term": "API Name",
+    "definition": "The unique identifier of an element or resource in a flow. It must be unique within the flow."
+   },
+   {
+    "term": "Debug",
+    "definition": "A Flow Builder option that runs the flow and shows detailed information about what happens during the run."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can create a Text formula `contactURL` that uses `&` to build the contact URL.",
+   "I can add a Screen named Contact Updated on the Update Existing path.",
+   "I can add a Display Text component and turn the contact's name into a link to `{!contactURL}`.",
+   "I can copy and paste an element to create the Contact Created screen on the Not Found path.",
+   "I know that API names must be unique within a flow.",
+   "I know how to run and debug the flow."
+  ],
+  "quiz": [
+   {
+    "question": "What Data Type should the `contactURL` formula resource use?",
+    "options": [
+     "Text",
+     "Record",
+     "Number",
+     "Boolean"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The formula builds a URL by joining text strings, so its Data Type is Text."
+   },
+   {
+    "question": "Which operator joins text strings in the `contactURL` formula?",
+    "options": [
+     "+",
+     "&",
+     "||",
+     "."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The `&` operator concatenates text strings into one dynamic URL."
+   },
+   {
+    "question": "What does `{!contact.Id}` do in the formula?",
+    "options": [
+     "It inserts the ID of the contact that was updated or created.",
+     "It creates a new contact.",
+     "It checks the formula syntax.",
+     "It deletes the contact."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "It is a merge field that gives the record ID, so the URL points to the right contact."
+   },
+   {
+    "question": "What value goes in the Link URL field of the link editor?",
+    "options": [
+     "{!contact.Id}",
+     "{!contactURL}",
+     "/lightning/r/Contact",
+     "{!contactUpdatedText}"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The link must reference the `contactURL` formula so it opens the dynamic record URL."
+   },
+   {
+    "question": "Where is the Contact Updated screen placed?",
+    "options": [
+     "On the Update Existing path, after the Update Contact element",
+     "On the Not Found path, after the Create Contact element",
+     "Before the Get Records element",
+     "At the start of the flow"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "It confirms an update, so it follows the Update Contact element on the Update Existing path. The Not Found path is for the Contact Created screen."
+   },
+   {
+    "question": "Why do you change the API Name of the Display Text component in the copied screen to `contactCreatedText`?",
+    "options": [
+     "Because every API name must be unique within the flow",
+     "Because Display Text components can't be copied",
+     "Because the link would break otherwise",
+     "Because Flow Builder requires the word Created"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The pasted copy keeps the original component API name. API names must be unique within the flow, so it has to be changed."
+   },
+   {
+    "question": "Which steps are used to build the Contact Created screen?",
+    "options": [
+     "Copy the Contact Updated element",
+     "Paste it on the Not Found path after Create Contact",
+     "Rename the Label and API Name, and change the text",
+     "Rebuild the formula from scratch"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The unit copies the Contact Updated screen, pastes it on the Not Found path, and edits it. The existing `contactURL` formula is reused, so there is no need to rebuild it."
+   },
+   {
+    "question": "Which option runs the flow and shows detailed information about what it does?",
+    "options": [
+     "Run only",
+     "Check Syntax",
+     "Debug, then Run",
+     "Save"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Click Debug and then Run for detailed information about what the flow does when it runs. Run alone only executes the flow."
+   },
+   {
+    "question": "What does the user see as a link on the Contact Updated screen?",
+    "options": [
+     "The contact's first and last name",
+     "The formula's API name",
+     "The contact's Id",
+     "The text 'The contact has been updated.'"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The highlighted text `{!contact.FirstName} {!contact.LastName}` is made into a link to the record."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

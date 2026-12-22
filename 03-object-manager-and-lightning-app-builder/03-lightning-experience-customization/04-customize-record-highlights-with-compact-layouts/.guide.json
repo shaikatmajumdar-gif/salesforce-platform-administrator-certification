@@ -1,0 +1,215 @@
+{
+ "guide": {
+  "overview": "This unit explains how compact layouts control the key fields users see at a glance on a record. You learn what compact layouts do, where they appear (the highlights panel, expanded lookup cards, the activity timeline details, and the Salesforce mobile app), and how to create a custom compact layout for the Energy Audit custom object and make it the primary compact layout. The hands-on challenge asks you to build a compact layout for Opportunity.",
+  "key_learnings": [
+   {
+    "heading": "What compact layouts do",
+    "points": [
+     "Compact layouts control which fields users see in the highlights panel at the top of a record.",
+     "They also control the fields shown in the expanded lookup card that appears when you hover over a link in record details.",
+     "They control the fields shown in the details section when you expand an activity in the activity timeline.",
+     "They control how records display in the Salesforce mobile app, where space is limited and quick recognition of records matters.",
+     "They help teams be more productive by showing key information at a glance. Examples: phone number and region on an account, or stage, amount and owner on an opportunity.",
+     "As with page layouts, there are separate compact layouts for each object."
+    ]
+   },
+   {
+    "heading": "How fields display",
+    "points": [
+     "The first several fields you assign to an object's compact layout appear in the highlights panel and in the expanded lookup card.",
+     "The field placed first displays at the top in bold.",
+     "On an opportunity record page, the highlights panel uses the opportunity compact layout, while the expanded lookup card for the related account uses the account compact layout.",
+     "In the Account example, the record page shows account name, phone, type, industry, rating and account owner at the top."
+    ]
+   },
+   {
+    "heading": "Default compact layout",
+    "points": [
+     "When you create a custom object, it is automatically assigned the system default compact layout, which has only one field: the object name.",
+     "To highlight more fields, create a custom compact layout and set it as the object's primary compact layout."
+    ]
+   },
+   {
+    "heading": "Creating a compact layout (Energy Audit example)",
+    "points": [
+     "From Setup, click Object Manager, open Energy Audit, then click Compact Layouts. System Default is currently the primary compact layout.",
+     "Click New and label it Energy Audit Compact Layout.",
+     "Add the fields in this order: Energy Audit Name, Account, Annual Energy Usage (kWh), Average Annual Electric Cost, Type of Installation. Then click Save.",
+     "Saving does not make it the default. Click Compact Layout Assignment, then Edit Assignment, select Energy Audit Compact Layout and click Save to make it the primary compact layout.",
+     "Changes can take time to appear. If refreshing does not help, change your display density to a different setting to force the page to reload."
+    ]
+   },
+   {
+    "heading": "More control and the challenge",
+    "points": [
+     "For more control over record page highlights, use Dynamic Forms and the Dynamic Highlights Panel component in Lightning App Builder.",
+     "Related Help topics: Compact Layouts, Notes on Compact Layouts, and Assign Compact Layouts to Record Types.",
+     "Challenge: create an Opportunity compact layout with label New Oppty Compact Layout and name New_Oppty_Compact_Layout.",
+     "Include these fields in order: Opportunity Name, Probability (%), Close Date, Stage, Amount, Opportunity Owner.",
+     "Make it the primary compact layout."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Compact layout",
+    "definition": "A per-object layout that controls which key fields appear in the highlights panel, expanded lookup cards, activity timeline details and the Salesforce mobile app."
+   },
+   {
+    "term": "Highlights panel",
+    "definition": "The area at the top of a record page that shows the first several fields from the object's compact layout."
+   },
+   {
+    "term": "Expanded lookup card",
+    "definition": "The card shown when you hover over a link in record details; it displays fields from the linked object's compact layout."
+   },
+   {
+    "term": "System default compact layout",
+    "definition": "The compact layout automatically assigned to a new custom object; it contains only the object name."
+   },
+   {
+    "term": "Primary compact layout",
+    "definition": "The compact layout assigned to an object as its default, set through Compact Layout Assignment."
+   },
+   {
+    "term": "Dynamic Highlights Panel",
+    "definition": "A Lightning App Builder component used with Dynamic Forms to tailor highlights on custom record pages."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can describe where compact layouts appear (highlights panel, lookup card, activity timeline, mobile app).",
+   "I know the first field displays at the top in bold.",
+   "I know new custom objects use a system default compact layout containing only the object name.",
+   "I can create a compact layout from Object Manager > object > Compact Layouts > New.",
+   "I know I must use Compact Layout Assignment > Edit Assignment to make a layout primary.",
+   "I know to change display density if changes do not show.",
+   "I know Dynamic Forms and the Dynamic Highlights Panel offer more control.",
+   "I can complete the Opportunity compact layout challenge."
+  ],
+  "quiz": [
+   {
+    "question": "Where do compact layouts control which fields users see?",
+    "options": [
+     "The highlights panel at the top of a record",
+     "The expanded lookup card shown on hover",
+     "The Salesforce mobile app record display",
+     "The list of all fields in the Setup menu"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Compact layouts drive the highlights panel, expanded lookup cards, activity timeline details and mobile record display. They do not control the Setup menu."
+   },
+   {
+    "question": "What does the system default compact layout of a new custom object contain?",
+    "options": [
+     "All fields on the object",
+     "Only the object name field",
+     "Name and owner",
+     "No fields"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A new custom object is automatically assigned the system default compact layout, which has just the object name."
+   },
+   {
+    "question": "How does the first field in a compact layout display?",
+    "options": [
+     "At the bottom of the panel",
+     "Hidden",
+     "At the top in bold",
+     "In red"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The field placed first appears at the top in bold."
+   },
+   {
+    "question": "After saving a new compact layout, what must you do to make it the object's default?",
+    "options": [
+     "Nothing; it is automatic",
+     "Use Compact Layout Assignment > Edit Assignment and select it",
+     "Delete the System Default layout",
+     "Add it to a permission set"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A saved layout is not automatically primary. You must assign it through Compact Layout Assignment, then Edit Assignment."
+   },
+   {
+    "question": "When viewing an opportunity, the expanded lookup card for the related account reflects which compact layout?",
+    "options": [
+     "The opportunity compact layout",
+     "The account compact layout",
+     "The system default only",
+     "The page layout"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The highlights panel uses the opportunity compact layout, while the hover card for the account uses the account compact layout."
+   },
+   {
+    "question": "Are compact layouts shared across all objects?",
+    "options": [
+     "Yes, one for the whole org",
+     "No, there are separate compact layouts for each object",
+     "Only for custom objects",
+     "Only for standard objects"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "As with page layouts, each object has its own compact layouts."
+   },
+   {
+    "question": "Your compact layout change does not appear after refreshing. What does the unit suggest?",
+    "options": [
+     "Recreate the object",
+     "Change your display density to force the page to reload",
+     "Log out of the org permanently",
+     "Delete the layout"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Changes can take time to appear. Changing display density forces a reload."
+   },
+   {
+    "question": "Which tools give more control over record page highlights on custom pages?",
+    "options": [
+     "Dynamic Forms",
+     "Dynamic Highlights Panel component in Lightning App Builder",
+     "Validation rules",
+     "Workflow rules"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "Dynamic Forms and the Dynamic Highlights Panel component in Lightning App Builder let you tailor highlights."
+   },
+   {
+    "question": "In the challenge, which field order is required for New Oppty Compact Layout?",
+    "options": [
+     "Opportunity Name, Probability (%), Close Date, Stage, Amount, Opportunity Owner",
+     "Amount, Stage, Close Date, Opportunity Name, Probability (%), Opportunity Owner",
+     "Opportunity Owner, Amount, Stage, Close Date, Probability (%), Opportunity Name",
+     "Stage, Amount, Opportunity Name, Close Date, Probability (%), Opportunity Owner"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The challenge specifies Opportunity Name, Probability (%), Close Date, Stage, Amount, Opportunity Owner, in that order, and the layout must be made primary."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

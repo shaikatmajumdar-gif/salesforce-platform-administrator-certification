@@ -1,0 +1,246 @@
+{
+ "guide": {
+  "overview": "This unit explains how to visualize Salesforce data with the Lightning dashboard builder. You learn how dashboards (several report-based widgets on one page) differ from report charts (a single chart at the top of one report). You build a source report (Leads by Lead Source) and a dashboard (Leads Dashboard) with a donut chart widget. You also learn how dynamic dashboards show each viewer the data they can access, so one dashboard can replace many. The scenario is Ursa Major Solar, where Maria builds a pipeline view for Roberto.",
+  "key_learnings": [
+   {
+    "heading": "Dashboards versus report charts",
+    "points": [
+     "A dashboard presents multiple reports side by side as dashboard widgets on a single page layout. Widgets can be charts, tables, metrics, or gauges.",
+     "Each widget shows rich text, an image, or data from one source report.",
+     "A report chart is a single chart placed at the top of a report, so you see the chart and the report results in one view. Use it when you do not need a full dashboard.",
+     "You can also add charts to record page layouts."
+    ]
+   },
+   {
+    "heading": "Dashboard builder and widget types",
+    "points": [
+     "Launch the dashboard builder from the Dashboards tab by clicking New Dashboard. Enter a name and click Create.",
+     "Click + Widget to add a widget, or + Filter to add a filter. Click a widget to resize it, delete it, or change its source report. Drag widgets to position them. A responsive grid layout supports different widget sizes.",
+     "Chart: shows data graphically, with many chart types available.",
+     "Gauge: shows a single value within a range of custom values.",
+     "Metric: shows one key value.",
+     "Table: shows a set of report data in columns.",
+     "You cannot choose joined reports or historical trend reports as the source report for a dashboard widget."
+    ]
+   },
+   {
+    "heading": "Creating the report and dashboard",
+    "points": [
+     "Create the source report first. On the Reports tab, click New Report, select the Leads report type, and click Start Report.",
+     "Set the Show Me filter to All Leads. Set the Date Field to Create Date and the Range to All Time.",
+     "Group rows by Lead Source. Include columns such as Lead Owner, First Name, Last Name, Title, Company/Account, Rating, Street, and Email. Save the report as Leads by Lead Source and run it.",
+     "Create the dashboard from the Dashboards tab by clicking New Dashboard. Name it Leads Dashboard, optionally add a description, and click Create.",
+     "Click + Widget and choose Chart or Table. Select the report Leads by Lead Source and choose the donut chart. Confirm the title, optionally add a subtitle and footer, and click Add.",
+     "Click Save, then click Done."
+    ]
+   },
+   {
+    "heading": "Dynamic dashboards",
+    "points": [
+     "In a dynamic dashboard, each viewer sees the data they have access to, based on their security and sharing settings. You do not need a separate dashboard per user.",
+     "In the Ursa Major Solar example (1 VP, 4 managers, 40 reps), 45 dashboards are replaced by two dynamic dashboards in one folder. One is for reps (bookings gauge and activities table). The other is for managers and the VP (bookings gauge and close rates column chart).",
+     "Managers with the View My Team's Dashboards or View All Data permission can preview the dashboard as users under them in the role hierarchy.",
+     "You cannot save a dynamic dashboard in a private folder.",
+     "Setup: create a dashboard folder and a report folder and share them with the audience. Create or edit the dashboard and open its properties. Under View Dashboard As, select The dashboard viewer. Optionally select Let dashboard viewers choose whom they view the dashboard as. Click Save in Properties, then Save in the dashboard builder."
+    ]
+   },
+   {
+    "heading": "Adding a report chart",
+    "points": [
+     "Open the report from the Reports tab. A chart may already appear at the top. If not, click the add chart button.",
+     "You can show or hide the chart at any time with the chart icon."
+    ]
+   },
+   {
+    "heading": "Challenge summary",
+    "points": [
+     "Build an Opportunities report with Close Date, All Time, the columns Opportunity Name and Opportunity Owner, grouped by Stage. Name it Opportunities in Stages.",
+     "Create a dashboard named Big Deals. Add a Chart or Table widget with the report Opportunities in Stages, the title Opportunities in Stages, and a donut chart. Save the dashboard."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Dashboard",
+    "definition": "A page of widgets that present data from multiple source reports graphically."
+   },
+   {
+    "term": "Dashboard widget",
+    "definition": "A component on a dashboard (chart, gauge, metric, table, rich text, or image). Data widgets draw on one report."
+   },
+   {
+    "term": "Report chart",
+    "definition": "A single chart added at the top of a report."
+   },
+   {
+    "term": "Dynamic dashboard",
+    "definition": "A dashboard that runs as the viewer, so each person sees only the data they can access."
+   },
+   {
+    "term": "Gauge",
+    "definition": "A widget that shows a single value within a range of custom values."
+   },
+   {
+    "term": "Metric",
+    "definition": "A widget that shows one key value."
+   },
+   {
+    "term": "Source report",
+    "definition": "The report that supplies data to a widget. It cannot be a joined or historical trend report."
+   },
+   {
+    "term": "View Dashboard As",
+    "definition": "A dashboard property that sets the running user. Choosing The dashboard viewer makes the dashboard dynamic."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain the difference between a dashboard and a report chart.",
+   "I can name the four widget types and when to use each.",
+   "I know that joined and historical trend reports cannot be dashboard sources.",
+   "I can build a source report and then a dashboard with a donut chart widget.",
+   "I can set up a dynamic dashboard with View Dashboard As set to The dashboard viewer.",
+   "I know a dynamic dashboard cannot be stored in a private folder.",
+   "I know which permissions let managers preview their team's view.",
+   "I can add or hide a chart on a report."
+  ],
+  "quiz": [
+   {
+    "question": "Which report types can NOT be used as the source report for a dashboard widget?",
+    "options": [
+     "Joined reports",
+     "Historical trend reports",
+     "Summary reports",
+     "Tabular reports"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "Joined reports and historical trend reports cannot be dashboard source reports. Summary and tabular reports can."
+   },
+   {
+    "question": "Which widget type should you use to show a single value within a range of custom values?",
+    "options": [
+     "Chart",
+     "Gauge",
+     "Metric",
+     "Table"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A gauge shows a single value within a range. A metric shows one key value without a range. A chart shows data graphically, and a table shows columns of data."
+   },
+   {
+    "question": "What is the main advantage of a dynamic dashboard?",
+    "options": [
+     "It refreshes automatically every minute",
+     "Each viewer sees the data they can access, so one dashboard serves many users",
+     "It can be stored in a private folder",
+     "It can use joined reports"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A dynamic dashboard runs as the viewer, so the data follows their security and sharing settings. Dynamic dashboards cannot be saved in private folders."
+   },
+   {
+    "question": "Which setting under View Dashboard As makes a dashboard dynamic?",
+    "options": [
+     "Me",
+     "A specific user",
+     "The dashboard viewer",
+     "The dashboard owner"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Selecting The dashboard viewer makes the dashboard run as whoever is viewing it."
+   },
+   {
+    "question": "In the Ursa Major Solar example, how many dynamic dashboards replace the 45 individual ones?",
+    "options": [
+     "One",
+     "Two",
+     "Four",
+     "Forty-five"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "One dashboard serves the reps. A second serves managers and the VP, who need the same metrics."
+   },
+   {
+    "question": "How does a report chart differ from a dashboard?",
+    "options": [
+     "A report chart can combine many reports",
+     "A report chart is one chart shown at the top of a single report",
+     "A report chart can only be a table",
+     "A report chart needs a dynamic dashboard"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A report chart sits at the top of one report. A dashboard combines widgets from multiple reports."
+   },
+   {
+    "question": "Which permissions let a manager preview a dashboard as users under them in the role hierarchy?",
+    "options": [
+     "View My Team's Dashboards",
+     "View All Data",
+     "Modify All Data",
+     "Manage Dashboards"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "Managers with View My Team's Dashboards or View All Data can preview the dashboard from their team members' point of view."
+   },
+   {
+    "question": "What must you do first when building the Leads Dashboard?",
+    "options": [
+     "Create the source report, Leads by Lead Source",
+     "Create a report folder only",
+     "Add a filter",
+     "Select the donut chart"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Widgets draw on source reports, so the report must exist before you add the widget."
+   },
+   {
+    "question": "Where can a dynamic dashboard NOT be saved?",
+    "options": [
+     "A shared folder",
+     "A private folder",
+     "A dashboard folder shared with users",
+     "A public folder"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Dynamic dashboards cannot be saved in a private folder. Store them in a folder shared with the intended audience."
+   },
+   {
+    "question": "Which are valid actions after you click a widget in the dashboard builder?",
+    "options": [
+     "Resize it",
+     "Delete it",
+     "Change its source report",
+     "Convert it into a joined report"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "You can resize a widget, delete it, or change its source report. You cannot turn it into a joined report, and joined reports are not allowed as sources anyway."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

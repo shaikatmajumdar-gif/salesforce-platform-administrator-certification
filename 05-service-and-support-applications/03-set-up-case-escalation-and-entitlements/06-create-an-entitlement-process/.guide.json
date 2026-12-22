@@ -1,0 +1,224 @@
+{
+ "guide": {
+  "overview": "This unit is a hands-on project for Ursa Major Solar. You build the pieces of a platinum-level entitlement process for case management. First you create two milestones, First Response and Resolution Time. Then you create an Account picklist field called Support Level. Next you build a Case entitlement process named Platinum Support and add both milestones to it with criteria based on the Support Level. Finally you add a warning action to the First Response milestone. The warning action is a time trigger of 10 minutes plus an email alert, based on a classic email template, that goes to the case owner and a customer support role. The next project step, which is outside this unit, is to create a service contract and apply the entitlement process to it.",
+  "key_learnings": [
+   {
+    "heading": "Milestones",
+    "points": [
+     "Milestones are the tracked steps on an entitlement process timeline. They keep the process in check.",
+     "The First Response milestone shows how quickly support should first respond to a case. The Resolution Time milestone shows how quickly a case should be resolved.",
+     "Create them in Setup. Search Milestones in Quick Find, select Milestones, then click New Milestone.",
+     "First Response: description 'Notification that the case has been received and is being worked on', Recurrence Type No Recurrence. Click Save & New.",
+     "Resolution Time: description 'Deadline to resolve customer case', Recurrence Type No Recurrence. Click Save."
+    ]
+   },
+   {
+    "heading": "Support Level picklist field on Account",
+    "points": [
+     "In Object Manager, open Account, then Fields & Relationships, then New. Choose Picklist.",
+     "Field Label is Support Level. Enter the values Platinum, Gold and Silver, one per line.",
+     "Leave the other settings as they are. Select the Visible header checkbox to select all profiles for field-level security. Click Next, then Save.",
+     "The entitlement process milestone criteria use this field."
+    ]
+   },
+   {
+    "heading": "Creating the Platinum Support entitlement process",
+    "points": [
+     "In Setup, search Entitlement Processes in Quick Find and select it. Click New Entitlement Process and choose Case as the Entitlement Process Type.",
+     "Name: Platinum Support. Description: Platinum Support process for customers. Select Active.",
+     "Case enters the process: Based on case created date. Case exits the process: Based on when case is closed. Click Save.",
+     "In the Milestone section, click New to add the First Response milestone. Its criteria are met when Account: Support Level equals Platinum. Pick Platinum with the lookup icon.",
+     "Click Save and then New under the Milestone related list to add Resolution Time with the same criteria: Account: Support Level equals Platinum.",
+     "Each milestone entry also has a Time Trigger (Minutes), a Start Time and an Order. Criteria is set to 'criteria are met'."
+    ]
+   },
+   {
+    "heading": "Warning action and email alert",
+    "points": [
+     "First create a Classic Email Template. Search Classic Email Templates in Quick Find and click New Template. Choose Text and leave the folder as Unfiled Public Classic Email Templates.",
+     "Select Available For Use. Name the template and set its Subject to 'First Response due in 10 min!'. Leave the unique name and encoding as default, then Save.",
+     "Open Entitlement Processes, then Platinum Support, then click the First Response milestone name.",
+     "Under Warning Actions, click Add Time Trigger. Enter 10 and choose Minutes, then Save. This fires the action 10 minutes before the milestone is due.",
+     "Under Warning Actions, click Add Action and choose New Email Alert. Enter the description 'First Response due in 10 mins!' and look up the email template 'First Response due in 10 min!'.",
+     "Add recipients. Search Owner and add Case Owner. Search Role and add Role: Customer Support, International. Click Save."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Entitlement process",
+    "definition": "A timeline that gives support agents the steps (milestones) needed to resolve a case."
+   },
+   {
+    "term": "Milestone",
+    "definition": "A required step in a support process, such as First Response or Resolution Time. Milestones are tracked on the timeline."
+   },
+   {
+    "term": "Recurrence Type",
+    "definition": "A milestone setting for whether the milestone repeats. This project uses No Recurrence."
+   },
+   {
+    "term": "Warning action",
+    "definition": "An automated action that fires a set time before a milestone is due. Here it is an email alert 10 minutes before."
+   },
+   {
+    "term": "Time trigger",
+    "definition": "The setting that defines when a milestone action runs. Here it is 10 minutes."
+   },
+   {
+    "term": "Classic Email Template",
+    "definition": "A template used by the email alert. Here it is a text template with the subject 'First Response due in 10 min!'."
+   },
+   {
+    "term": "Support Level",
+    "definition": "A custom Account picklist with the values Platinum, Gold and Silver. Milestone criteria use it."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Create the First Response and Resolution Time milestones with No Recurrence.",
+   "Create the Account picklist Support Level with Platinum, Gold and Silver.",
+   "Create the Case entitlement process Platinum Support (active, enters on case created date, exits when closed).",
+   "Add both milestones with the criteria Account: Support Level equals Platinum.",
+   "Create the text Classic Email Template 'First Response due in 10 min!'.",
+   "Add a 10-minute warning time trigger on First Response.",
+   "Add an email alert to Case Owner and Role: Customer Support, International.",
+   "Know the next step: create a service contract and apply the entitlement process."
+  ],
+  "quiz": [
+   {
+    "question": "What are the steps tracked within an entitlement process timeline called?",
+    "options": [
+     "Milestones",
+     "Escalation rules",
+     "Assignment rules",
+     "Time sheets"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Milestones are the tracked steps in an entitlement process timeline. The other options are different Service Cloud features."
+   },
+   {
+    "question": "Which two milestones do you create in this unit?",
+    "options": [
+     "First Response",
+     "Resolution Time",
+     "Escalation Time",
+     "Case Closed"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "The project creates First Response, which sets how quickly to respond first, and Resolution Time, which sets how quickly to resolve the case. The other two are not created."
+   },
+   {
+    "question": "Which Recurrence Type is used for both milestones?",
+    "options": [
+     "Independent",
+     "Sequential",
+     "No Recurrence",
+     "Recurring"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Both milestones use No Recurrence, because each one happens once per case."
+   },
+   {
+    "question": "Which Entitlement Process Type do you select for Platinum Support?",
+    "options": [
+     "Work Order",
+     "Case",
+     "Opportunity",
+     "Lead"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Platinum Support manages cases, so you select Case as the type."
+   },
+   {
+    "question": "Which criteria put a milestone in the Platinum Support process only for platinum customers?",
+    "options": [
+     "Case: Priority equals High",
+     "Account: Support Level equals Platinum",
+     "Contact: Title equals Platinum",
+     "Case: Origin equals Web"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The milestones use 'criteria are met' with Account: Support Level equals Platinum. This relies on the custom Support Level picklist on Account."
+   },
+   {
+    "question": "Which values go into the Support Level picklist?",
+    "options": [
+     "Platinum, Gold, Silver",
+     "High, Medium, Low",
+     "Bronze, Silver, Gold",
+     "Basic, Premium"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The project creates Support Level with the values Platinum, Gold and Silver."
+   },
+   {
+    "question": "How is the time trigger for the warning action set up?",
+    "options": [
+     "10 Hours",
+     "10 Minutes",
+     "10 Days",
+     "1 Minute"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The time trigger is 10 Minutes, so the email goes out 10 minutes before the first response is due. That matches the 'due in 10 min!' wording of the template."
+   },
+   {
+    "question": "Who receives the First Response warning email alert?",
+    "options": [
+     "Case Owner and Role: Customer Support, International",
+     "Account Owner only",
+     "All portal users",
+     "Case Contact and Queue members"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The alert adds Case Owner (from the Owner search) and Role: Customer Support, International (from the Role search)."
+   },
+   {
+    "question": "Which setting makes a case enter the Platinum Support process, and which makes it exit?",
+    "options": [
+     "Enters on case created date; exits when the case is closed",
+     "Enters on case closed; exits on created date",
+     "Enters on owner change; exits on priority change",
+     "Enters on case created date; exits after 10 minutes"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Case enters the process is based on case created date. Case exits the process is based on when the case is closed."
+   },
+   {
+    "question": "Which kind of email template is created for the warning alert?",
+    "options": [
+     "Lightning email template with HTML",
+     "Classic text template, available for use, in Unfiled Public Classic Email Templates",
+     "Visualforce template",
+     "Letterhead template"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The project creates a Classic Email Template of type Text. It is saved in the default Unfiled Public folder and marked Available For Use."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

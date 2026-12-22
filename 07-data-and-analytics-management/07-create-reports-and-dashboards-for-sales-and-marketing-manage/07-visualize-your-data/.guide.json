@@ -1,0 +1,205 @@
+{
+ "guide": {
+  "overview": "This unit finishes the sales and marketing reports project by turning report data into visuals. First you add a vertical bar (column) chart to the `Sales Rep Win Rates` report. Then you build a `Global Sales Dashboard` in Lightning Experience from several components: a vertical bar chart, a metric, a Lightning table and a gauge. The components draw on the `Opportunities by Rep` and `Sales Rep Win Rates` reports. You do the work in your own hands-on org, and the challenge is worth 100 points. Component arrangement on the dashboard is not checked when the step is verified.",
+  "key_learnings": [
+   {
+    "heading": "Report charts",
+    "points": [
+     "Lightning Experience offers enhanced data charts that summarize reported data visually.",
+     "You can change the chart type without changing the report itself.",
+     "To add a chart: open the Reports tab, open `Sales Rep Win Rates`, and click Add Chart.",
+     "Click the gear icon in the upper right of the chart to open the chart editor. Choose Column for a vertical bar chart.",
+     "Set Chart Title to `Sales Rep Win Rates` and set the Y-Axis to Win Rate. Click the gear icon again to close the editor.",
+     "Save with the arrow next to Edit, then choose Save."
+    ]
+   },
+   {
+    "heading": "What a dashboard is",
+    "points": [
+     "A dashboard is a visual representation of data from multiple reports.",
+     "It displays data from custom source reports.",
+     "It has a running user, who determines what data is visible.",
+     "It shows data as of the last time it was refreshed.",
+     "It can be scheduled to refresh and be emailed automatically.",
+     "The Lightning Experience dashboard editor uses drag-and-drop and is responsive."
+    ]
+   },
+   {
+    "heading": "Creating the Global Sales Dashboard",
+    "points": [
+     "Open the Dashboards tab and click New Dashboard.",
+     "Name it `Global Sales Dashboard`.",
+     "Select the folder `Global Sales Dashboards` and click Create."
+    ]
+   },
+   {
+    "heading": "Dashboard components",
+    "points": [
+     "Vertical bar chart: click +Widget, choose Chart or Table, and select the `Opportunities by Rep` report. Display As is Vertical Bar Chart, Y-Axis is Record Count, and Show Values is selected. Title is `Sales Pipeline` and Subtitle is `Number of Open Opportunities by Rep`.",
+     "Metric: use `Opportunities by Rep` and set Display As to Metric. Measure is Sum of Amount and Display Units is Shortened Number. Segment Range values are 1000000 and 3000000, replacing 33 and 67. Title is `Total Open Opportunities` and Footer is `Value of open opps in sales pipeline`. Drag it to the right of the bar chart.",
+     "Table: use `Sales Rep Win Rates` and set Display As to Lightning Table. Remove the Account Name, Stage and Probability (%) columns, which leaves Opportunity Name and Amount. Title is `Opportunities Won`. Drag it to a third column.",
+     "Gauge: use `Sales Rep Win Rates` and set Display As to Gauge. Leave the segment ranges as they are and set Measure to Win Rate. Title is `Company Win Rate` and Footer is `Ratio of won to closed opps`. Drag it to a fourth column.",
+     "Resize components to fit four columns. Click Save, then Done."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Report chart",
+    "definition": "A visual summary of report data that can be changed without altering the report."
+   },
+   {
+    "term": "Dashboard",
+    "definition": "A visual representation of data from multiple reports, shown as of its last refresh and viewed through a running user."
+   },
+   {
+    "term": "Running user",
+    "definition": "The user whose access determines what data a dashboard shows."
+   },
+   {
+    "term": "Metric component",
+    "definition": "A dashboard component that shows a single key number, with optional segment ranges."
+   },
+   {
+    "term": "Gauge component",
+    "definition": "A dashboard component that shows a value against segment ranges, here the Win Rate."
+   },
+   {
+    "term": "Lightning Table",
+    "definition": "A Display As option that shows report columns as a table in a dashboard component."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can add a Column chart to Sales Rep Win Rates and save the report.",
+   "I can list the characteristics of a dashboard.",
+   "I can create the Global Sales Dashboard in the Global Sales Dashboards folder.",
+   "I can build the bar chart, metric, table and gauge components with the correct reports, titles and settings.",
+   "I know the metric segment ranges are 1000000 and 3000000.",
+   "I know component arrangement isn't verified."
+  ],
+  "quiz": [
+   {
+    "question": "Which are characteristics of a dashboard?",
+    "options": [
+     "Displays data from custom source reports",
+     "Has a running user that determines what data is visible",
+     "Always shows real-time data",
+     "Can be scheduled to refresh and be emailed"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "Dashboards use source reports, have a running user, and can be scheduled for refresh and email. They show data as of the last refresh, not in real time."
+   },
+   {
+    "question": "How do you change a report chart to a vertical bar chart?",
+    "options": [
+     "Choose Column in the chart editor",
+     "Choose Gauge in the chart editor",
+     "Create a new report",
+     "Edit the report type"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The gear icon opens the chart editor, where Column gives a vertical bar chart. The report itself doesn't change."
+   },
+   {
+    "question": "What is the Y-Axis for the Sales Rep Win Rates report chart?",
+    "options": [
+     "Record Count",
+     "Win Rate",
+     "Sum of Amount",
+     "Probability"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The chart's Y-Axis is set to Win Rate."
+   },
+   {
+    "question": "Which report feeds the Sales Pipeline chart?",
+    "options": [
+     "Sales Rep Win Rates",
+     "Opportunities by Rep",
+     "Global Sales",
+     "Accounts by Rep"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Sales Pipeline vertical bar chart uses `Opportunities by Rep`, with Record Count on the Y-Axis."
+   },
+   {
+    "question": "What are the Segment Range values for the Total Open Opportunities metric?",
+    "options": [
+     "33 and 67",
+     "1000000 and 3000000",
+     "1 and 3",
+     "100 and 300"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The default 33 and 67 are replaced with 1000000 and 3000000, which are 1 million and 3 million."
+   },
+   {
+    "question": "Which columns remain in the Opportunities Won table?",
+    "options": [
+     "Opportunity Name and Amount",
+     "Account Name and Stage",
+     "Stage and Probability",
+     "All columns"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Account Name, Stage and Probability (%) are removed, which leaves Opportunity Name and Amount."
+   },
+   {
+    "question": "Which Measure does the Company Win Rate gauge use?",
+    "options": [
+     "Record Count",
+     "Sum of Amount",
+     "Win Rate",
+     "Average Amount"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The gauge uses `Sales Rep Win Rates` with Measure set to Win Rate."
+   },
+   {
+    "question": "Is component arrangement checked when the step is verified?",
+    "options": [
+     "Yes, all four columns must be exact",
+     "No, arrangement is not checked",
+     "Only the metric position is checked",
+     "Only the gauge position is checked"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The project says component arrangement isn't checked during verification."
+   },
+   {
+    "question": "Which folder holds the Global Sales Dashboard?",
+    "options": [
+     "Global Sales Dashboards",
+     "Public Reports",
+     "Private Dashboards",
+     "Sales Reports"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "You select the `Global Sales Dashboards` folder when creating the dashboard."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

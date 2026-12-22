@@ -1,0 +1,223 @@
+{
+ "guide": {
+  "overview": "This unit is a hands-on project in which you build an escalation rule for a support team. Noah Larkin, the VP of services, wants product support tier 2 agents to take ownership of cases that stay unresolved after 4 hours. He also wants to be notified automatically when that happens. You create two case queues (Product Support Tier 1 and Product Support Tier 2), build a standard case escalation rule called Case Escalation with a rule entry and an escalation action, and then test it by creating a Product Support case and checking the Case Escalations page for the Escalate At time.",
+  "key_learnings": [
+   {
+    "heading": "What an escalation rule does",
+    "points": [
+     "An escalation rule automatically reroutes a case, and can notify a user, if the case remains open after a certain period of time.",
+     "You can escalate a case to a queue or to another user.",
+     "You can configure the rule to notify a user automatically.",
+     "Rule entries define the order, the criteria and the escalation actions."
+    ]
+   },
+   {
+    "heading": "Create case queues",
+    "points": [
+     "Queues are holding areas where Salesforce routes case records to wait for processing by a member of the support team.",
+     "Create the queues before you set up the rule, because the rule reassigns cases to a queue.",
+     "In Setup, enter Queues in Quick Find, select Queues, and click New.",
+     "Label the first queue Product Support Tier 1. Move Case from Available Objects to Selected Objects. Select your own name and Noah Larkin as Selected Members (hold Control or Command to multi-select), then click Save.",
+     "Repeat the steps to create a second queue called Product Support Tier 2."
+    ]
+   },
+   {
+    "heading": "Create the escalation rule",
+    "points": [
+     "In Setup, enter Escalation Rules in Quick Find and select Escalation Rules, then click New.",
+     "Set Rule Name to Case Escalation, make sure Active is selected, and click Save.",
+     "Open the Case Escalation link and click New under Rule Entries."
+    ]
+   },
+   {
+    "heading": "Rule entry settings",
+    "points": [
+     "Sort Order is 1.",
+     "Under Run this rule if the, select criteria are met.",
+     "The criteria are Field: Case: Case Record Type, Operator: equals, Value: Product Support.",
+     "Select Set business hours and choose Default.",
+     "Select When case is created, then click Save."
+    ]
+   },
+   {
+    "heading": "Escalation action settings",
+    "points": [
+     "Under Escalation Actions, click New.",
+     "Age Over is 4 (hours).",
+     "Under Auto-reassign cases, choose Queue and select Product Support Tier 2.",
+     "For the reassignment Notification Template, select Support: Escalated Case Reassignment.",
+     "Under Notify Users, Notify This User is Noah Larkin, with Notification Template Support: Escalated Case Notification.",
+     "Select Notify Case Owner, then click Save."
+    ]
+   },
+   {
+    "heading": "Test the rule",
+    "points": [
+     "Open Cases from the App Launcher and click New. Choose the Product Support record type.",
+     "Use Case Origin Phone, any Product, Type Electronic, Case Reason Performance, Subject Laptop Power, and Description Laptop doesn't turn on when the power button is pressed. Then click Save.",
+     "In Setup, enter Case Escalations in Quick Find and select Case Escalations. Click Search to see the Escalate At column, which shows when the case is scheduled to escalate under the new rule."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Escalation rule",
+    "definition": "A rule that automatically reroutes a case and can notify a user if the case stays open after a set time."
+   },
+   {
+    "term": "Rule entry",
+    "definition": "A part of a rule that defines the order, criteria and escalation actions."
+   },
+   {
+    "term": "Escalation action",
+    "definition": "The step taken when a case reaches its Age Over time, such as reassigning to a queue and sending notifications."
+   },
+   {
+    "term": "Queue",
+    "definition": "A holding area where records wait to be processed by a member of a team."
+   },
+   {
+    "term": "Age Over",
+    "definition": "The time a case must be open before the escalation action runs. It is 4 hours in this project."
+   },
+   {
+    "term": "Case Escalations page",
+    "definition": "A Setup page that shows scheduled escalations, including the Escalate At time."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Explain what an escalation rule does.",
+   "Create the Product Support Tier 1 and Product Support Tier 2 queues for Case.",
+   "Create the Case Escalation rule and keep it active.",
+   "Configure the rule entry: Sort Order 1, Case Record Type equals Product Support, Default business hours, When case is created.",
+   "Configure the escalation action: Age Over 4, reassign to the Product Support Tier 2 queue, and set the templates.",
+   "Notify Noah Larkin and the case owner.",
+   "Test by creating a Product Support case and checking Escalate At in Case Escalations."
+  ],
+  "quiz": [
+   {
+    "question": "What does an escalation rule do?",
+    "options": [
+     "Automatically reroutes a case and can notify a user if the case stays open after a set time",
+     "Assigns new leads to sales reps",
+     "Closes cases after 4 hours",
+     "Merges duplicate cases"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "An escalation rule reroutes a case, and can notify a user, if the case remains open after a certain time. The other options describe different features."
+   },
+   {
+    "question": "Why do you create the queues before the escalation rule?",
+    "options": [
+     "Queues are required to activate the org",
+     "The rule reassigns cases to a queue, so the queue must already exist",
+     "Escalation rules can't be saved without a user",
+     "Queues set the business hours"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The escalation action's Auto-reassign setting picks a queue, here Product Support Tier 2, so it has to exist first."
+   },
+   {
+    "question": "Which object must be selected for the queues in this project?",
+    "options": [
+     "Lead",
+     "Case",
+     "Account",
+     "Opportunity"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The queues hold cases, so Case is moved to Selected Objects."
+   },
+   {
+    "question": "Which are valid things an escalation rule can do? Select all that apply.",
+    "options": [
+     "Escalate a case to a queue",
+     "Escalate a case to another user",
+     "Notify a user automatically",
+     "Delete the case"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Escalation can reassign to a queue or user and can notify users. It does not delete cases."
+   },
+   {
+    "question": "What criteria does the rule entry use?",
+    "options": [
+     "Case Origin equals Phone",
+     "Case Record Type equals Product Support",
+     "Case Reason equals Performance",
+     "Priority equals High"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The rule entry runs if Case: Case Record Type equals Product Support. Origin and Reason are only values entered on the test case."
+   },
+   {
+    "question": "What Age Over value is set, and to which queue is the case reassigned?",
+    "options": [
+     "4, Product Support Tier 2",
+     "4, Product Support Tier 1",
+     "1, Product Support Tier 2",
+     "8, Product Support Tier 1"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Noah wants tier 2 agents to own cases unresolved after 4 hours, so Age Over is 4 and the target queue is Product Support Tier 2."
+   },
+   {
+    "question": "Who is notified by the escalation action? Select all that apply.",
+    "options": [
+     "Noah Larkin",
+     "The case owner",
+     "All Tier 1 agents automatically",
+     "The org's System Administrator only"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "The action uses Notify This User with Noah Larkin and selects Notify Case Owner."
+   },
+   {
+    "question": "After saving the test case, where do you see when it will escalate?",
+    "options": [
+     "The Escalate At column on the Case Escalations Setup page",
+     "The Case Origin field",
+     "The Queues page",
+     "The Rule Entries Sort Order"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "In Setup, Case Escalations, clicking Search shows the Escalate At column with the scheduled escalation time."
+   },
+   {
+    "question": "Which option should be selected in the rule entry so business hours apply?",
+    "options": [
+     "Set business hours, then Default",
+     "Ignore business hours",
+     "Escalate on weekends only",
+     "Set Sort Order to 0"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The project selects Set business hours and chooses Default. It also selects When case is created."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}
